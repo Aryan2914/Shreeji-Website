@@ -20,7 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return liveInventoryCache;
         }
         try {
-            const res = await fetch(LIVE_INVENTORY_URL, { headers: { Accept: 'application/json' } });
+            const res = await fetch(LIVE_INVENTORY_URL, {
+                headers: { Accept: 'application/json' },
+                cache: 'no-store',
+            });
             if (!res.ok) return [];
             const data = await res.json();
             if (data && data.synced && Array.isArray(data.items)) {

@@ -9,6 +9,7 @@ firebase-debug.*.log*
 
 # Firebase cache
 .firebase/
+mysql8_data/
 
 # Firebase config
 
@@ -73,3 +74,6 @@ vendor/
 .phpunit.result.cache
 *.sqlite
 
+
+# Playwright MCP temporary verification outputs
+.playwright-mcp/

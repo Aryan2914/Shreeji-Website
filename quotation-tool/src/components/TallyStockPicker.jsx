@@ -105,14 +105,15 @@ function TallyStockPicker({
         {/* Search & Group Pills */}
         <div className="px-6 py-4 border-b border-surface-200 space-y-3 bg-white">
           <div className="relative">
-            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-400" />
+            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-400 pointer-events-none" />
             <input
               type="search"
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search live Tally stock (e.g. DDR5, Acer, 512 GB SSD, Cat6, Printer)…"
-              className="input-field pl-10 text-sm"
+              style={{ paddingLeft: '2.5rem' }}
+              className="input-field text-sm"
             />
           </div>
 

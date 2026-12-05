@@ -69,6 +69,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
   const shown = filtered.slice(0, visibleCount);
   const formattedSyncTime = syncedAt
     ? new Date(syncedAt).toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
         day: '2-digit',
         month: 'short',
         hour: '2-digit',
@@ -187,7 +188,9 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
                 <div className="p-4 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#9aa7bd]">
                     <span className="truncate">{item.sku}</span>
-                    {item.hsn_code && <span>HSN {item.hsn_code}</span>}
+                    {item.hsn_code && /^\d{4,8}$/.test(item.hsn_code) && (
+                      <span>HSN {item.hsn_code}</span>
+                    )}
                   </div>
                   <h3 className="font-display text-sm font-bold text-white mt-1.5 line-clamp-2 leading-snug">
                     {item.tally_name}

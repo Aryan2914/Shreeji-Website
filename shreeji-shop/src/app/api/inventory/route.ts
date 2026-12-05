@@ -47,12 +47,17 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const cleanedItems = snapshot.items.map((item) => ({
+    ...item,
+    hsn_code: item.hsn_code && /^\d{4,8}$/.test(item.hsn_code) ? item.hsn_code : null,
+  }));
+
   return NextResponse.json(
     {
       synced: true,
       synced_at: snapshot.synced_at,
-      item_count: snapshot.items.length,
-      items: snapshot.items,
+      item_count: cleanedItems.length,
+      items: cleanedItems,
     },
     { status: 200, headers }
   );

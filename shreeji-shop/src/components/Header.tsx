@@ -183,6 +183,17 @@ export function Header() {
             );
           })}
           <Link
+            href="/live-stock"
+            className={`px-3 py-1.5 rounded-md transition-colors inline-flex items-center gap-1.5 ${
+              pathname === '/live-stock'
+                ? 'bg-[#2dd4bf]/15 text-[#2dd4bf] font-semibold'
+                : 'text-[#2dd4bf] hover:bg-[#2dd4bf]/10'
+            }`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2dd4bf]" aria-hidden="true" />
+            Live Stock
+          </Link>
+          <Link
             href="/track/SI-240901-0001"
             className="ml-auto text-xs font-medium text-[#9aa7bd] hover:text-[#60a5fa] transition-colors"
           >

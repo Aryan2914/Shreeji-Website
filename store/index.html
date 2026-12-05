@@ -936,7 +936,7 @@
                     <div class="sku-body">
                         <div class="sku-brand-row">
                             <span class="sku-brand">${escHtml(item.group)}</span>
-                            <span class="sku-warranty">${item.hsn_code ? `HSN ${escHtml(item.hsn_code)}` : 'GST Ready'}</span>
+                            <span class="sku-warranty">${item.hsn_code && /^\d{4,8}$/.test(item.hsn_code) ? `HSN ${escHtml(item.hsn_code)}` : 'GST Ready'}</span>
                         </div>
                         <div class="sku-title" style="margin-bottom:14px;">${escHtml(item.tally_name)}</div>
                         <div class="sku-foot">

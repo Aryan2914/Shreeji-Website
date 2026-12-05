@@ -42,23 +42,45 @@ function formatGroupLabel(group: string): string {
 }
 
 function getGroupStudioImage(group: string, name: string): string {
-  const g = `${group} ${name}`.toLowerCase();
-  if (g.includes('ram') || g.includes('ddr') || g.includes('memory')) return '/images/ram-ddr4-dark.jpg';
-  if (g.includes('nvme') || g.includes('m.2')) return '/images/ssd-nvme-dark.jpg';
-  if (g.includes('ssd') || g.includes('hard disk') || g.includes('hdd') || g.includes('pen drive')) {
-    return '/images/ssd-sata-dark.jpg';
+  const grp = group.trim().toUpperCase();
+  const n = name.toLowerCase();
+
+  // Exact Tally Stock Group match FIRST (prevents e.g. "MOTHERBOARD ... DDR4" matching RAM)
+  if (grp === 'MOTHER BOARD') return '/images/motherboard-dark.jpg';
+  if (grp === 'PROCESSOR') return '/images/processor-dark.jpg';
+  if (grp === 'LED/LCD') return '/images/monitor-dark.jpg';
+  if (grp === 'LAPTOP') return '/images/laptop-dark.jpg';
+  if (grp === 'PRINTER') return '/images/printer-dark.jpg';
+  if (grp === 'ROUTER') return '/images/router-dark.jpg';
+  if (grp === 'SWITCHES') return '/images/poe-switch-dark.jpg';
+  if (grp === 'CABELS') return '/images/cat6-roll-dark.jpg';
+  if (grp === 'CONNECTORS') return n.includes('m12') ? '/images/m12-cable-dark.jpg' : '/images/connectors-dark.jpg';
+  if (grp === 'RAM') return '/images/ram-ddr4-dark.jpg';
+  if (grp === 'PEN DRIVE') return '/images/pendrive-dark.jpg';
+  if (grp === 'UPS') return '/images/ups-dark.jpg';
+  if (grp === 'AIO') return '/images/aio-dark.jpg';
+  if (grp === 'DESKTOP') return '/images/desktop-dark.jpg';
+  if (grp === 'SERVER') return '/images/enterprise-rack.jpg';
+  if (grp === 'HARD DISK') {
+    if (n.includes('nvme') || n.includes('m.2')) return '/images/ssd-nvme-dark.jpg';
+    if (n.includes('ssd')) return '/images/ssd-sata-dark.jpg';
+    return '/images/hdd-dark.jpg';
   }
-  if (g.includes('m12')) return '/images/m12-cable-dark.jpg';
-  if (g.includes('cabel') || g.includes('cable') || g.includes('connector') || g.includes('cat6')) {
-    return '/images/cat6-roll-dark.jpg';
-  }
-  if (g.includes('switch') || g.includes('router')) return '/images/poe-switch-dark.jpg';
-  if (g.includes('server') || g.includes('ups') || g.includes('dvr') || g.includes('camera')) {
-    return '/images/enterprise-rack.jpg';
-  }
-  if (g.includes('laptop') || g.includes('desktop') || g.includes('aio') || g.includes('led') || g.includes('lcd')) {
-    return '/images/hero-studio.jpg';
-  }
+
+  if (n.includes('motherboard')) return '/images/motherboard-dark.jpg';
+  if (n.includes('processor') || n.includes('ryzen') || n.includes('core i')) return '/images/processor-dark.jpg';
+  if (n.includes('monitor') || n.includes('led') || n.includes('lcd')) return '/images/monitor-dark.jpg';
+  if (n.includes('laptop')) return '/images/laptop-dark.jpg';
+  if (n.includes('printer')) return '/images/printer-dark.jpg';
+  if (n.includes('router')) return '/images/router-dark.jpg';
+  if (n.includes('switch')) return '/images/poe-switch-dark.jpg';
+  if (n.includes('nvme') || n.includes('m.2')) return '/images/ssd-nvme-dark.jpg';
+  if (n.includes('ssd')) return '/images/ssd-sata-dark.jpg';
+  if (n.includes('hdd') || n.includes('hard disk')) return '/images/hdd-dark.jpg';
+  if (n.includes('ram') || n.includes('ddr')) return '/images/ram-ddr4-dark.jpg';
+  if (n.includes('ups')) return '/images/ups-dark.jpg';
+  if (n.includes('pen drive') || n.includes('usb')) return '/images/pendrive-dark.jpg';
+  if (n.includes('cable')) return '/images/cat6-roll-dark.jpg';
   return '/images/hardware-macro.jpg';
 }
 

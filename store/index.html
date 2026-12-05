@@ -866,15 +866,46 @@
         let tallyLimit = 12;
 
         function getTallyVisual(group, name) {
-            const g = `${group} ${name}`.toLowerCase();
-            if (g.includes('ram') || g.includes('ddr')) return '../assets/images/products/ram-ddr4-dark.jpg';
-            if (g.includes('nvme') || g.includes('m.2')) return '../assets/images/products/ssd-nvme-dark.jpg';
-            if (g.includes('ssd') || g.includes('hard disk') || g.includes('hdd') || g.includes('pen drive')) return '../assets/images/products/ssd-sata-dark.jpg';
-            if (g.includes('m12')) return '../assets/images/products/m12-cable-dark.jpg';
-            if (g.includes('cabel') || g.includes('cable') || g.includes('connector')) return '../assets/images/products/cat6-roll-dark.jpg';
-            if (g.includes('switch') || g.includes('router')) return '../assets/images/products/poe-switch-dark.jpg';
-            if (g.includes('server') || g.includes('ups') || g.includes('camera') || g.includes('dvr')) return '../assets/images/enterprise-rack.jpg';
-            if (g.includes('laptop') || g.includes('desktop') || g.includes('aio') || g.includes('led') || g.includes('lcd')) return '../assets/images/hero-studio.jpg';
+            const grp = String(group || '').trim().toUpperCase();
+            const n = String(name || '').toLowerCase();
+
+            // Exact Tally Stock Group match FIRST (prevents e.g. "MOTHERBOARD ... DDR4" matching RAM)
+            if (grp === 'MOTHER BOARD') return '../assets/images/products/motherboard-dark.jpg';
+            if (grp === 'PROCESSOR') return '../assets/images/products/processor-dark.jpg';
+            if (grp === 'LED/LCD') return '../assets/images/products/monitor-dark.jpg';
+            if (grp === 'LAPTOP') return '../assets/images/products/laptop-dark.jpg';
+            if (grp === 'PRINTER') return '../assets/images/products/printer-dark.jpg';
+            if (grp === 'ROUTER') return '../assets/images/products/router-dark.jpg';
+            if (grp === 'SWITCHES') return '../assets/images/products/poe-switch-dark.jpg';
+            if (grp === 'CABELS') return '../assets/images/products/cat6-roll-dark.jpg';
+            if (grp === 'CONNECTORS') return n.includes('m12') ? '../assets/images/products/m12-cable-dark.jpg' : '../assets/images/products/connectors-dark.jpg';
+            if (grp === 'RAM') return '../assets/images/products/ram-ddr4-dark.jpg';
+            if (grp === 'PEN DRIVE') return '../assets/images/products/pendrive-dark.jpg';
+            if (grp === 'UPS') return '../assets/images/products/ups-dark.jpg';
+            if (grp === 'AIO') return '../assets/images/products/aio-dark.jpg';
+            if (grp === 'DESKTOP') return '../assets/images/products/desktop-dark.jpg';
+            if (grp === 'SERVER') return '../assets/images/enterprise-rack.jpg';
+            if (grp === 'HARD DISK') {
+                if (n.includes('nvme') || n.includes('m.2')) return '../assets/images/products/ssd-nvme-dark.jpg';
+                if (n.includes('ssd')) return '../assets/images/products/ssd-sata-dark.jpg';
+                return '../assets/images/products/hdd-dark.jpg';
+            }
+
+            // Secondary name-based fallback for any future groups
+            if (n.includes('motherboard')) return '../assets/images/products/motherboard-dark.jpg';
+            if (n.includes('processor') || n.includes('ryzen') || n.includes('core i')) return '../assets/images/products/processor-dark.jpg';
+            if (n.includes('monitor') || n.includes('led') || n.includes('lcd')) return '../assets/images/products/monitor-dark.jpg';
+            if (n.includes('laptop')) return '../assets/images/products/laptop-dark.jpg';
+            if (n.includes('printer')) return '../assets/images/products/printer-dark.jpg';
+            if (n.includes('router')) return '../assets/images/products/router-dark.jpg';
+            if (n.includes('switch')) return '../assets/images/products/poe-switch-dark.jpg';
+            if (n.includes('nvme') || n.includes('m.2')) return '../assets/images/products/ssd-nvme-dark.jpg';
+            if (n.includes('ssd')) return '../assets/images/products/ssd-sata-dark.jpg';
+            if (n.includes('hdd') || n.includes('hard disk')) return '../assets/images/products/hdd-dark.jpg';
+            if (n.includes('ram') || n.includes('ddr')) return '../assets/images/products/ram-ddr4-dark.jpg';
+            if (n.includes('ups')) return '../assets/images/products/ups-dark.jpg';
+            if (n.includes('pen drive') || n.includes('usb')) return '../assets/images/products/pendrive-dark.jpg';
+            if (n.includes('cable')) return '../assets/images/products/cat6-roll-dark.jpg';
             return '../assets/images/hardware-macro.jpg';
         }
 

@@ -127,7 +127,7 @@ function QuotationForm({
         unit: suggestion.unit || 'nos',
         hsnCode: suggestion.hsnCode || '',
         tallySku: suggestion.tallySku || items[index].tallySku || '',
-        tallyStockQty: typeof suggestion.tallyStockQty === 'number' ? suggestion.tallyStockQty : items[index].tallyStockQty,
+        tallyStockLevel: suggestion.tallyStockLevel || items[index].tallyStockLevel || '',
         tallyUnit: suggestion.tallyUnit || items[index].tallyUnit || '',
       };
       return { ...prev, items };
@@ -153,7 +153,7 @@ function QuotationForm({
         items: [...existingNonEmpty, newRow],
       };
     });
-    toast.success(`Added ${tallyItem.tally_name} (${tallyItem.stock_qty} in stock)`);
+    toast.success(`Added ${tallyItem.tally_name} (${tallyItem.stock_level === 'low' ? 'Low stock — confirm qty' : 'In stock'})`);
   };
 
   const applyTemplate = (template) => {
@@ -386,7 +386,7 @@ function QuotationForm({
                                       <span className="font-medium text-surface-900 block truncate">{s.name}</span>
                                       {s.isTally && (
                                         <span className="text-[10px] font-mono text-emerald-700">
-                                          TALLY · {s.tallyGroup} · {s.tallyStockQty} {s.tallyUnit} in stock
+                                          TALLY · {s.tallyGroup} · {s.tallyStockLevel === 'low' ? 'Low stock' : 'In stock'}
                                         </span>
                                       )}
                                     </div>
@@ -434,14 +434,14 @@ function QuotationForm({
                         </div>
                         <div className="mt-3 pt-3 border-t border-surface-200 flex items-center justify-between gap-2">
                           <div>
-                            {typeof item.tallyStockQty === 'number' && (
-                              item.quantity > item.tallyStockQty ? (
+                            {item.tallyStockLevel && (
+                              item.tallyStockLevel === 'low' ? (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
-                                  <FiAlertTriangle /> Only {item.tallyStockQty} {item.tallyUnit || 'NOS'} in showroom stock
+                                  <FiAlertTriangle /> Low showroom stock — verify qty in Tally
                                 </span>
                               ) : (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                                  Showroom stock: {item.tallyStockQty} {item.tallyUnit || 'NOS'}
+                                  Showroom: In Stock
                                 </span>
                               )
                             )}

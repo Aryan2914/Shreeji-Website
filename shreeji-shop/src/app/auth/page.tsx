@@ -264,7 +264,7 @@ export default function AuthPage() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="9825012345"
+                placeholder="e.g. +91 93777 04344"
                 className={inputClass}
               />
             </div>

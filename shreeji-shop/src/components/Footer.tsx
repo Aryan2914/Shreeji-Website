@@ -10,21 +10,21 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
             <div>
-              <dt className="font-display font-semibold text-white text-sm">2-Hour Ahmedabad Dispatch</dt>
+              <dt className="font-display font-semibold text-white text-sm">Same-Day Ahmedabad Dispatch</dt>
               <dd className="text-[#9aa6ba] mt-1 leading-relaxed">
-                Direct Porter fulfillment across Ahmedabad and Gandhinagar pincodes.
+                Direct Porter fulfillment across Ahmedabad &amp; Gandhinagar (Mon–Sat, 10:00–19:00 IST, subject to stock).
               </dd>
             </div>
             <div>
               <dt className="font-display font-semibold text-white text-sm">18% GST Tax Invoices</dt>
               <dd className="text-[#9aa6ba] mt-1 leading-relaxed">
-                Official OEM warranty hardware with compliant B2B GST input credit billing.
+                Official OEM warranty hardware billed from TallyPrime with compliant B2B GST input credit invoices.
               </dd>
             </div>
             <div>
-              <dt className="font-display font-semibold text-white text-sm">Navrangpura Counter Pickup</dt>
+              <dt className="font-display font-semibold text-white text-sm">Maninagar Counter Pickup</dt>
               <dd className="text-[#9aa6ba] mt-1 leading-relaxed">
-                Live stock verification and walk-in counter collection on C.G. Road.
+                Live stock verification and walk-in counter collection at Sakar Complex, Jawahar Chowk.
               </dd>
             </div>
             <div>
@@ -48,7 +48,7 @@ export function Footer() {
               Gujarat’s enterprise distributor for structured Cat6/Cat6A cabling, Crucial &amp; Kingston memory, Samsung NVMe SSDs, and IP67 industrial M12 connectivity.
             </p>
             <div className="text-xs text-[#9aa6ba] space-y-1 font-mono tabular-nums pt-1">
-              <p>GSTIN · 24AABCS1234F1Z5</p>
+              <p>GST Billing · Official TallyPrime Tax Invoice</p>
               <p>State Code · 24 (Gujarat CGST + SGST)</p>
             </div>
           </div>
@@ -65,12 +65,14 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="text-xs font-semibold text-white mb-4">Procurement</h4>
+            <h4 className="text-xs font-semibold text-white mb-4">Procurement &amp; Legal</h4>
             <ul className="space-y-2.5 text-xs text-[#9aa6ba]">
               <li><Link href="/request-quote" className="hover:text-white transition-colors">Project BOM / RFQ</Link></li>
               <li><Link href="/auth" className="hover:text-white transition-colors">B2B Account</Link></li>
               <li><Link href="/cart" className="hover:text-white transition-colors">Cart &amp; Tiers</Link></li>
-              <li><Link href="/track/SI-240901-0001" className="hover:text-white transition-colors">Track Dispatch</Link></li>
+              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy (DPDP)</Link></li>
+              <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+              <li><Link href="/refund" className="hover:text-white transition-colors">Returns &amp; Warranty</Link></li>
             </ul>
           </div>
 
@@ -78,7 +80,7 @@ export function Footer() {
             <h4 className="text-xs font-semibold text-white mb-4">Showroom &amp; Counter</h4>
             <div className="flex items-start gap-2.5 text-xs text-[#9aa6ba]">
               <MapPin className="w-4 h-4 text-[#7aa8ff] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>Shop 14, Commercial Center, Near Navrangpura Bus Stand, C.G. Road, Ahmedabad 380009</span>
+              <span>Sakar Complex, 5, Jawahar Chowk, Maninagar, Ahmedabad – 380008, Gujarat</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-[#9aa6ba] font-mono tabular-nums">
               <Phone className="w-4 h-4 text-[#7aa8ff] shrink-0" aria-hidden="true" />
@@ -99,7 +101,7 @@ export function Footer() {
       <div className="border-t border-[#1e2636] py-5 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#7c899e]">
           <p>© 2026 Shreeji Infotech. All rights reserved.</p>
-          <p>Compliant with Indian GST &amp; E-Commerce Regulations.</p>
+          <p>Grievance Officer: Aryan Parikh · sales@shreejiinfo.in · Ahmedabad, Gujarat</p>
         </div>
       </div>
     </footer>

@@ -55,7 +55,7 @@ function RequestQuoteForm() {
           B2B Quotation Request Received
         </h1>
         <p className="text-xs text-[#9aa7bd] max-w-md mx-auto leading-relaxed">
-          Reference Number: <strong className="font-mono text-white">{quoteRef}</strong>. Our enterprise sales engineering desk in Navrangpura will review your BOM and send an official stamped GST quotation with tier pricing within 2 business hours.
+          Reference Number: <strong className="font-mono text-white">{quoteRef}</strong>. Our enterprise sales engineering desk in Maninagar will review your BOM and send an official stamped GST quotation with tier pricing during business hours (Mon–Sat, 10:00–20:00 IST).
         </p>
 
         <div className="p-5 rounded-2xl bg-[#0c111d] border border-white/10 text-xs text-[#cbd5e1] text-left max-w-md mx-auto space-y-2">
@@ -86,7 +86,7 @@ function RequestQuoteForm() {
           Request a Custom Volume Project Quotation
         </h1>
         <p className="text-xs sm:text-sm text-[#9aa7bd] max-w-2xl leading-relaxed">
-          For large turnkey infrastructure installations, government/educational tenders, system integrators, and OEM volume orders. Get direct manufacturer-backed pricing, credit terms, and guaranteed stock allocation.
+          For large turnkey infrastructure installations, government/educational tenders, system integrators, and OEM volume orders. Get direct manufacturer-backed pricing, credit terms, and priority stock allocation.
         </p>
       </div>
 
@@ -149,7 +149,7 @@ function RequestQuoteForm() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="9825012345"
+                  placeholder="e.g. +91 93777 04344"
                   className={inputClass}
                 />
               </div>
@@ -204,6 +204,10 @@ function RequestQuoteForm() {
               <FileSpreadsheet className="w-4 h-4" />
               <span>Submit Project RFQ for Direct Wholesale Pricing</span>
             </button>
+            <p className="text-[11px] text-[#9aa7bd] text-center">
+              Your details are used solely to prepare your hardware quotation. See our{' '}
+              <Link href="/privacy" className="text-[#60a5fa] underline">Privacy Policy (DPDP Act 2023)</Link>.
+            </p>
           </form>
         </div>
 
@@ -227,7 +231,7 @@ function RequestQuoteForm() {
               </div>
               <div className="flex items-center gap-2.5 text-[#cbd5e1]">
                 <Building2 className="w-4 h-4 text-[#60a5fa] shrink-0" />
-                <span>Navrangpura Showroom &amp; Warehouse</span>
+                <span>Sakar Complex, Maninagar, Ahmedabad 380008</span>
               </div>
             </div>
           </div>

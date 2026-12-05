@@ -5,7 +5,15 @@ import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search, ArrowRight, X, FileSpreadsheet, Layers, PackageCheck } from 'lucide-react';
 import { PRODUCTS, CATEGORIES } from '@/lib/catalog';
-import type { TallyInventoryItem } from '@/lib/tally-inventory';
+
+type PublicInventoryItem = {
+  sku: string;
+  tally_name: string;
+  group: string;
+  in_stock?: boolean;
+  stock_level?: 'available' | 'low' | 'out';
+  selling_price: number | null;
+};
 
 type SearchResult = {
   type: 'product' | 'category' | 'tally';
@@ -20,7 +28,7 @@ export function CommandSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [tallyItems, setTallyItems] = useState<TallyInventoryItem[]>([]);
+  const [tallyItems, setTallyItems] = useState<PublicInventoryItem[]>([]);
   const tallyLoadedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
 

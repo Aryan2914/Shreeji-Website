@@ -831,6 +831,9 @@
                         <li><a href="cart.html">Shopping Cart</a></li>
                         <li><a href="checkout.html">Checkout</a></li>
                         <li><a href="../">Main Showroom Site</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms of Service</a></li>
+                        <li><a href="/refund">Returns &amp; Warranty</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -843,8 +846,8 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Shreeji Infotech. All rights reserved.</p>
-                <p class="mono-num">GST Invoices Included on All Orders</p>
+                <p>&copy; 2026 Shreeji Infotech. All rights reserved. <a href="/privacy" style="color:inherit;text-decoration:underline;margin-left:8px;">Privacy</a> &middot; <a href="/terms" style="color:inherit;text-decoration:underline;">Terms</a> &middot; <a href="/refund" style="color:inherit;text-decoration:underline;">Returns</a></p>
+                <p class="mono-num">Official TallyPrime GST Tax Invoices on All Confirmed Orders</p>
             </div>
         </div>
     </footer>
@@ -1062,8 +1065,7 @@
                         ...p,
                         price: nextPrice,
                         originalPrice: nextMrp,
-                        inStock: tally.stock_qty > 0,
-                        liveQty: tally.stock_qty,
+                        inStock: typeof tally.in_stock === 'boolean' ? tally.in_stock : tally.stock_qty > 0,
                     };
                 });
 
@@ -1103,7 +1105,7 @@
             if (filtered.length === 0) {
                 grid.innerHTML = `
                     <div style="grid-column:1/-1;text-align:center;padding:56px 24px;border-radius:20px;background:#0c111d;border:1px solid rgba(255,255,255,0.09);">
-                        <p style="font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px;">No hardware matched "${searchQuery}"</p>
+                        <p style="font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px;">No hardware matched "${escHtml(searchQuery)}"</p>
                         <p style="font-size:0.86rem;color:var(--text-secondary);">Try searching DDR4, NVMe, SATA, or switch back to All Hardware.</p>
                     </div>`;
                 return;

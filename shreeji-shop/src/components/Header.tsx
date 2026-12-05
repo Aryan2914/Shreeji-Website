@@ -50,13 +50,13 @@ export function Header() {
           <div className="flex items-center gap-2 min-w-0">
             <Truck className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" aria-hidden="true" />
             <span className="truncate">
-              <strong className="text-white font-semibold">Ahmedabad Express:</strong> 2-hour Porter dispatch on in-stock orders
+              <strong className="text-white font-semibold">Ahmedabad Express:</strong> Same-day Porter dispatch on in-stock orders (Mon–Sat 10:00–19:00 IST)
             </span>
           </div>
           <div className="hidden md:flex items-center gap-5 shrink-0">
             <span className="inline-flex items-center gap-1.5 text-[#9aa7bd]">
               <MapPin className="w-3.5 h-3.5 text-[#60a5fa]" aria-hidden="true" />
-              Navrangpura Counter · Mon–Sat 10:00–20:00
+              Maninagar Counter · Mon–Sat 10:00–20:00
             </span>
             <Link
               href="/request-quote"

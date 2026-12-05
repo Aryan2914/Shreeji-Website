@@ -35,7 +35,7 @@ export const GST_RATES = {
     accessories: 18,
     default: 18
 };
-export const COMPANY_GSTIN = "24XXXXXXXXXXXXX"; // TODO: Replace with actual GSTIN
+export const COMPANY_GSTIN = ""; // Issued on official TallyPrime tax invoice upon dispatch
 export const COMPANY_NAME = "Shreeji Infotech";
 export const COMPANY_ADDRESS = "Sakar Complex, 5, Jawahar Chowk, Maninagar, Ahmedabad - 380008, Gujarat";
 
@@ -411,14 +411,15 @@ export function formatPrice(amount) {
 export async function initiateRazorpayCheckout({ orderId, amount, currency = 'INR', name, email, phone, description, prefill = {} }) {
     return new Promise((resolve, reject) => {
         if (RAZORPAY_KEY_ID.includes('XXXXX') || !window.Razorpay) {
-            showToast('Processing test payment gateway transaction...', 'info');
+            showToast('Order request recorded. Our sales desk will send an official Razorpay / UPI payment link.', 'info');
             setTimeout(() => {
                 resolve({
-                    razorpay_payment_id: 'pay_demo_' + Math.random().toString(36).substring(2, 10),
-                    razorpay_order_id: orderId || 'order_demo_' + Date.now(),
-                    razorpay_signature: 'sig_demo_' + Date.now()
+                    razorpay_payment_id: null,
+                    razorpay_order_id: orderId || 'REQ-' + Date.now(),
+                    razorpay_signature: null,
+                    paymentStatus: 'pending_verification'
                 });
-            }, 1200);
+            }, 600);
             return;
         }
         const options = {
@@ -464,8 +465,8 @@ export async function createOrder(orderData) {
         userId,
         userEmail,
         userPhone,
-        status: orderData.status || (orderData.isCOD ? 'pending' : 'confirmed'),
-        paymentStatus: orderData.paymentStatus || (orderData.isCOD ? 'pending' : 'paid'),
+        status: 'pending_verification',
+        paymentStatus: 'pending_verification',
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         timeline: [{
@@ -558,7 +559,11 @@ export function showToast(message, type = 'info') {
     const icons = { success: 'ph-check-circle-fill', error: 'ph-x-circle-fill', info: 'ph-info-fill' };
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    toast.innerHTML = `<i class="ph-fill ${icons[type] || icons.info}"></i> ${message}`;
+    const icon = document.createElement('i');
+    icon.className = `ph-fill ${icons[type] || icons.info}`;
+    icon.setAttribute('aria-hidden', 'true');
+    toast.appendChild(icon);
+    toast.appendChild(document.createTextNode(' ' + String(message ?? '')));
     container.appendChild(toast);
     setTimeout(() => {
         toast.classList.add('toast-out');

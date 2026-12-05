@@ -1,49 +1,122 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Leads collection (contact/enquiry forms)
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        (request.auth.token.email == 'aryanparikh2904@gmail.com' &&
+         request.auth.token.email_verified == true)
+      );
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    // Leads collection (contact / enquiry / chatbot forms)
+    // Strict create-only with type & length limits; NEVER readable or writable publicly!
     match /leads/{leadId} {
-      allow create: if request.resource.data.name != null 
-                    && request.resource.data.phone != null;
-      allow read, update: if true;
-      allow delete: if false; 
+      allow create: if request.resource.data.keys().hasOnly([
+                        'type', 'name', 'company', 'phone', 'email',
+                        'requirement', 'message', 'source', 'timestamp', 'status'
+                      ])
+                    && isNonEmptyString(request.resource.data.name, 100)
+                    && isNonEmptyString(request.resource.data.phone, 24)
+                    && isOptionalString(request.resource.data.company, 120)
+                    && isOptionalString(request.resource.data.email, 120)
+                    && isOptionalString(request.resource.data.requirement, 200)
+                    && isOptionalString(request.resource.data.message, 1500)
+                    && isOptionalString(request.resource.data.type, 40)
+                    && isOptionalString(request.resource.data.source, 80)
+                    && request.resource.data.status == 'New';
+      allow read, update, delete: if isAdmin();
     }
 
-    // Orders collection
+    // Orders collection — client cannot mark orders "paid" or alter other users' orders
     match /orders/{orderId} {
-      allow create: if request.auth != null || request.resource.data.deliveryAddress.phone != null;
-      allow read: if request.auth != null && (resource.data.userId == request.auth.uid || request.auth.token.admin == true);
-      allow update: if request.auth != null;
+      allow create: if request.resource.data.paymentStatus in ['pending', 'pending_verification']
+                    && request.resource.data.status in ['pending', 'pending_verification']
+                    && request.resource.data.deliveryAddress is map
+                    && isNonEmptyString(request.resource.data.deliveryAddress.phone, 24)
+                    && (
+                      (isSignedIn() && request.resource.data.userId == request.auth.uid) ||
+                      (!isSignedIn() && request.resource.data.userId is string && request.resource.data.userId.matches('^guest_[0-9]+$'))
+                    );
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
     }
 
-    // Carts & Wishlists
+    // Carts & Wishlists — strict owner-only with payload bounds
     match /carts/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId)
+                   && request.resource.data.items is list
+                   && request.resource.data.items.size() <= 50;
     }
 
     match /wishlists/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId)
+                   && request.resource.data.items is list
+                   && request.resource.data.items.size() <= 100;
     }
 
-    // Users profiles
+    // User profiles — prevent self-escalation of tier, role, isAdmin, or loyaltyPoints
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+                    && request.resource.data.uid == userId
+                    && (!('role' in request.resource.data) || request.resource.data.role == 'customer')
+                    && (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false)
+                    && (!('tier' in request.resource.data) || request.resource.data.tier == 'retail')
+                    && (!('loyaltyPoints' in request.resource.data) || request.resource.data.loyaltyPoints == 0);
+      allow update: if isAdmin() || (
+                      isOwner(userId)
+                      && !request.resource.data.diff(resource.data).affectedKeys()
+                          .hasAny(['uid', 'role', 'isAdmin', 'tier', 'loyaltyPoints'])
+                    );
+      allow delete: if isAdmin();
     }
 
-    // Public catalog & coupons
+    // Public catalog & coupons — admin-only writes!
     match /products/{productId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
 
     match /coupons/{couponId} {
       allow read: if true;
+      allow write: if isAdmin();
     }
 
+    // Reviews — only approved reviews public; authors cannot self-approve
     match /reviews/{reviewId} {
-      allow read: if true;
-      allow create: if request.auth != null;
+      allow read: if resource.data.approved == true || isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.approved == false
+                    && request.resource.data.rating is number
+                    && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+                    && isNonEmptyString(request.resource.data.body, 1500);
+      allow update, delete: if isAdmin();
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

@@ -64,12 +64,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     score += tok.length >= 4 ? 3 : 2;
                 }
             }
-            if (score > 0 && item.stock_qty > 0) {
+            const isAvailable = typeof item.in_stock === 'boolean' ? item.in_stock : item.stock_qty > 0;
+            if (score > 0 && isAvailable) {
                 scored.push({ item, score });
             }
         }
 
-        scored.sort((a, b) => b.score - a.score || b.item.stock_qty - a.item.stock_qty);
+        scored.sort((a, b) => b.score - a.score);
         return scored.slice(0, 5).map(s => s.item);
     }
 

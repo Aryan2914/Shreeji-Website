@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       id: 1,
       name: isBiz ? 'TechCorp Solutions' : 'Aryan Patel',
       email,
-      phone: '9825012345',
+      phone: '+91 93777 04344',
       account_type: isBiz ? 'business' : 'personal',
       business_name: isBiz ? 'TechCorp Solutions Pvt Ltd' : undefined,
       gstin: isBiz ? '24AAACT1234F1Z1' : undefined,

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -116,8 +116,8 @@
         if (orderId) {
             document.getElementById('orderIdPill').textContent = 'Order #' + orderId.substring(0, 12).toUpperCase();
             document.getElementById('detailInvoice').textContent = invoiceNo || '-';
-            document.getElementById('detailTotal').textContent = total ? 'â‚¹' + parseInt(total).toLocaleString('en-IN') : '-';
-            document.getElementById('detailPayment').textContent = paid === '1' ? 'âœ“ Paid via Razorpay' : 'Cash on Delivery';
+            document.getElementById('detailTotal').textContent = total ? '₹' + parseInt(total).toLocaleString('en-IN') : '-';
+            document.getElementById('detailPayment').textContent = paid === '1' ? 'Verified Online Payment' : 'Pending Stock & Payment Confirmation';
 
             const delivery = new Date();
             delivery.setDate(delivery.getDate() + 5);

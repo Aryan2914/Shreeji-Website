@@ -192,7 +192,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             {availableStock > 0 ? (
               <span className="text-[#2dd4bf] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#2dd4bf]" />
-                {availableStock} Units Ready in Navrangpura Showroom
+                In Stock · Ready at Maninagar Showroom
               </span>
             ) : (
               <span className="text-red-400">Out of Stock (Available on 24h backorder)</span>
@@ -302,10 +302,9 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
         {/* Detailed Long Description */}
         <div className="p-6 rounded-2xl bg-[#0c111d] border border-white/10 space-y-3">
           <h3 className="font-display text-sm font-bold text-white">Product Overview &amp; Features</h3>
-          <div
-            className="text-xs text-[#9aa7bd] leading-relaxed space-y-2 [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-4"
-            dangerouslySetInnerHTML={{ __html: product.description }}
-          />
+          <p className="text-xs text-[#9aa7bd] leading-relaxed whitespace-pre-line">
+            {product.description.replace(/<[^>]*>/g, '')}
+          </p>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -108,7 +108,7 @@
                 <div class="payment-icons" style="justify-content:center;">
                     <span class="payment-icon">UPI</span><span class="payment-icon">VISA</span><span class="payment-icon">MC</span><span class="payment-icon">RUPAY</span><span class="payment-icon">EMI</span><span class="payment-icon">COD</span>
                 </div>
-                <div style="font-size:0.72rem;color:var(--mid-gray);text-align:center;margin-top:8px;">Powered by <strong>Razorpay</strong> â€” 256-bit SSL Encrypted</div>
+                <div style="font-size:0.72rem;color:var(--mid-gray);text-align:center;margin-top:8px;">Stock verified before payment · Official TallyPrime GST Tax Invoice on dispatch</div>
             </div>
         </div>
 
@@ -311,8 +311,9 @@ window.applyCouponCode = async () => {
         const { coupon, discount } = await applyCoupon(code, subtotal, auth.currentUser?.uid);
         appliedCoupon = coupon;
         couponDiscount = discount;
+        const safeCode = code.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         document.getElementById('couponResult').style.display = 'block';
-        document.getElementById('couponResult').innerHTML = `<div class="coupon-success"><i class="ph-fill ph-tag"></i> "${code}" applied! You save â‚¹${discount.toLocaleString('en-IN')} <button onclick="removeCoupon()" style="background:none;border:none;color:var(--badge-sale);cursor:pointer;margin-left:auto;font-size:0.82rem;">Remove</button></div>`;
+        document.getElementById('couponResult').innerHTML = `<div class="coupon-success"><i class="ph-fill ph-tag"></i> "${safeCode}" applied! You save ₹${discount.toLocaleString('en-IN')} <button type="button" onclick="removeCoupon()" style="background:none;border:none;color:var(--badge-sale);cursor:pointer;margin-left:auto;font-size:0.82rem;">Remove</button></div>`;
         updateSummary();
     } catch (err) {
         showToast(err.message, 'error');

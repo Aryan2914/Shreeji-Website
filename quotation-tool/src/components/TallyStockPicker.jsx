@@ -157,7 +157,7 @@ function TallyStockPicker({
           ) : (
             filtered.map((item) => {
               const countAdded = addedSkus[item.sku] || 0;
-              const lowStock = item.stock_qty <= 2;
+              const lowStock = item.stock_level === 'low';
               return (
                 <div
                   key={`${item.sku}-${item.tally_name}`}
@@ -175,7 +175,7 @@ function TallyStockPicker({
                             : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         }`}
                       >
-                        {item.stock_qty} {item.unit || 'NOS'} in stock
+                        {lowStock ? 'Low Stock (Verify Qty)' : 'In Stock'}
                       </span>
                       {item.gst_rate && (
                         <span className="text-[11px] font-mono text-surface-500">

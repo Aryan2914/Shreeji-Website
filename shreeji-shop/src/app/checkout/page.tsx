@@ -25,7 +25,7 @@ function CheckoutForm() {
   const [addressLine1, setAddressLine1] = useState('');
   const [city, setCity] = useState('Ahmedabad');
   const [state] = useState('Gujarat');
-  const [pincode, setPincode] = useState('380009');
+  const [pincode, setPincode] = useState('380008');
   const [deliveryMethod, setDeliveryMethod] = useState<'express' | 'pickup' | 'standard'>(
     (initialDelivery === 'pickup' || initialDelivery === 'standard' ? initialDelivery : 'express')
   );
@@ -55,7 +55,7 @@ function CheckoutForm() {
       const orderData = {
         order_number: generatedOrderNumber,
         invoice_number: `SI/25-26/${randomSeq}`,
-        status: deliveryMethod === 'express' ? 'porter_assigned' : 'processing',
+        status: 'pending_verification',
         created_at: new Date().toISOString(),
         items,
         subtotal,
@@ -69,7 +69,7 @@ function CheckoutForm() {
         address: `${addressLine1}, ${city}, ${state} ${pincode}`,
         company_name: needGstInvoice ? companyName : null,
         gstin: needGstInvoice ? gstin : null,
-        payment_method: 'Razorpay UPI/NetBanking',
+        payment_method: 'Pending Verified Payment Link / UPI',
       };
 
       localStorage.setItem(`order_${generatedOrderNumber}`, JSON.stringify(orderData));
@@ -99,10 +99,10 @@ function CheckoutForm() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.025em]">
-          Secure Order Checkout
+          Proforma Order Request
         </h1>
         <p className="text-xs text-[#9aa7bd] mt-1">
-          Direct dispatch from Shreeji Infotech Navrangpura Warehouse with 18% GST Input Credit invoice.
+          Direct dispatch from Shreeji Infotech Maninagar Showroom with official 18% GST Tax Invoice issued from TallyPrime upon dispatch.
         </p>
       </div>
 
@@ -137,7 +137,7 @@ function CheckoutForm() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="9825012345"
+                  placeholder="e.g. +91 93777 04344"
                   className={inputClass}
                 />
               </div>
@@ -247,16 +247,16 @@ function CheckoutForm() {
               {[
                 {
                   id: 'express' as const,
-                  title: 'Porter 2-Hour Express',
-                  sub: 'Guaranteed same-day Porter driver delivery',
+                  title: 'Ahmedabad Express Dispatch',
+                  sub: 'Same-day Porter delivery (Mon–Sat 10:00–19:00 IST, subject to stock)',
                   badge: totalAmount >= 5000 ? 'FREE EXPRESS' : '₹150 Charge',
                   badgeColor: 'text-[#60a5fa]',
                 },
                 {
                   id: 'pickup' as const,
                   title: 'Counter Pickup',
-                  sub: 'C.G. Road Navrangpura Showroom',
-                  badge: 'FREE (Instant)',
+                  sub: 'Sakar Complex, Maninagar Showroom (380008)',
+                  badge: 'FREE (Walk-In)',
                   badgeColor: 'text-[#2dd4bf]',
                 },
                 {
@@ -355,15 +355,15 @@ function CheckoutForm() {
               className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-[#2563eb]/25 flex items-center justify-center gap-2 cursor-pointer"
             >
               <CreditCard className="w-4 h-4" />
-              <span>{isProcessing ? 'Connecting Razorpay Gateway…' : `Pay ₹${finalPayable.toFixed(2)} via Razorpay`}</span>
+              <span>{isProcessing ? 'Generating Proforma Order Request…' : `Submit Order Request (₹${finalPayable.toFixed(2)} Est.)`}</span>
             </button>
 
             <div className="text-[11px] text-[#9aa7bd] space-y-1 text-center pt-2">
               <p className="flex items-center justify-center gap-1.5 font-semibold text-[#cbd5e1]">
                 <Lock className="w-3.5 h-3.5 text-[#2dd4bf]" />
-                <span>UPI · Credit/Debit Cards · NetBanking · Corporate Cards</span>
+                <span>No Online Charge Yet · Stock &amp; Payment Verified by Sales Desk</span>
               </p>
-              <p>Instant GST tax invoice generated &amp; available for download immediately.</p>
+              <p>Our sales team confirms stock and shares a verified UPI/NEFT payment link. Official GST Tax Invoice is issued from TallyPrime upon dispatch. By submitting, you agree to our <a href="/terms" className="text-[#60a5fa] underline">Terms</a> &amp; <a href="/privacy" className="text-[#60a5fa] underline">Privacy Policy</a>.</p>
             </div>
           </div>
         </div>

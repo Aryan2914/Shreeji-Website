@@ -40,7 +40,7 @@ export function ExpressBadge({ compact = false }: ExpressBadgeProps) {
             Check delivery pincode
           </h4>
           <p className="text-xs text-[#9aa7bd] mt-0.5">
-            Direct dispatch from our Navrangpura warehouse via Porter On-Demand.
+            Direct dispatch from our Maninagar showroom via Porter On-Demand (Mon–Sat 10:00–19:00 IST, subject to stock).
           </p>
         </div>
         <span className="shrink-0 font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-[#2563eb]/20 text-[#60a5fa] border border-[#60a5fa]/30">
@@ -59,7 +59,7 @@ export function ExpressBadge({ compact = false }: ExpressBadgeProps) {
             type="text"
             inputMode="numeric"
             autoComplete="postal-code"
-            placeholder="Enter 6-digit pincode (e.g. 380009)…"
+            placeholder="Enter 6-digit pincode (e.g. 380008)…"
             maxLength={6}
             value={pincode}
             onChange={(e) => {
@@ -81,7 +81,7 @@ export function ExpressBadge({ compact = false }: ExpressBadgeProps) {
         {status === 'eligible' && (
           <div className="mt-2.5 flex items-center gap-2 text-xs font-medium text-[#2dd4bf] bg-[#2dd4bf]/10 p-2.5 rounded-lg border border-[#2dd4bf]/25">
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Pincode {pincode} qualifies for same-day 2-hour Porter dispatch.</span>
+            <span>Pincode {pincode} qualifies for same-day Ahmedabad Porter dispatch (Mon–Sat, 10:00–19:00 IST, subject to stock).</span>
           </div>
         )}
 

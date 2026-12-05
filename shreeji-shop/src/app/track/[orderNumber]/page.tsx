@@ -38,9 +38,23 @@ interface OrderRecord {
   payment_method: string;
 }
 
+function escHtml(value: unknown): string {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => {
+    const map: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+    return map[ch] || ch;
+  });
+}
+
 export default function OrderTrackingPage() {
   const params = useParams();
-  const orderNumber = params?.orderNumber as string;
+  const rawOrderNumber = String(params?.orderNumber ?? '');
+  const orderNumber = rawOrderNumber.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) || 'SI-ORDER';
 
   const [order, setOrder] = useState<OrderRecord | null>(null);
   const [loading, setLoading] = useState(true);
@@ -59,48 +73,34 @@ export default function OrderTrackingPage() {
       }
     }
 
-    setOrder({
-      order_number: orderNumber,
-      invoice_number: 'SI/25-26/1042',
-      status: 'porter_assigned',
-      created_at: new Date().toISOString(),
-      items: [
-        {
-          sku_id: 101,
-          product_name: 'D-Link Cat6 UTP Solid Copper 305m Cable Roll (Blue)',
-          sku_code: 'NCB-C6UBLUR-305',
-          variant_label: '305m Box (Blue)',
-          unit_price: 5450,
-          quantity: 2,
-        },
-      ],
-      subtotal: 9237.28,
-      cgst_amount: 831.36,
-      sgst_amount: 831.36,
-      delivery_charge: 0,
-      total_amount: 10900.0,
-      delivery_method: 'express',
-      customer_name: 'Aryan Patel',
-      customer_phone: '9825012345',
-      address: '402, Titanium City Center, Prahlad Nagar, Ahmedabad 380015',
-      company_name: 'Tech Solutions Gujarat',
-      gstin: '24AAACT1234F1Z1',
-      payment_method: 'Razorpay UPI (Captured)',
-    });
+    setOrder(null);
     setLoading(false);
   }, [orderNumber]);
 
-  const handleDownloadInvoice = () => {
+  const handleDownloadEstimate = () => {
     if (!order) return;
-    const printWindow = window.open('', '_blank');
+    const printWindow = window.open('', '_blank', 'noopener,noreferrer');
     if (!printWindow) return;
+
+    const rowsHtml = order.items
+      .map(
+        (item) => `
+          <tr>
+            <td><strong>${escHtml(item.product_name)}</strong><br/><small style="color:#666;">${escHtml(item.variant_label)} (${escHtml(item.sku_code)})</small></td>
+            <td>${Number(item.quantity) || 1}</td>
+            <td>₹${(Number(item.unit_price) / 1.18).toFixed(2)}</td>
+            <td>18%</td>
+            <td style="text-align:right;font-weight:bold;">₹${(Number(item.unit_price) * Number(item.quantity)).toFixed(2)}</td>
+          </tr>`
+      )
+      .join('');
 
     printWindow.document.write(`
       <!DOCTYPE html>
-      <html>
+      <html lang="en">
       <head>
         <meta charset="UTF-8" />
-        <title>Tax Invoice - ${order.invoice_number}</title>
+        <title>Proforma Estimate - ${escHtml(order.order_number)}</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #111; max-width: 800px; margin: 0 auto; }
           .header { display: flex; justify-content: space-between; border-bottom: 2px solid #1248a8; padding-bottom: 15px; }
@@ -120,69 +120,54 @@ export default function OrderTrackingPage() {
         <div class="header">
           <div>
             <div class="logo">SHREEJI INFOTECH</div>
-            <div style="font-size: 12px; color: #666; margin-top: 3px;">Enterprise Hardware &amp; Industrial Connectivity</div>
-            <div style="font-size: 11px; color: #666;">C.G. Road, Navrangpura, Ahmedabad 380009</div>
-            <div style="font-size: 11px; color: #666;"><strong>GSTIN: 24AABCS1234F1Z5</strong> (Gujarat State Code: 24)</div>
+            <div style="font-size: 12px; color: #666; margin-top: 3px;">IT Hardware &amp; Enterprise Infrastructure</div>
+            <div style="font-size: 11px; color: #666;">Sakar Complex, 5, Jawahar Chowk, Maninagar, Ahmedabad 380008, Gujarat</div>
+            <div style="font-size: 11px; color: #666;">Phone: +91 93777 04344 · Email: sales@shreejiinfo.in</div>
           </div>
           <div style="text-align: right;">
-            <div class="badge">ORIGINAL TAX INVOICE</div>
-            <div style="font-size: 16px; font-weight: bold; margin-top: 8px;">${order.invoice_number}</div>
-            <div style="font-size: 12px; color: #666;">Order No: ${order.order_number}</div>
-            <div style="font-size: 12px; color: #666;">Date: ${new Date().toLocaleDateString('en-IN')}</div>
+            <div class="badge">PROFORMA ORDER ESTIMATE</div>
+            <div style="font-size: 15px; font-weight: bold; margin-top: 8px;">${escHtml(order.order_number)}</div>
+            <div style="font-size: 12px; color: #666;">Date: ${escHtml(new Date().toLocaleDateString('en-IN'))}</div>
           </div>
         </div>
         <div class="meta-grid">
           <div>
-            <strong>Billed &amp; Shipped To:</strong><br/>
-            ${order.customer_name}<br/>
-            ${order.company_name ? `<strong>${order.company_name}</strong><br/>` : ''}
-            ${order.gstin ? `Buyer GSTIN: <strong>${order.gstin}</strong><br/>` : ''}
-            ${order.address}<br/>
-            Phone: ${order.customer_phone}
+            <strong>Prepared For:</strong><br/>
+            ${escHtml(order.customer_name)}<br/>
+            ${order.company_name ? `<strong>${escHtml(order.company_name)}</strong><br/>` : ''}
+            ${order.gstin ? `Buyer GSTIN: <strong>${escHtml(order.gstin)}</strong><br/>` : ''}
+            ${escHtml(order.address)}<br/>
+            Phone: ${escHtml(order.customer_phone)}
           </div>
           <div style="text-align: right;">
-            <strong>Dispatch Details:</strong><br/>
-            Fulfillment: Porter Express Ahmedabad<br/>
-            Status: Captured &amp; Dispatched<br/>
-            Payment Mode: ${order.payment_method}
+            <strong>Fulfillment Summary:</strong><br/>
+            Dispatch: Ahmedabad Showroom<br/>
+            Status: Pending Confirmation<br/>
+            Payment: ${escHtml(order.payment_method)}
           </div>
         </div>
         <table>
           <thead>
             <tr>
               <th>Description of Goods</th>
-              <th>HSN</th>
               <th>Qty</th>
-              <th>Unit Rate</th>
-              <th>CGST (9%)</th>
-              <th>SGST (9%)</th>
-              <th style="text-align: right;">Total Amount</th>
+              <th>Est. Base Rate</th>
+              <th>GST</th>
+              <th style="text-align: right;">Est. Total</th>
             </tr>
           </thead>
-          <tbody>
-            ${order.items.map((item) => `
-              <tr>
-                <td><strong>${item.product_name}</strong><br/><small style="color: #666;">${item.variant_label} (${item.sku_code})</small></td>
-                <td>85444990</td>
-                <td>${item.quantity}</td>
-                <td>₹${(item.unit_price / 1.18).toFixed(2)}</td>
-                <td>9.0%</td>
-                <td>9.0%</td>
-                <td style="text-align: right; font-weight: bold;">₹${(item.unit_price * item.quantity).toFixed(2)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
+          <tbody>${rowsHtml}</tbody>
         </table>
         <div class="total-box">
-          <div><span>Subtotal (Excl. Tax):</span> <span>₹${order.subtotal.toFixed(2)}</span></div>
-          <div><span>Central GST (CGST 9%):</span> <span>+₹${order.cgst_amount.toFixed(2)}</span></div>
-          <div><span>State GST (SGST 9% Gujarat):</span> <span>+₹${order.sgst_amount.toFixed(2)}</span></div>
-          <div><span>Delivery / Porter Freight:</span> <span>${order.delivery_charge === 0 ? 'FREE' : '₹' + order.delivery_charge.toFixed(2)}</span></div>
-          <div class="grand"><span>Total Amount Payable:</span> <span>₹${order.total_amount.toFixed(2)}</span></div>
+          <div><span>Estimated Taxable Subtotal:</span> <span>₹${Number(order.subtotal).toFixed(2)}</span></div>
+          <div><span>Est. CGST (9%):</span> <span>+₹${Number(order.cgst_amount).toFixed(2)}</span></div>
+          <div><span>Est. SGST (9% Gujarat):</span> <span>+₹${Number(order.sgst_amount).toFixed(2)}</span></div>
+          <div><span>Delivery Estimate:</span> <span>${Number(order.delivery_charge) === 0 ? 'FREE' : '₹' + Number(order.delivery_charge).toFixed(2)}</span></div>
+          <div class="grand"><span>Estimated Payable:</span> <span>₹${Number(order.total_amount).toFixed(2)}</span></div>
         </div>
         <div class="footer">
-          This is a computer-generated GST tax invoice under Section 31 of CGST Act, 2017. Input Tax Credit (ITC) is admissible under Section 16.<br/>
-          Thank you for choosing Shreeji Infotech!
+          This is a non-binding Proforma Order Estimate for order confirmation only — not a GST Tax Invoice.<br/>
+          An official GST Tax Invoice with Shreeji Infotech’s registered Gujarat GSTIN is issued from TallyPrime upon confirmed payment &amp; dispatch.
         </div>
         <script>window.print();</script>
       </body>
@@ -191,49 +176,75 @@ export default function OrderTrackingPage() {
     printWindow.document.close();
   };
 
-  if (loading || !order) {
-    return <div className="p-20 text-center text-xs text-[#9aa7bd]">Loading order dispatch details…</div>;
+  if (loading) {
+    return <div className="p-20 text-center text-xs text-[#9aa7bd]">Loading order details…</div>;
+  }
+
+  if (!order) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-5">
+        <h1 className="font-display text-2xl font-extrabold text-white">
+          Order Reference Not Found on This Device
+        </h1>
+        <p className="text-xs text-[#9aa7bd] leading-relaxed">
+          Reference <strong className="font-mono text-white">{orderNumber}</strong> was not found in this browser’s order history. For live dispatch status or your official TallyPrime GST invoice, contact our Maninagar desk at <strong className="text-white">+91 93777 04344</strong>.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a
+            href={`https://wa.me/919377704344?text=${encodeURIComponent(`Hi Shreeji Infotech, please share status for order ${orderNumber}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition-colors"
+          >
+            Check Status on WhatsApp
+          </a>
+          <Link
+            href="/"
+            className="border border-white/15 hover:bg-white/10 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition-colors"
+          >
+            Return to Catalog
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   const steps = [
-    { key: 'placed', label: 'Order Placed', time: '11:15 AM', done: true },
-    { key: 'payment', label: 'Payment Captured', time: '11:16 AM', done: true },
-    { key: 'packing', label: 'Packed & Barcoded', time: '11:22 AM', done: true },
-    { key: 'porter', label: 'Porter Assigned', time: '11:28 AM', done: true, active: true },
-    { key: 'out', label: 'Out for Delivery', time: 'Est. 11:45 AM', done: false },
-    { key: 'delivered', label: 'Delivered', time: 'Est. 12:30 PM', done: false },
+    { key: 'placed', label: 'Request Logged', done: true },
+    { key: 'verify', label: 'Stock Verification', done: false, active: true },
+    { key: 'payment', label: 'Payment Link / UPI', done: false },
+    { key: 'invoice', label: 'Tally GST Invoice', done: false },
+    { key: 'dispatch', label: 'Dispatched', done: false },
   ];
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Top Success Banner */}
       <div className="rounded-3xl bg-gradient-to-r from-[#0e2a29] via-[#0c1d2b] to-[#0d1936] border border-[#2dd4bf]/30 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-6 h-6 text-[#2dd4bf]" />
             <h1 className="font-display text-xl sm:text-2xl font-extrabold">
-              Order Confirmed &amp; Porter Assigned
+              Order Request Received
             </h1>
           </div>
           <p className="text-xs text-[#9aa7bd]">
             Order Reference: <strong className="font-mono text-white">{order.order_number}</strong>
           </p>
           <p className="text-xs text-[#9aa7bd]">
-            Official Tax Invoice: <strong className="font-mono text-white">{order.invoice_number}</strong>
+            Our Maninagar desk will confirm stock &amp; share your verified payment link shortly.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={handleDownloadInvoice}
+          onClick={handleDownloadEstimate}
           className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold py-2.5 px-5 rounded-xl text-xs transition-colors flex items-center gap-2 shadow-lg shadow-[#2563eb]/30 shrink-0 cursor-pointer"
         >
           <FileDown className="w-4 h-4" />
-          <span>Download GST Tax Invoice</span>
+          <span>Download Proforma Estimate</span>
         </button>
       </div>
 
-      {/* Porter Driver Live Dispatch Tracker */}
       <div className="p-6 rounded-3xl border border-white/10 bg-[#0c111d] space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
@@ -242,21 +253,22 @@ export default function OrderTrackingPage() {
             </div>
             <div>
               <h2 className="font-display text-sm font-bold text-white">
-                Porter On-Demand Express Dispatch
+                Ahmedabad Showroom Fulfillment
               </h2>
-              <p className="text-xs text-[#9aa7bd]">Live Driver Status: Navrangpura Hub → Destination</p>
+              <p className="text-xs text-[#9aa7bd]">Mon–Sat 10:00–20:00 IST · Maninagar, Ahmedabad</p>
             </div>
           </div>
-          <div className="text-right">
-            <span className="text-[10px] font-mono font-bold text-[#60a5fa] uppercase tracking-wider block">
-              Estimated Delivery
-            </span>
-            <span className="font-mono text-sm font-bold text-white">35 Minutes</span>
-          </div>
+          <a
+            href={`https://wa.me/919377704344?text=${encodeURIComponent(`Hi Shreeji Infotech, I submitted order request ${order.order_number} (Est. ₹${order.total_amount.toFixed(2)}). Please confirm.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-[#2dd4bf] hover:underline"
+          >
+            Confirm Faster on WhatsApp →
+          </a>
         </div>
 
-        {/* Timeline */}
-        <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {steps.map((step, idx) => (
             <div key={step.key} className="relative text-center sm:text-left">
               <div
@@ -264,23 +276,21 @@ export default function OrderTrackingPage() {
                   step.done
                     ? 'bg-[#2dd4bf]/20 border border-[#2dd4bf] text-[#2dd4bf]'
                     : step.active
-                    ? 'bg-[#2563eb] text-white ring-4 ring-[#2563eb]/30 animate-pulse'
+                    ? 'bg-[#2563eb] text-white ring-4 ring-[#2563eb]/30'
                     : 'bg-white/5 border border-white/10 text-[#6c7a93]'
                 }`}
               >
                 {step.done ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
               </div>
               <span className="block text-xs font-bold text-white">{step.label}</span>
-              <span className="block font-mono text-[10px] text-[#9aa7bd] mt-0.5">{step.time}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Order Itemized Summary */}
       <div className="p-6 rounded-3xl border border-white/10 bg-[#0c111d] space-y-4">
         <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-          Itemized Hardware Snapshot
+          Itemized Estimate Snapshot
         </h3>
 
         <div className="divide-y divide-white/8 text-xs">
@@ -301,25 +311,24 @@ export default function OrderTrackingPage() {
 
         <div className="border-t border-white/10 pt-4 space-y-1.5 text-xs text-[#9aa7bd]">
           <div className="flex justify-between">
-            <span>Subtotal (Excl. GST):</span>
+            <span>Estimated Subtotal (Excl. GST):</span>
             <span className="font-mono text-white">₹{order.subtotal.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-[#2dd4bf]">
-            <span>Central GST (CGST 9%):</span>
+            <span>Est. CGST (9%):</span>
             <span className="font-mono">+₹{order.cgst_amount.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-[#2dd4bf]">
-            <span>State GST (SGST 9% Gujarat):</span>
+            <span>Est. SGST (9% Gujarat):</span>
             <span className="font-mono">+₹{order.sgst_amount.toFixed(2)}</span>
           </div>
           <div className="flex justify-between font-bold text-sm text-white pt-2 border-t border-white/10">
-            <span>Total Paid (Razorpay):</span>
+            <span>Estimated Total (Pending Payment):</span>
             <span className="font-mono">₹{order.total_amount.toFixed(2)}</span>
           </div>
         </div>
       </div>
 
-      {/* Recipient Details */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div className="p-5 rounded-2xl border border-white/10 bg-[#0c111d] space-y-1">
           <span className="text-[#60a5fa] font-mono font-semibold uppercase tracking-wider block text-[10px]">
@@ -332,15 +341,15 @@ export default function OrderTrackingPage() {
 
         <div className="p-5 rounded-2xl border border-white/10 bg-[#0c111d] space-y-1">
           <span className="text-[#60a5fa] font-mono font-semibold uppercase tracking-wider block text-[10px]">
-            Tax Invoice Metadata
+            Tax Invoice Note
           </span>
           <p className="text-[#cbd5e1]">
-            Invoice No: <strong className="font-mono text-white">{order.invoice_number}</strong>
+            Ref: <strong className="font-mono text-white">{order.order_number}</strong>
           </p>
           {order.gstin && (
             <p className="text-[#2dd4bf] font-mono font-bold">Buyer GSTIN: {order.gstin}</p>
           )}
-          <p className="text-[#9aa7bd]">Seller GSTIN: 24AABCS1234F1Z5 (Gujarat)</p>
+          <p className="text-[#9aa7bd]">Official GST Tax Invoice issued from TallyPrime upon dispatch.</p>
         </div>
       </div>
 

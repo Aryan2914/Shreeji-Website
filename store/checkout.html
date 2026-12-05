@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -120,7 +120,7 @@
                     <div class="form-grid" id="gstFields" style="display:none;grid-column:1/-1;">
                         <div class="form-group">
                             <label class="form-label">GSTIN</label>
-                            <input type="text" class="form-input" id="gstin" placeholder="24XXXXXXXXXXXXX" maxlength="15" style="text-transform:uppercase;">
+                            <input type="text" class="form-input" id="gstin" placeholder="15-digit Buyer GSTIN" maxlength="15" style="text-transform:uppercase;">
                         </div>
                         <div class="form-group">
                             <label class="form-label">Company Name</label>
@@ -166,7 +166,7 @@
                 <div class="payment-option selected" onclick="selectPayment('razorpay',this)">
                     <div class="payment-option-header"><input type="radio" name="payment" checked style="accent-color:var(--accent);">
                         <i class="ph-fill ph-lightning" style="color:var(--accent);"></i>
-                        <div><div style="font-weight:700;">Razorpay â€” All Payment Methods</div><div style="font-size:0.78rem;color:var(--mid-gray);">UPI, Cards, Net Banking, EMI, Wallets</div></div>
+                        <div><div style="font-weight:700;">Verified Payment Link / UPI / NEFT</div><div style="font-size:0.78rem;color:var(--mid-gray);">Sales desk confirms stock and sends official UPI / payment link</div></div>
                     </div>
                     <div style="display:flex;gap:5px;margin-top:10px;margin-left:28px;">
                         <span class="payment-icon">UPI</span><span class="payment-icon">VISA</span><span class="payment-icon">MC</span><span class="payment-icon">RUPAY</span><span class="payment-icon">NB</span><span class="payment-icon">EMI</span>
@@ -201,13 +201,13 @@
 
                 <!-- Terms -->
                 <div style="font-size:0.78rem;color:var(--mid-gray);margin-bottom:16px;line-height:1.6;">
-                    By placing this order, you agree to our <a href="/terms" style="color:var(--accent);">Terms of Service</a> and <a href="/privacy" style="color:var(--accent);">Privacy Policy</a>. Your payment is secured by Razorpay.
+                    By submitting this order request, you agree to our <a href="/terms" style="color:var(--accent);">Terms of Service</a>, <a href="/privacy" style="color:var(--accent);">Privacy Policy</a>, and <a href="/refund" style="color:var(--accent);">Return Policy</a>. Official GST Tax Invoice is issued from TallyPrime upon dispatch.
                 </div>
 
                 <button class="btn-checkout-big" onclick="placeOrder()" id="placeOrderBtn">
-                    <i class="ph-fill ph-bag"></i> Place Order & Pay
+                    <i class="ph-fill ph-bag"></i> Submit Order Request
                 </button>
-                <div class="gst-note" style="margin-top:8px;">GST invoice will be sent to your email after payment</div>
+                <div class="gst-note" style="margin-top:8px;">Our sales desk verifies stock &amp; sends a verified UPI/payment link; official TallyPrime GST Tax Invoice is issued on dispatch.</div>
             </div>
         </div>
     </div>
@@ -418,22 +418,14 @@ window.placeOrder = async () => {
 
             const orderId = await createOrder({
                 items: cartItems, deliveryAddress: deliveryData,
-                totals, paymentMethod: 'Razorpay', invoiceNumber,
+                totals, paymentMethod: 'Verified Payment Link / UPI', invoiceNumber,
                 razorpayPaymentId: paymentResult.razorpay_payment_id,
                 razorpayOrderId: paymentResult.razorpay_order_id,
                 shippingCharge: selectedShippingCharge, isCOD: false,
-                status: 'confirmed', paymentStatus: 'paid'
+                status: 'pending_verification', paymentStatus: 'pending_verification'
             });
 
-            // GA4 Purchase Event
-            if (typeof gtag === 'function') {
-                gtag('event', 'purchase', {
-                    transaction_id: orderId, value: totals.total, currency: 'INR', tax: totals.gstAmount,
-                    shipping: totals.shipping, items: cartItems.map(i => ({ item_id: i.productId, item_name: i.name, price: i.price, quantity: i.qty }))
-                });
-            }
-
-            window.location.href = `/store/order-success.html?orderId=${orderId}&invoiceNo=${invoiceNumber}&total=${totals.total}&paid=1`;
+            window.location.href = `/store/order-success.html?orderId=${orderId}&invoiceNo=${invoiceNumber}&total=${totals.total}&paid=0`;
         }
     } catch (err) {
         showToast(err.message || 'Payment failed. Please try again.', 'error');

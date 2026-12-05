@@ -146,7 +146,7 @@ export function KineticHomeClient({ categories, products }: KineticHomeClientPro
                 transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="text-base sm:text-[17px] text-[#a3b1c6] leading-[1.65] max-w-[54ch]"
               >
-                Authorized distributor for pure-copper Cat6A cabling, Crucial &amp; Kingston memory, Samsung PCIe 4.0 NVMe SSDs, and IP67 industrial M12 connectivity. Walk-in C.G. Road pickup or 2-hour Porter dispatch.
+                Authorized distributor for pure-copper Cat6A cabling, Crucial &amp; Kingston memory, Samsung PCIe 4.0 NVMe SSDs, and IP67 industrial M12 connectivity. Walk-in Maninagar pickup or same-day Ahmedabad Porter dispatch.
               </motion.p>
 
               <motion.div
@@ -205,10 +205,10 @@ export function KineticHomeClient({ categories, products }: KineticHomeClientPro
                 <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
                   <div>
                     <h2 className="font-display text-base font-bold text-white">
-                      Navrangpura Fulfillment Desk
+                      Maninagar Fulfillment Desk
                     </h2>
                     <p className="text-xs text-[#9aa7bd] mt-0.5">
-                      C.G. Road Showroom &amp; Central Stockroom
+                      Sakar Complex, Jawahar Chowk, Ahmedabad 380008
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-[#2dd4bf] bg-[#2dd4bf]/10 border border-[#2dd4bf]/25 px-2.5 py-1 rounded-md">
@@ -224,12 +224,12 @@ export function KineticHomeClient({ categories, products }: KineticHomeClientPro
                     <dd className="font-medium text-white text-right">Mon–Sat, 10:00–20:00</dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
-                    <dt className="text-[#9aa7bd]">Next Porter dispatch</dt>
-                    <dd className="font-mono font-medium text-[#60a5fa] tabular-nums text-right">Within 25 min</dd>
+                    <dt className="text-[#9aa7bd]">Express dispatch window</dt>
+                    <dd className="font-mono font-medium text-[#60a5fa] tabular-nums text-right">Mon–Sat 10:00–19:00 IST</dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-[#9aa7bd]">Settlement rails</dt>
-                    <dd className="font-medium text-white text-right">UPI · NEFT/RTGS · Razorpay · POS</dd>
+                    <dd className="font-medium text-white text-right">UPI · NEFT/RTGS · Verified Payment Link · POS</dd>
                   </div>
                 </dl>
               </div>

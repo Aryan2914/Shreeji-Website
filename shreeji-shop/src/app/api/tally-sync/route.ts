@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { saveTallySnapshot, TallySyncPayloadSchema } from '@/lib/tally-inventory';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 const MAX_BODY_BYTES = 8 * 1024 * 1024; // 8 MB cap for large multi-group catalogs
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000; // 5-minute replay protection window
@@ -14,6 +15,15 @@ function timingSafeEquals(a: string, b: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  const rl = checkRateLimit(`tally-sync:${ip}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many sync attempts' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    );
+  }
+
   const secret = process.env.TALLY_SYNC_SECRET;
   if (!secret || secret.length < 32) {
     return NextResponse.json(

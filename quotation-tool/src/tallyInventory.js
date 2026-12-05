@@ -66,7 +66,7 @@ export function mapTallyItemToQuoteLine(tallyItem) {
     unit: mapTallyUnit(tallyItem.unit),
     hsnCode: validHsn,
     tallySku: tallyItem.sku,
-    tallyStockQty: tallyItem.stock_qty,
+    tallyStockLevel: tallyItem.stock_level || (tallyItem.in_stock === false ? 'out' : 'available'),
     tallyUnit: tallyItem.unit || 'NOS',
     tallyGstRate: tallyItem.gst_rate || null,
   };

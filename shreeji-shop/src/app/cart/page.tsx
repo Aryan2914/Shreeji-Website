@@ -159,7 +159,7 @@ export default function CartPage() {
                 {
                   id: 'pickup' as const,
                   title: 'Showroom Counter Pickup',
-                  sub: 'Navrangpura, C.G. Road (FREE)',
+                  sub: 'Maninagar, Jawahar Chowk (FREE)',
                 },
                 {
                   id: 'standard' as const,
@@ -245,9 +245,9 @@ export default function CartPage() {
             <div className="text-[11px] text-[#9aa7bd] space-y-1.5 pt-2 text-center">
               <p className="flex items-center justify-center gap-1.5 text-[#cbd5e1]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#2dd4bf]" />
-                <span>Verified 256-Bit SSL Razorpay Gateway</span>
+                <span>Verified Stock Confirmation &amp; UPI / NEFT Settlement</span>
               </p>
-              <p>Downloadable GST Invoice generated instantly upon order confirmation.</p>
+              <p>Proforma estimate generated immediately; official GST Tax Invoice issued from TallyPrime upon dispatch.</p>
             </div>
           </div>
         </div>

@@ -53,7 +53,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-dvh flex flex-col bg-[#f7f8fa] text-[#0e131f] antialiased font-sans">
+      <body className="min-h-dvh flex flex-col bg-[#060911] text-[#f4f7fb] antialiased font-sans">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#1248a8] focus:text-white focus:text-sm focus:font-medium"

@@ -46,23 +46,26 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
       <aside className="space-y-4">
-        <div className="p-5 rounded-xl bg-white border border-[#e2e6ec] space-y-5">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#eef1f6] text-sm font-semibold text-[#0e131f] font-display">
-            <Filter className="w-4 h-4 text-[#1248a8]" aria-hidden="true" />
+        <div className="p-5 rounded-2xl bg-[#0c111d] border border-white/10 space-y-5">
+          <div className="flex items-center gap-2 pb-3 border-b border-white/10 text-sm font-bold text-white font-display">
+            <Filter className="w-4 h-4 text-[#60a5fa]" aria-hidden="true" />
             <span>Filter catalog</span>
           </div>
 
           <fieldset className="space-y-2">
-            <legend className="text-xs font-semibold text-[#0e131f] mb-1.5">Manufacturer</legend>
+            <legend className="text-xs font-semibold text-white mb-2">Manufacturer</legend>
             <div className="space-y-2">
               {availableBrands.map((b) => (
-                <label key={b} className="flex items-center gap-2.5 text-xs cursor-pointer text-[#4a5568] hover:text-[#0e131f]">
+                <label
+                  key={b}
+                  className="flex items-center gap-2.5 text-xs cursor-pointer text-[#9aa7bd] hover:text-white transition-colors"
+                >
                   <input
                     type="radio"
                     name="brand"
                     checked={selectedBrand === b}
                     onChange={() => setSelectedBrand(b)}
-                    className="accent-[#1248a8]"
+                    className="accent-[#2563eb]"
                   />
                   <span>{b === 'all' ? 'All brands' : b}</span>
                 </label>
@@ -70,23 +73,23 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
             </div>
           </fieldset>
 
-          <fieldset className="pt-4 border-t border-[#eef1f6] space-y-2.5">
-            <legend className="text-xs font-semibold text-[#0e131f] mb-1.5">Availability</legend>
-            <label className="flex items-center gap-2.5 text-xs cursor-pointer text-[#0e131f] font-medium">
+          <fieldset className="pt-4 border-t border-white/10 space-y-2.5">
+            <legend className="text-xs font-semibold text-white mb-2">Availability</legend>
+            <label className="flex items-center gap-2.5 text-xs cursor-pointer text-[#cbd5e1] hover:text-white font-medium">
               <input
                 type="checkbox"
                 checked={expressOnly}
                 onChange={(e) => setExpressOnly(e.target.checked)}
-                className="accent-[#1248a8] rounded"
+                className="accent-[#2563eb] rounded"
               />
               <span>2-Hour Ahmedabad Express</span>
             </label>
-            <label className="flex items-center gap-2.5 text-xs cursor-pointer text-[#4a5568]">
+            <label className="flex items-center gap-2.5 text-xs cursor-pointer text-[#9aa7bd] hover:text-white">
               <input
                 type="checkbox"
                 checked={inStockOnly}
                 onChange={(e) => setInStockOnly(e.target.checked)}
-                className="accent-[#1248a8] rounded"
+                className="accent-[#2563eb] rounded"
               />
               <span>In-stock showroom units</span>
             </label>
@@ -95,18 +98,18 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
       </aside>
 
       <div className="lg:col-span-3 space-y-5">
-        <div className="flex items-center justify-between text-xs py-3 px-4 rounded-xl bg-white border border-[#e2e6ec]">
-          <span className="text-[#4a5568] tabular-nums">
-            Showing <strong className="text-[#0e131f]">{filteredProducts.length}</strong> items
+        <div className="flex items-center justify-between text-xs py-3 px-4 rounded-xl bg-[#0c111d] border border-white/10">
+          <span className="text-[#9aa7bd] tabular-nums">
+            Showing <strong className="text-white">{filteredProducts.length}</strong> items
           </span>
           <div className="flex items-center gap-2">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#647084]" aria-hidden="true" />
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#60a5fa]" aria-hidden="true" />
             <label htmlFor="category-sort" className="sr-only">Sort products</label>
             <select
               id="category-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-low' | 'price-high')}
-              className="bg-transparent border-0 font-medium text-[#0e131f] cursor-pointer"
+              className="bg-[#080c15] border border-white/10 rounded-lg px-2.5 py-1 font-medium text-white cursor-pointer"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-low">Price: Low to High</option>
@@ -116,8 +119,8 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="p-12 text-center rounded-xl bg-white border border-[#e2e6ec]">
-            <p className="text-sm font-medium text-[#4a5568]">
+          <div className="p-12 text-center rounded-2xl bg-[#0c111d] border border-white/10">
+            <p className="text-sm font-medium text-[#9aa7bd]">
               No hardware matches the active filter selection.
             </p>
             <button
@@ -127,7 +130,7 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
                 setExpressOnly(false);
                 setInStockOnly(false);
               }}
-              className="mt-3 text-xs font-semibold text-[#1248a8] underline cursor-pointer"
+              className="mt-3 text-xs font-semibold text-[#60a5fa] underline cursor-pointer"
             >
               Reset filters
             </button>
@@ -140,9 +143,9 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
                 <Link
                   key={p.id}
                   href={`/product/${p.slug}`}
-                  className="group flex flex-col justify-between rounded-xl bg-white border border-[#e2e6ec] hover:border-[#1248a8] overflow-hidden transition-colors"
+                  className="spotlight-tile group flex flex-col justify-between rounded-2xl bg-[#0c111d] border border-white/10 hover:border-[#60a5fa]/50 overflow-hidden transition-colors"
                 >
-                  <div className="relative aspect-[4/3] bg-[#eef1f6] border-b border-[#e2e6ec]">
+                  <div className="relative aspect-[4/3] bg-[#070b14] border-b border-white/10 overflow-hidden">
                     <HardwareVisual
                       categorySlug={p.category_slug}
                       productSlug={p.slug}
@@ -151,31 +154,31 @@ export function CategoryClientView({ initialProducts }: CategoryClientViewProps)
                       sku={sku.sku}
                     />
                     {p.is_express_eligible && (
-                      <span className="absolute top-3 left-3 bg-white text-[#1248a8] border border-[#c6daf7] text-[10px] font-semibold px-2 py-0.5 rounded">
+                      <span className="absolute top-3 left-3 z-10 bg-[#060911]/90 text-[#60a5fa] border border-[#60a5fa]/30 backdrop-blur-md text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md">
                         2-Hr Express
                       </span>
                     )}
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[11px] font-semibold text-[#1248a8]">{p.brand}</span>
-                      <h3 className="font-display text-sm font-bold text-[#0e131f] group-hover:text-[#1248a8] transition-colors line-clamp-2 mt-1">
+                      <span className="text-[11px] font-semibold text-[#60a5fa]">{p.brand}</span>
+                      <h3 className="font-display text-sm font-bold text-white group-hover:text-[#60a5fa] transition-colors line-clamp-2 mt-1">
                         {p.name}
                       </h3>
-                      <p className="text-xs text-[#4a5568] line-clamp-2 leading-relaxed mt-1.5">
+                      <p className="text-xs text-[#9aa7bd] line-clamp-2 leading-relaxed mt-1.5">
                         {p.short_description}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#eef1f6] mt-4 flex items-baseline justify-between">
+                    <div className="pt-4 border-t border-white/10 mt-4 flex items-baseline justify-between">
                       <div>
-                        <span className="font-mono text-base font-semibold text-[#0e131f] tabular-nums">
+                        <span className="font-mono text-base font-semibold text-white tabular-nums">
                           ₹{sku.selling_price.toLocaleString('en-IN')}
                         </span>
-                        <span className="block text-[10px] text-[#0f766e]">Incl. 18% GST</span>
+                        <span className="block text-[10px] text-[#2dd4bf]">Incl. 18% GST</span>
                       </div>
-                      <span className="text-xs font-medium text-[#1248a8] inline-flex items-center gap-1">
-                        Specs <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="text-xs font-medium text-[#60a5fa] inline-flex items-center gap-1">
+                        Specs <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>

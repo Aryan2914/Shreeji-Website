@@ -1832,3 +1832,143 @@
 }
 .bulk-table .highlight-row { background: rgba(0,113,227,0.04); }
 .bulk-table .highlight-row td:last-child { color: var(--accent); font-weight: 700; }
+
+
+/* ============================================================
+   OBSIDIAN DARK THEME OVERRIDE FOR ALL /store/ SUBPAGES
+   Eliminates harsh white surfaces across product, cart,
+   checkout, compare, wishlist, and order-success pages.
+   ============================================================ */
+:root {
+    --white: #0c111d;
+    --off-white: #080c15;
+    --subtle-surface: #0f1627;
+    --light-gray: rgba(255, 255, 255, 0.1);
+    --mid-gray: #9aa7bd;
+    --ink-secondary: #cbd5e1;
+    --dark-gray: #f4f7fb;
+    --accent: #2563eb;
+    --accent-light: rgba(59, 130, 246, 0.14);
+    --badge-new: #2dd4bf;
+    --badge-featured: #60a5fa;
+    --cart-accent: #2dd4bf;
+    --compare-bar: #0c111d;
+}
+
+body {
+    background: #060911 !important;
+    color: #f4f7fb !important;
+}
+
+.navbar,
+.category-strip {
+    background: rgba(6, 9, 17, 0.88) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(18px);
+}
+
+.nav-icon-btn {
+    color: #f4f7fb !important;
+}
+.nav-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.breadcrumb {
+    background: #080c15 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.filter-card,
+.product-card,
+.gallery-main,
+.gallery-thumb,
+.product-price-block,
+.bulk-pricing-section,
+.cart-item,
+.cart-summary,
+.checkout-card,
+.summary-card,
+.order-summary-box,
+.order-card,
+.empty-state,
+.compare-table,
+.specs-table,
+.review-card,
+.modal-box,
+.auth-modal-card,
+.delivery-box,
+.trust-strip,
+.variant-pill,
+.payment-option {
+    background: #0c111d !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f4f7fb !important;
+}
+
+.gallery-main {
+    background: #070b14 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.product-card-img,
+.cart-item-img {
+    background: #070b14 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+select,
+textarea,
+.coupon-input {
+    background: #080c15 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f4f7fb !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6c7a93 !important;
+}
+
+.bulk-table th,
+.specs-table th,
+.compare-table th {
+    background: #080c15 !important;
+    color: #9aa7bd !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.bulk-table td,
+.specs-table td,
+.compare-table td {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #f4f7fb !important;
+}
+
+.payment-icon {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #cbd5e1 !important;
+}
+
+.variant-pill.active,
+.payment-option.active {
+    background: rgba(37, 99, 235, 0.18) !important;
+    border-color: #60a5fa !important;
+    color: #fff !important;
+}

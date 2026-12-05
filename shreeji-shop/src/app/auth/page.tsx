@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -8,9 +8,7 @@ import {
   User as UserIcon,
   Building2,
   ShieldCheck,
-  Check,
   ArrowRight,
-  FileText,
 } from 'lucide-react';
 
 export default function AuthPage() {
@@ -20,7 +18,6 @@ export default function AuthPage() {
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [accountType, setAccountType] = useState<AccountType>('personal');
 
-  // Form fields
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -28,6 +25,9 @@ export default function AuthPage() {
   const [businessName, setBusinessName] = useState('');
   const [gstin, setGstin] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const inputClass =
+    'w-full bg-[#080c15] border border-white/15 rounded-xl p-3 text-xs text-white placeholder-[#6c7a93] focus:outline-none focus:border-[#60a5fa] transition-colors';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,34 +69,36 @@ export default function AuthPage() {
 
   if (isAuthenticated && user) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-6">
-        <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+      <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-6">
+        <div className="w-16 h-16 rounded-2xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 text-[#2dd4bf] flex items-center justify-center mx-auto">
           <ShieldCheck className="w-8 h-8" />
         </div>
         <div>
-          <h1 className="text-2xl font-black text-zinc-950 ">
+          <h1 className="font-display text-2xl font-extrabold text-white">
             Welcome, {user.name}
           </h1>
-          <p className="text-xs text-zinc-500 mt-1">
-            Logged in as <strong>{user.email}</strong> ({user.account_type.toUpperCase()} ACCOUNT)
+          <p className="text-xs text-[#9aa7bd] mt-1">
+            Logged in as <strong className="text-white">{user.email}</strong> ({user.account_type.toUpperCase()} ACCOUNT)
           </p>
           {user.gstin && (
-            <p className="text-xs text-emerald-600 font-mono mt-1 font-semibold">
-              GSTIN: {user.gstin} â€¢ Tier 1 Wholesale Active
+            <p className="text-xs text-[#2dd4bf] font-mono mt-1.5 font-semibold">
+              GSTIN: {user.gstin} · Tier 1 Wholesale Active
             </p>
           )}
         </div>
 
         <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
           <button
+            type="button"
             onClick={() => router.push('/cart')}
-            className="bg-[#1248a8] hover:bg-[#0d3b8e] text-white font-bold py-2.5 px-6 rounded-xl text-xs"
+            className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold py-2.5 px-6 rounded-xl text-xs cursor-pointer transition-colors"
           >
-            Go to Cart & Checkout
+            Go to Cart &amp; Checkout
           </button>
           <button
+            type="button"
             onClick={logout}
-            className="border border-zinc-200  text-zinc-700  font-bold py-2.5 px-6 rounded-xl text-xs"
+            className="border border-white/15 hover:bg-white/10 text-white font-bold py-2.5 px-6 rounded-xl text-xs cursor-pointer transition-colors"
           >
             Sign Out
           </button>
@@ -108,23 +110,23 @@ export default function AuthPage() {
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       <div className="text-center space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-black text-zinc-950 ">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.025em]">
           {mode === 'signin' ? 'Sign In to Shreeji Infotech' : 'Create an Account'}
         </h1>
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-[#9aa7bd]">
           Access order tracking, downloadable GST tax invoices, and wholesale tier pricing.
         </p>
       </div>
 
-      {/* Account Type Toggle (Personal vs Business) */}
-      <div className="p-1 rounded-2xl bg-zinc-100  flex items-center gap-1 border border-zinc-200 ">
+      {/* Account Type Toggle */}
+      <div className="p-1 rounded-2xl bg-[#0c111d] flex items-center gap-1 border border-white/10">
         <button
           type="button"
           onClick={() => setAccountType('personal')}
-          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 ${
+          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
             accountType === 'personal'
-              ? 'bg-white  text-zinc-950  shadow-xs'
-              : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
+              ? 'bg-[#2563eb] text-white'
+              : 'text-[#9aa7bd] hover:text-white'
           }`}
         >
           <UserIcon className="w-4 h-4" />
@@ -134,10 +136,10 @@ export default function AuthPage() {
         <button
           type="button"
           onClick={() => setAccountType('business')}
-          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 ${
+          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
             accountType === 'business'
-              ? 'bg-[#1248a8] text-white shadow-xs'
-              : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
+              ? 'bg-[#2563eb] text-white'
+              : 'text-[#9aa7bd] hover:text-white'
           }`}
         >
           <Building2 className="w-4 h-4" />
@@ -146,8 +148,8 @@ export default function AuthPage() {
       </div>
 
       {accountType === 'business' && (
-        <div className="p-4 rounded-2xl bg-[#ebf2fc]/70 dark:bg-orange-950/40 border border-[#c6daf7] dark:border-orange-800 text-xs text-orange-950 dark:text-orange-200 space-y-1.5">
-          <div className="font-bold flex items-center gap-1.5 text-orange-700 dark:text-orange-300">
+        <div className="p-4 rounded-2xl bg-[#2563eb]/12 border border-[#60a5fa]/30 text-xs text-[#cbd5e1] space-y-1.5">
+          <div className="font-bold flex items-center gap-1.5 text-[#60a5fa]">
             <ShieldCheck className="w-4 h-4" /> B2B Registered Business Benefits
           </div>
           <p className="leading-relaxed">
@@ -157,16 +159,15 @@ export default function AuthPage() {
       )}
 
       {/* Form Card */}
-      <div className="bg-white  p-6 sm:p-8 rounded-3xl border border-zinc-200  shadow-xs space-y-6">
-        {/* Sign in / Register Switcher */}
-        <div className="flex border-b border-zinc-100  pb-4 text-xs font-bold">
+      <div className="bg-[#0c111d] p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6">
+        <div className="flex border-b border-white/10 pb-3 text-xs font-bold">
           <button
             type="button"
             onClick={() => setMode('signin')}
-            className={`pb-2 mr-6 transition-colors border-b-2 ${
+            className={`pb-2 mr-6 transition-colors border-b-2 cursor-pointer ${
               mode === 'signin'
-                ? 'border-[#1248a8] text-[#1248a8]'
-                : 'border-transparent text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                ? 'border-[#60a5fa] text-white'
+                : 'border-transparent text-[#9aa7bd] hover:text-white'
             }`}
           >
             Existing Client Sign In
@@ -174,10 +175,10 @@ export default function AuthPage() {
           <button
             type="button"
             onClick={() => setMode('register')}
-            className={`pb-2 transition-colors border-b-2 ${
+            className={`pb-2 transition-colors border-b-2 cursor-pointer ${
               mode === 'register'
-                ? 'border-[#1248a8] text-[#1248a8]'
-                : 'border-transparent text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                ? 'border-[#60a5fa] text-white'
+                : 'border-transparent text-[#9aa7bd] hover:text-white'
             }`}
           >
             Register New Account
@@ -185,7 +186,7 @@ export default function AuthPage() {
         </div>
 
         {errorMsg && (
-          <div className="p-3 bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300 text-xs rounded-xl font-medium border border-red-200">
+          <div className="p-3 bg-red-500/10 text-red-300 text-xs rounded-xl font-medium border border-red-500/30">
             {errorMsg}
           </div>
         )}
@@ -193,7 +194,7 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {mode === 'register' && (
             <div>
-              <label className="block font-semibold text-zinc-700  mb-1">
+              <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                 {accountType === 'business' ? 'Contact Person Full Name *' : 'Full Name *'}
               </label>
               <input
@@ -202,7 +203,7 @@ export default function AuthPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Aryan Patel"
-                className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                className={inputClass}
               />
             </div>
           )}
@@ -210,7 +211,7 @@ export default function AuthPage() {
           {mode === 'register' && accountType === 'business' && (
             <>
               <div>
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Company / Firm Registered Legal Name *
                 </label>
                 <input
@@ -219,12 +220,12 @@ export default function AuthPage() {
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="Tech Solutions Pvt Ltd"
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Company GSTIN (15 Digits)
                 </label>
                 <input
@@ -233,14 +234,14 @@ export default function AuthPage() {
                   value={gstin}
                   onChange={(e) => setGstin(e.target.value.toUpperCase())}
                   placeholder="24AAACT1234F1Z1"
-                  className="w-full font-mono uppercase bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={`${inputClass} font-mono uppercase`}
                 />
               </div>
             </>
           )}
 
           <div>
-            <label className="block font-semibold text-zinc-700  mb-1">
+            <label className="block font-semibold text-[#cbd5e1] mb-1.5">
               Work / Business Email Address *
             </label>
             <input
@@ -249,13 +250,13 @@ export default function AuthPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+              className={inputClass}
             />
           </div>
 
           {mode === 'register' && (
             <div>
-              <label className="block font-semibold text-zinc-700  mb-1">
+              <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                 Phone Number (for Porter delivery OTP) *
               </label>
               <input
@@ -264,13 +265,13 @@ export default function AuthPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="9825012345"
-                className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                className={inputClass}
               />
             </div>
           )}
 
           <div>
-            <label className="block font-semibold text-zinc-700  mb-1">
+            <label className="block font-semibold text-[#cbd5e1] mb-1.5">
               Password *
             </label>
             <input
@@ -278,14 +279,14 @@ export default function AuthPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
-              className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+              placeholder="••••••••••••"
+              className={inputClass}
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#1248a8] hover:bg-[#0d3b8e] text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-md shadow-orange-600/20"
+            className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-lg shadow-[#2563eb]/25 cursor-pointer"
           >
             <span>{mode === 'signin' ? 'Sign In & Continue' : 'Create B2B Account'}</span>
             <ArrowRight className="w-4 h-4" />

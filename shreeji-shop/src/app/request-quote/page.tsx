@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
@@ -7,8 +7,6 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   Building2,
-  ShieldCheck,
-  Zap,
   Phone,
   Mail,
   ArrowRight,
@@ -37,6 +35,9 @@ function RequestQuoteForm() {
   const [submitted, setSubmitted] = useState(false);
   const [quoteRef, setQuoteRef] = useState('');
 
+  const inputClass =
+    'w-full bg-[#080c15] border border-white/15 rounded-xl p-2.5 text-xs text-white placeholder-[#6c7a93] focus:outline-none focus:border-[#60a5fa] transition-colors';
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const ref = `RFQ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -47,26 +48,26 @@ function RequestQuoteForm() {
   if (submitted) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-6">
-        <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+        <div className="w-16 h-16 rounded-2xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 text-[#2dd4bf] flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-zinc-950 ">
-          B2B Quotation Request Received!
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          B2B Quotation Request Received
         </h1>
-        <p className="text-xs text-zinc-600  max-w-md mx-auto leading-relaxed">
-          Reference Number: <strong className="font-mono text-zinc-900 ">{quoteRef}</strong>. Our enterprise sales engineering desk in Navrangpura will review your BOM and send an official stamped GST quotation with tier pricing within 2 business hours.
+        <p className="text-xs text-[#9aa7bd] max-w-md mx-auto leading-relaxed">
+          Reference Number: <strong className="font-mono text-white">{quoteRef}</strong>. Our enterprise sales engineering desk in Navrangpura will review your BOM and send an official stamped GST quotation with tier pricing within 2 business hours.
         </p>
 
-        <div className="p-4 rounded-2xl bg-zinc-50  border border-zinc-200  text-xs text-left max-w-md mx-auto space-y-2">
-          <p><strong>Firm:</strong> {companyName}</p>
-          {gstin && <p><strong>GSTIN:</strong> {gstin}</p>}
-          <p><strong>Contact:</strong> {contactName} ({phone})</p>
-          <p><strong>Subject:</strong> {projectTitle}</p>
+        <div className="p-5 rounded-2xl bg-[#0c111d] border border-white/10 text-xs text-[#cbd5e1] text-left max-w-md mx-auto space-y-2">
+          <p><strong className="text-white">Firm:</strong> {companyName}</p>
+          {gstin && <p><strong className="text-white">GSTIN:</strong> <span className="font-mono">{gstin}</span></p>}
+          <p><strong className="text-white">Contact:</strong> {contactName} ({phone})</p>
+          <p><strong className="text-white">Subject:</strong> {projectTitle}</p>
         </div>
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 bg-[#1248a8] hover:bg-[#0d3b8e] text-white font-bold py-3 px-6 rounded-xl text-xs transition-colors"
+          className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold py-3 px-6 rounded-xl text-xs transition-colors"
         >
           <span>Return to Storefront</span>
           <ArrowRight className="w-4 h-4" />
@@ -76,30 +77,29 @@ function RequestQuoteForm() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ebf2fc] dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 text-xs font-bold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#2563eb]/15 border border-[#60a5fa]/30 text-[#60a5fa] text-xs font-mono font-semibold">
           <FileSpreadsheet className="w-4 h-4" /> Official Enterprise B2B Bill of Materials (BOM)
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-zinc-950  tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-[-0.03em]">
           Request a Custom Volume Project Quotation
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-600  max-w-2xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#9aa7bd] max-w-2xl leading-relaxed">
           For large turnkey infrastructure installations, government/educational tenders, system integrators, and OEM volume orders. Get direct manufacturer-backed pricing, credit terms, and guaranteed stock allocation.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Form Card */}
-        <div className="lg:col-span-8 bg-white  p-6 sm:p-8 rounded-3xl border border-zinc-200  shadow-xs">
+        <div className="lg:col-span-8 bg-[#0c111d] p-6 sm:p-8 rounded-3xl border border-white/10">
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-900  pb-2 border-b border-zinc-100 ">
-              Company & RFQ Details
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white pb-2.5 border-b border-white/10">
+              Company &amp; RFQ Details
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Company / Firm Legal Name *
                 </label>
                 <input
@@ -108,12 +108,12 @@ function RequestQuoteForm() {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="e.g. Infotech Systems Gujarat Pvt Ltd"
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Company GSTIN (for 18% Input Credit)
                 </label>
                 <input
@@ -122,12 +122,12 @@ function RequestQuoteForm() {
                   value={gstin}
                   onChange={(e) => setGstin(e.target.value.toUpperCase())}
                   placeholder="24AAACT1234F1Z1"
-                  className="w-full font-mono uppercase bg-zinc-50  border border-zinc-200  rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={`${inputClass} font-mono uppercase`}
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Contact Person Name *
                 </label>
                 <input
@@ -136,12 +136,12 @@ function RequestQuoteForm() {
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="e.g. Rajesh Shah"
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Contact Phone Number *
                 </label>
                 <input
@@ -150,12 +150,12 @@ function RequestQuoteForm() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="9825012345"
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Official Email Address *
                 </label>
                 <input
@@ -164,12 +164,12 @@ function RequestQuoteForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="procurement@company.com"
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-zinc-700  mb-1">
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
                   Project Title or Tender Reference *
                 </label>
                 <input
@@ -178,13 +178,13 @@ function RequestQuoteForm() {
                   value={projectTitle}
                   onChange={(e) => setProjectTitle(e.target.value)}
                   placeholder="e.g. 500-Node Datacenter Cabling & Server Memory Upgrade"
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-zinc-700  mb-1">
-                  Itemized BOM / Part Numbers & Quantities *
+                <label className="block font-semibold text-[#cbd5e1] mb-1.5">
+                  Itemized BOM / Part Numbers &amp; Quantities *
                 </label>
                 <textarea
                   rows={4}
@@ -192,14 +192,14 @@ function RequestQuoteForm() {
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="List exact SKUs, quantities, and target prices (e.g., 50 boxes of D-Link Cat6 305m roll, 100 modules of Crucial 16GB DDR4, 20 units of Samsung 980 PRO 1TB)."
-                  className="w-full bg-zinc-50  border border-zinc-200  rounded-xl p-3 text-xs focus:ring-1 focus:ring-[#1248a8]"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full bg-[#1248a8] hover:bg-[#0d3b8e] text-white font-bold py-3.5 px-6 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-md shadow-orange-600/20"
+              className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold py-3.5 px-6 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-lg shadow-[#2563eb]/25 cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>Submit Project RFQ for Direct Wholesale Pricing</span>
@@ -207,28 +207,27 @@ function RequestQuoteForm() {
           </form>
         </div>
 
-        {/* Sidebar Info */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="p-6 rounded-3xl bg-zinc-900 text-white space-y-4 border border-zinc-800">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-orange-400">
+          <div className="p-6 rounded-3xl bg-[#0c111d] text-white space-y-4 border border-white/10">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#60a5fa]">
               Shreeji B2B Desk
             </h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <p className="text-xs text-[#9aa7bd] leading-relaxed">
               Serving government departments, corporate campuses, IT parks, and educational institutes across Ahmedabad and Gujarat.
             </p>
 
             <div className="space-y-3 pt-2 text-xs">
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Phone className="w-4 h-4 text-orange-400 shrink-0" />
-                <span>B2B Direct: +91 98250 12345</span>
+              <div className="flex items-center gap-2.5 text-[#cbd5e1]">
+                <Phone className="w-4 h-4 text-[#60a5fa] shrink-0" />
+                <span className="font-mono">+91 93777 04344</span>
               </div>
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Mail className="w-4 h-4 text-orange-400 shrink-0" />
-                <span>b2b@shreejiinfo.in</span>
+              <div className="flex items-center gap-2.5 text-[#cbd5e1]">
+                <Mail className="w-4 h-4 text-[#60a5fa] shrink-0" />
+                <span>sales@shreejiinfo.in</span>
               </div>
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Building2 className="w-4 h-4 text-orange-400 shrink-0" />
-                <span>Navrangpura Showroom & Warehouse</span>
+              <div className="flex items-center gap-2.5 text-[#cbd5e1]">
+                <Building2 className="w-4 h-4 text-[#60a5fa] shrink-0" />
+                <span>Navrangpura Showroom &amp; Warehouse</span>
               </div>
             </div>
           </div>
@@ -240,7 +239,7 @@ function RequestQuoteForm() {
 
 export default function RequestQuotePage() {
   return (
-    <Suspense fallback={<div className="p-16 text-center text-xs text-zinc-500">Loading quote request form...</div>}>
+    <Suspense fallback={<div className="p-16 text-center text-xs text-[#9aa7bd]">Loading quote request form…</div>}>
       <RequestQuoteForm />
     </Suspense>
   );

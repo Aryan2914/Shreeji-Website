@@ -25,7 +25,7 @@ export function ExpressBadge({ compact = false }: ExpressBadgeProps) {
 
   if (compact) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ebf2fc] text-[#1248a8] border border-[#c6daf7] text-[11px] font-semibold">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#060911]/90 text-[#60a5fa] border border-[#60a5fa]/35 backdrop-blur-md text-[11px] font-mono font-semibold">
         <Truck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>2-Hr Ahmedabad Dispatch</span>
       </span>

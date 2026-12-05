@@ -13,12 +13,12 @@ export function TierPricingTable({ tiers, retailPrice, currentQuantity = 1 }: Ti
   const sortedTiers = [...tiers].sort((a, b) => a.min_quantity - b.min_quantity);
 
   return (
-    <div className="rounded-xl border border-[#e2e6ec] overflow-hidden bg-white">
-      <div className="bg-[#f7f8fa] px-4 py-3 border-b border-[#e2e6ec] flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-[#0e131f] font-display">
+    <div className="rounded-xl border border-white/10 overflow-hidden bg-[#0c111d]">
+      <div className="bg-[#080c15] px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-semibold text-white font-display">
           Volume Tier Pricing
         </span>
-        <span className="text-[11px] font-medium text-[#0f766e] bg-[#e8f5f3] px-2 py-0.5 rounded">
+        <span className="text-[11px] font-medium text-[#2dd4bf] bg-[#2dd4bf]/10 border border-[#2dd4bf]/25 px-2 py-0.5 rounded">
           18% GST Input Credit Eligible
         </span>
       </div>
@@ -26,14 +26,14 @@ export function TierPricingTable({ tiers, retailPrice, currentQuantity = 1 }: Ti
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[#e2e6ec] text-[#647084] font-medium bg-white">
+            <tr className="border-b border-white/10 text-[#9aa7bd] font-medium bg-[#0a0f1c]">
               <th className="py-2.5 px-4 font-medium">Quantity</th>
               <th className="py-2.5 px-4 font-medium">Unit Price</th>
               <th className="py-2.5 px-4 font-medium">Savings vs MRP</th>
               <th className="py-2.5 px-4 text-right font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#eef1f6] text-[#0e131f]">
+          <tbody className="divide-y divide-white/8 text-[#f4f7fb]">
             {sortedTiers.map((tier, idx) => {
               const nextTier = sortedTiers[idx + 1];
               const qtyRange = nextTier
@@ -52,25 +52,25 @@ export function TierPricingTable({ tiers, retailPrice, currentQuantity = 1 }: Ti
               return (
                 <tr
                   key={tier.tier_name}
-                  className={isCurrent ? 'bg-[#ebf2fc]/70 font-medium' : 'hover:bg-[#f7f8fa] transition-colors'}
+                  className={isCurrent ? 'bg-[#2563eb]/15 font-medium' : 'hover:bg-white/4 transition-colors'}
                 >
                   <td className="py-2.5 px-4 tabular-nums">
                     <span className="inline-flex items-center gap-2">
                       {isCurrent && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1248a8]" aria-hidden="true" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#60a5fa]" aria-hidden="true" />
                       )}
                       {qtyRange}
                     </span>
                   </td>
-                  <td className="py-2.5 px-4 font-mono font-semibold text-sm tabular-nums">
+                  <td className="py-2.5 px-4 font-mono font-semibold text-sm text-white tabular-nums">
                     ₹{tier.price.toLocaleString('en-IN')}
                   </td>
-                  <td className="py-2.5 px-4 text-[#0f766e] font-medium tabular-nums">
+                  <td className="py-2.5 px-4 text-[#2dd4bf] font-medium tabular-nums">
                     {savings > 0 ? `${savings}% off` : 'Standard'}
                   </td>
-                  <td className="py-2.5 px-4 text-right text-[11px] text-[#647084]">
+                  <td className="py-2.5 px-4 text-right text-[11px] text-[#9aa7bd]">
                     {isCurrent ? (
-                      <span className="text-[#1248a8] font-semibold">Active</span>
+                      <span className="text-[#60a5fa] font-semibold">Active</span>
                     ) : (
                       'Volume tier'
                     )}

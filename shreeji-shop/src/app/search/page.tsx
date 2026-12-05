@@ -1,7 +1,8 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 import { searchProducts } from '@/lib/catalog';
 import Link from 'next/link';
-import { Search, Zap, ArrowRight, Package } from 'lucide-react';
+import { Zap } from 'lucide-react';
+import { HardwareVisual } from '@/components/HardwareVisual';
 
 interface SearchPageProps {
   searchParams: Promise<{
@@ -12,7 +13,7 @@ interface SearchPageProps {
 export async function generateMetadata({ searchParams }: SearchPageProps): Promise<Metadata> {
   const { q } = await searchParams;
   return {
-    title: q ? `Search results for "${q}" â€” Shreeji Infotech` : 'Search Products â€” Shreeji Infotech',
+    title: q ? `Search results for "${q}" — Shreeji Infotech` : 'Search Products — Shreeji Infotech',
     description: 'Find enterprise networking, server RAM, NVMe SSDs and M12 industrial connectors.',
   };
 }
@@ -23,33 +24,32 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      {/* Search Header */}
-      <div className="space-y-4">
-        <h1 className="text-2xl sm:text-3xl font-black text-zinc-950 ">
+      <div className="space-y-3">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.025em]">
           {q ? (
             <>
-              Search Results for <span className="text-[#1248a8]">&ldquo;{q}&rdquo;</span>
+              Search Results for <span className="text-[#60a5fa]">&ldquo;{q}&rdquo;</span>
             </>
           ) : (
             'Hardware Catalog Search'
           )}
         </h1>
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-[#9aa7bd]">
           Showing exact SKU/model matches and compatible category hardware.
         </p>
       </div>
 
-      {/* â”€â”€ SECTION 1: EXACT MATCHES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* Exact Matches */}
       <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-zinc-200  pb-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-900 ">
-            Exact Keyword & SKU Matches ({exact.length})
+        <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#2dd4bf]" />
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            Exact Keyword &amp; SKU Matches ({exact.length})
           </h2>
         </div>
 
         {exact.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-zinc-50  border border-zinc-200  text-xs text-zinc-500">
+          <div className="p-8 text-center rounded-2xl bg-[#0c111d] border border-white/10 text-xs text-[#9aa7bd]">
             No exact product or SKU matching &ldquo;{q}&rdquo;. Check the related items below or verify spelling.
           </div>
         ) : (
@@ -60,35 +60,44 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 <Link
                   key={product.id}
                   href={`/product/${product.slug}`}
-                  className="p-5 rounded-2xl bg-white  border border-zinc-200  hover:border-[#1248a8]/50 hover:shadow-lg transition-colors flex flex-col justify-between"
+                  className="group rounded-2xl bg-[#0c111d] border border-white/10 hover:border-[#60a5fa]/50 overflow-hidden transition-colors flex flex-col justify-between"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#1248a8] uppercase">
+                  <div className="relative aspect-[4/3] bg-[#070b14] border-b border-white/10 overflow-hidden">
+                    <HardwareVisual
+                      categorySlug={product.category_slug}
+                      productSlug={product.slug}
+                      productName={product.name}
+                      brand={product.brand}
+                      sku={sku.sku}
+                    />
+                    {product.is_express_eligible && (
+                      <span className="absolute top-3 left-3 z-10 text-[10px] font-mono font-bold text-[#60a5fa] bg-[#060911]/85 border border-[#60a5fa]/30 px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <Zap className="w-3 h-3" /> 2-Hr Express
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div className="space-y-1.5">
+                      <span className="text-[10px] font-bold text-[#60a5fa] uppercase">
                         {product.brand}
                       </span>
-                      {product.is_express_eligible && (
-                        <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                          <Zap className="w-3 h-3" /> 2-Hr Express
-                        </span>
-                      )}
+                      <h3 className="font-display text-sm font-bold text-white group-hover:text-[#60a5fa] transition-colors line-clamp-2">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs text-[#9aa7bd] line-clamp-2 leading-relaxed">
+                        {product.short_description}
+                      </p>
                     </div>
-                    <h3 className="text-sm font-bold text-zinc-900  line-clamp-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed">
-                      {product.short_description}
-                    </p>
-                  </div>
 
-                  <div className="pt-4 border-t border-zinc-100  mt-4 flex items-baseline justify-between text-xs">
-                    <div>
-                      <span className="text-base font-black text-zinc-900 ">
-                        â‚¹{sku.selling_price.toLocaleString('en-IN')}
-                      </span>
-                      <span className="block text-[10px] text-zinc-400">18% GST Included</span>
+                    <div className="pt-4 border-t border-white/10 mt-4 flex items-baseline justify-between text-xs">
+                      <div>
+                        <span className="font-mono text-base font-bold text-white tabular-nums">
+                          ₹{sku.selling_price.toLocaleString('en-IN')}
+                        </span>
+                        <span className="block text-[10px] text-[#2dd4bf]">18% GST Included</span>
+                      </div>
+                      <span className="text-xs font-bold text-[#60a5fa]">View Product →</span>
                     </div>
-                    <span className="text-xs font-bold text-[#1248a8]">View Product â†’</span>
                   </div>
                 </Link>
               );
@@ -97,17 +106,17 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         )}
       </div>
 
-      {/* â”€â”€ SECTION 2: RELATED & COMPATIBLE PRODUCTS â”€â”€â”€ */}
-      <div className="space-y-4 pt-6 border-t border-zinc-200 ">
-        <div className="flex items-center gap-2 border-b border-zinc-200  pb-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-900 ">
-            Related Hardware & Compatible Accessories ({related.length})
+      {/* Related Hardware */}
+      <div className="space-y-4 pt-6 border-t border-white/10">
+        <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#60a5fa]" />
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            Related Hardware &amp; Compatible Accessories ({related.length})
           </h2>
         </div>
 
         {related.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-zinc-50  border border-zinc-200  text-xs text-zinc-500">
+          <div className="p-8 text-center rounded-2xl bg-[#0c111d] border border-white/10 text-xs text-[#9aa7bd]">
             No additional related hardware for this query.
           </div>
         ) : (
@@ -118,17 +127,19 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 <Link
                   key={product.id}
                   href={`/product/${product.slug}`}
-                  className="p-4 rounded-xl bg-white  border border-zinc-200/80  hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#0c111d] border border-white/10 hover:border-[#60a5fa]/45 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-bold text-zinc-400 uppercase">{product.brand}</span>
-                    <h4 className="text-xs font-bold text-zinc-900  line-clamp-2 mt-0.5">
+                    <span className="text-[10px] font-bold text-[#60a5fa] uppercase">{product.brand}</span>
+                    <h4 className="font-display text-xs font-bold text-white line-clamp-2 mt-1">
                       {product.name}
                     </h4>
                   </div>
-                  <div className="pt-3 border-t border-zinc-100  mt-2 flex items-baseline justify-between text-xs">
-                    <span className="font-bold text-zinc-900 ">â‚¹{sku.selling_price}</span>
-                    <span className="text-[10px] text-[#1248a8] font-semibold">Specs</span>
+                  <div className="pt-3 border-t border-white/10 mt-3 flex items-baseline justify-between text-xs">
+                    <span className="font-mono font-bold text-white">
+                      ₹{sku.selling_price.toLocaleString('en-IN')}
+                    </span>
+                    <span className="text-[10px] text-[#60a5fa] font-semibold">Specs</span>
                   </div>
                 </Link>
               );

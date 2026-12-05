@@ -7,7 +7,16 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "mysql8_data/**",
+      "shreeji-api/**",
+      "shreeji-shop/**",
+      "quotation-tool/**",
+      "functions/**",
+      "Quation/**",
+      "firestore.rules",
+      "skills-lock.json",
+      "*.md"
     ],
     "headers": [
       {

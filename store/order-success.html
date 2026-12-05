@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmed — Shreeji Infotech</title>
+    <title>Order Confirmed â€” Shreeji Infotech</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
@@ -23,7 +23,7 @@
                     class="logo-img"></a>
             <div style="flex:1;"></div>
             <a href="./" style="font-size:0.85rem;color:var(--accent);font-weight:600;text-decoration:none;">Continue
-                Shopping →</a>
+                Shopping â†’</a>
         </div>
     </nav>
 
@@ -52,7 +52,7 @@
                 </div>
                 <div class="order-success-detail-row">
                     <span class="label">Expected Delivery</span>
-                    <span class="value" id="detailDelivery">3–5 business days</span>
+                    <span class="value" id="detailDelivery">3â€“5 business days</span>
                 </div>
             </div>
 
@@ -78,7 +78,7 @@
                 </div>
                 <a href="../"
                     style="font-size:0.8rem;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap;">Home
-                    →</a>
+                    â†’</a>
             </div>
 
             <!-- CTA Buttons -->
@@ -116,8 +116,8 @@
         if (orderId) {
             document.getElementById('orderIdPill').textContent = 'Order #' + orderId.substring(0, 12).toUpperCase();
             document.getElementById('detailInvoice').textContent = invoiceNo || '-';
-            document.getElementById('detailTotal').textContent = total ? '₹' + parseInt(total).toLocaleString('en-IN') : '-';
-            document.getElementById('detailPayment').textContent = paid === '1' ? '✓ Paid via Razorpay' : 'Cash on Delivery';
+            document.getElementById('detailTotal').textContent = total ? 'â‚¹' + parseInt(total).toLocaleString('en-IN') : '-';
+            document.getElementById('detailPayment').textContent = paid === '1' ? 'âœ“ Paid via Razorpay' : 'Cash on Delivery';
 
             const delivery = new Date();
             delivery.setDate(delivery.getDate() + 5);

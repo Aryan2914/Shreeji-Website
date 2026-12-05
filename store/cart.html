@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart — Shreeji Infotech</title>
+    <title>Cart â€” Shreeji Infotech</title>
     <meta name="description" content="Your shopping cart at Shreeji Infotech. Review items, apply coupons and proceed to checkout.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="apple-touch-icon" href="../assets/images/favicon.png">
@@ -58,7 +58,7 @@
         <!-- Free Shipping Progress Bar -->
         <div id="freeShippingBar" style="background:var(--off-white);border:1px solid var(--light-gray);border-radius:var(--r-lg);padding:16px;margin-bottom:16px;">
             <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:8px;">
-                <span style="font-weight:600;">🚚 Free Shipping Progress</span>
+                <span style="font-weight:600;">ðŸšš Free Shipping Progress</span>
                 <span id="freeShipNote" style="color:var(--accent);font-weight:600;"></span>
             </div>
             <div style="background:var(--light-gray);height:6px;border-radius:3px;overflow:hidden;">
@@ -88,11 +88,11 @@
             <div id="couponResult" style="display:none;"></div>
 
             <!-- Summary Rows -->
-            <div class="summary-row"><span class="label">Subtotal (<span id="sumItemCount">0</span> items)</span><span class="value" id="sumSubtotal">₹0</span></div>
+            <div class="summary-row"><span class="label">Subtotal (<span id="sumItemCount">0</span> items)</span><span class="value" id="sumSubtotal">â‚¹0</span></div>
             <div class="summary-row discount" id="discountRow" style="display:none;"><span class="label">Discount</span><span class="value" id="sumDiscount"></span></div>
-            <div class="summary-row" id="shippingRow"><span class="label">Shipping</span><span class="value free" id="sumShipping">Calculating…</span></div>
+            <div class="summary-row" id="shippingRow"><span class="label">Shipping</span><span class="value free" id="sumShipping">Calculatingâ€¦</span></div>
             <div class="summary-row"><span class="label" style="font-size:0.78rem;color:var(--mid-gray);">GST (18%) incl.</span><span class="value" id="sumGst" style="font-size:0.82rem;color:var(--mid-gray);"></span></div>
-            <div class="summary-row total"><span class="label">Total Payable</span><span class="value" id="sumTotal" style="color:var(--accent);">₹0</span></div>
+            <div class="summary-row total"><span class="label">Total Payable</span><span class="value" id="sumTotal" style="color:var(--accent);">â‚¹0</span></div>
 
             <!-- Save Chips -->
             <div class="save-chips" id="saveChips"></div>
@@ -108,7 +108,7 @@
                 <div class="payment-icons" style="justify-content:center;">
                     <span class="payment-icon">UPI</span><span class="payment-icon">VISA</span><span class="payment-icon">MC</span><span class="payment-icon">RUPAY</span><span class="payment-icon">EMI</span><span class="payment-icon">COD</span>
                 </div>
-                <div style="font-size:0.72rem;color:var(--mid-gray);text-align:center;margin-top:8px;">Powered by <strong>Razorpay</strong> — 256-bit SSL Encrypted</div>
+                <div style="font-size:0.72rem;color:var(--mid-gray);text-align:center;margin-top:8px;">Powered by <strong>Razorpay</strong> â€” 256-bit SSL Encrypted</div>
             </div>
         </div>
 
@@ -204,9 +204,9 @@ function renderCart() {
                 </div>
             </div>
             <div class="cart-item-price">
-                <div class="price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
-                ${item.qty > 1 ? `<div class="per-item">₹${item.price.toLocaleString('en-IN')} each</div>` : ''}
-                ${item.originalPrice > item.price ? `<div style="font-size:0.72rem;color:var(--badge-sale);font-weight:700;">Save ₹${((item.originalPrice - item.price) * item.qty).toLocaleString('en-IN')}</div>` : ''}
+                <div class="price">â‚¹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+                ${item.qty > 1 ? `<div class="per-item">â‚¹${item.price.toLocaleString('en-IN')} each</div>` : ''}
+                ${item.originalPrice > item.price ? `<div style="font-size:0.72rem;color:var(--badge-sale);font-weight:700;">Save â‚¹${((item.originalPrice - item.price) * item.qty).toLocaleString('en-IN')}</div>` : ''}
             </div>
         </div>
     `).join('');
@@ -235,7 +235,7 @@ function updateSummary() {
     // Discount row
     if (couponDiscount > 0) {
         document.getElementById('discountRow').style.display = 'flex';
-        document.getElementById('sumDiscount').textContent = '−' + formatPrice(couponDiscount);
+        document.getElementById('sumDiscount').textContent = 'âˆ’' + formatPrice(couponDiscount);
     } else {
         document.getElementById('discountRow').style.display = 'none';
     }
@@ -244,11 +244,11 @@ function updateSummary() {
     const pct = Math.min(100, (totals.subtotal / FREE_SHIPPING_THRESHOLD) * 100);
     document.getElementById('freeShipFill').style.width = pct + '%';
     if (totals.subtotal >= FREE_SHIPPING_THRESHOLD) {
-        document.getElementById('freeShipNote').textContent = '✓ You qualify for FREE shipping!';
+        document.getElementById('freeShipNote').textContent = 'âœ“ You qualify for FREE shipping!';
         document.getElementById('freeShipNote').style.color = 'var(--badge-new)';
     } else {
         const remaining = FREE_SHIPPING_THRESHOLD - totals.subtotal;
-        document.getElementById('freeShipNote').textContent = `Add ₹${remaining.toLocaleString('en-IN')} more for free shipping`;
+        document.getElementById('freeShipNote').textContent = `Add â‚¹${remaining.toLocaleString('en-IN')} more for free shipping`;
         document.getElementById('freeShipNote').style.color = 'var(--accent)';
     }
 
@@ -256,12 +256,12 @@ function updateSummary() {
     const savings = cartItems.reduce((s, i) => s + Math.max(0, (i.originalPrice || i.price) - i.price) * i.qty, 0);
     const chips = document.getElementById('saveChips');
     chips.innerHTML = '';
-    if (savings > 0) chips.innerHTML += `<span class="save-chip">🎉 You save ${formatPrice(savings)}</span>`;
-    if (totals.shipping === 0) chips.innerHTML += `<span class="save-chip">🚚 Free Shipping</span>`;
-    if (couponDiscount > 0) chips.innerHTML += `<span class="save-chip">🏷️ Coupon Applied</span>`;
+    if (savings > 0) chips.innerHTML += `<span class="save-chip">ðŸŽ‰ You save ${formatPrice(savings)}</span>`;
+    if (totals.shipping === 0) chips.innerHTML += `<span class="save-chip">ðŸšš Free Shipping</span>`;
+    if (couponDiscount > 0) chips.innerHTML += `<span class="save-chip">ðŸ·ï¸ Coupon Applied</span>`;
 }
 
-// ── Actions ─────────────────────────────────────────────
+// â”€â”€ Actions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 window.updateItemQtyByIndex = async (idx, qty) => {
     const item = cartItems[idx];
     if (!item) return;
@@ -304,7 +304,7 @@ window.applyCouponCode = async () => {
     const code = document.getElementById('couponInput').value.trim();
     if (!code) { showToast('Enter a coupon code', 'error'); return; }
     const btn = document.getElementById('couponBtn');
-    btn.textContent = '…';
+    btn.textContent = 'â€¦';
     btn.disabled = true;
     try {
         const subtotal = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
@@ -312,7 +312,7 @@ window.applyCouponCode = async () => {
         appliedCoupon = coupon;
         couponDiscount = discount;
         document.getElementById('couponResult').style.display = 'block';
-        document.getElementById('couponResult').innerHTML = `<div class="coupon-success"><i class="ph-fill ph-tag"></i> "${code}" applied! You save ₹${discount.toLocaleString('en-IN')} <button onclick="removeCoupon()" style="background:none;border:none;color:var(--badge-sale);cursor:pointer;margin-left:auto;font-size:0.82rem;">Remove</button></div>`;
+        document.getElementById('couponResult').innerHTML = `<div class="coupon-success"><i class="ph-fill ph-tag"></i> "${code}" applied! You save â‚¹${discount.toLocaleString('en-IN')} <button onclick="removeCoupon()" style="background:none;border:none;color:var(--badge-sale);cursor:pointer;margin-left:auto;font-size:0.82rem;">Remove</button></div>`;
         updateSummary();
     } catch (err) {
         showToast(err.message, 'error');

@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compare Products — Shreeji Infotech</title>
+    <title>Compare Products â€” Shreeji Infotech</title>
     <meta name="description" content="Compare laptops, CCTV, printers and networking gear side by side at Shreeji Infotech, Ahmedabad.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="apple-touch-icon" href="../assets/images/favicon.png">
@@ -17,7 +17,7 @@
 <nav id="navbar" class="navbar" style="position:sticky;top:0;">
     <div class="nav-inner">
         <a href="../" class="nav-logo"><img src="../assets/images/logo.png" alt="Shreeji Infotech" class="logo-img"></a>
-        <ul class="nav-menu"><li><a href="./" class="nav-link">← Back to Shop</a></li></ul>
+        <ul class="nav-menu"><li><a href="./" class="nav-link">â† Back to Shop</a></li></ul>
         <div class="store-nav-actions">
             <a href="cart.html" class="nav-icon-btn"><i class="ph ph-shopping-cart"></i><span class="badge cart-badge" style="display:none;">0</span></a>
         </div>
@@ -58,10 +58,10 @@ import { showToast, addToCart, toggleWishlist, getCompareList, formatPrice } fro
 
 // Demo product data (same as store pages)
 const DEMO_PRODUCTS = {
-    'hp-15s-ey4007au': { id: 'hp-15s-ey4007au', name: 'HP 15s AMD Ryzen 5 7520U 15.6"', brand: 'HP', price: 42990, originalPrice: 55000, image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80', rating: 4.5, reviews: 128, specs: { 'Processor': 'AMD Ryzen 5 7520U', 'RAM': '8 GB DDR5', 'Storage': '512 GB SSD', 'Display': '15.6" FHD IPS', 'Graphics': 'AMD Radeon 610M', 'Battery': 'Up to 7 hrs', 'Weight': '1.69 kg', 'OS': 'Windows 11', 'Ports': 'USB-A, USB-C, HDMI', 'Wi-Fi': 'Wi-Fi 6', 'Bluetooth': '5.3', 'Webcam': '720p HD', 'Warranty': '1 Year Onsite', 'Price': '₹42,990' } },
-    'dell-inspiron-15-3520': { id: 'dell-inspiron-15-3520', name: 'Dell Inspiron 15 Intel i5-12th', brand: 'Dell', price: 56490, originalPrice: 70000, image: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=300&q=80', rating: 4.3, reviews: 95, specs: { 'Processor': 'Intel i5-1235U (12th Gen)', 'RAM': '16 GB DDR4', 'Storage': '512 GB SSD', 'Display': '15.6" FHD WVA', 'Graphics': 'Intel Iris Xe', 'Battery': '54 Wh', 'Weight': '1.71 kg', 'OS': 'Windows 11', 'Ports': 'USB-A x3, USB-C, HDMI', 'Wi-Fi': 'Wi-Fi 6', 'Bluetooth': '5.1', 'Webcam': '720p HD', 'Warranty': '1 Year ProSupport', 'Price': '₹56,490' } },
-    'lenovo-ideapad-slim5': { id: 'lenovo-ideapad-slim5', name: 'Lenovo IdeaPad Slim 5 Core Ultra 5', brand: 'Lenovo', price: 72990, originalPrice: 89000, image: 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=300&q=80', rating: 4.6, reviews: 214, specs: { 'Processor': 'Intel Core Ultra 5 125H', 'RAM': '16 GB LPDDR5X', 'Storage': '1 TB SSD', 'Display': '14" 2.8K OLED 90Hz', 'Graphics': 'Intel Arc Graphics', 'Battery': '70 Wh', 'Weight': '1.46 kg', 'OS': 'Windows 11', 'Ports': 'USB-A, USB-C x2, HDMI', 'Wi-Fi': 'Wi-Fi 6E', 'Bluetooth': '5.3', 'Webcam': '1080p FHD', 'Warranty': '1 Year Premium Care', 'Price': '₹72,990' } },
-    'apple-macbook-air-m3': { id: 'apple-macbook-air-m3', name: 'Apple MacBook Air M3 13"', brand: 'Apple', price: 114900, originalPrice: 120000, image: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=300&q=80', rating: 4.9, reviews: 408, specs: { 'Processor': 'Apple M3 (8-core CPU)', 'RAM': '8 GB Unified Memory', 'Storage': '256 GB SSD', 'Display': '13.6" Liquid Retina', 'Graphics': '10-core GPU', 'Battery': 'Up to 18 hrs', 'Weight': '1.24 kg', 'OS': 'macOS Sonoma', 'Ports': 'USB-C x2, MagSafe', 'Wi-Fi': 'Wi-Fi 6E', 'Bluetooth': '5.3', 'Webcam': '1080p FHD', 'Warranty': '1 Year AppleCare', 'Price': '₹1,14,900' } }
+    'hp-15s-ey4007au': { id: 'hp-15s-ey4007au', name: 'HP 15s AMD Ryzen 5 7520U 15.6"', brand: 'HP', price: 42990, originalPrice: 55000, image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80', rating: 4.5, reviews: 128, specs: { 'Processor': 'AMD Ryzen 5 7520U', 'RAM': '8 GB DDR5', 'Storage': '512 GB SSD', 'Display': '15.6" FHD IPS', 'Graphics': 'AMD Radeon 610M', 'Battery': 'Up to 7 hrs', 'Weight': '1.69 kg', 'OS': 'Windows 11', 'Ports': 'USB-A, USB-C, HDMI', 'Wi-Fi': 'Wi-Fi 6', 'Bluetooth': '5.3', 'Webcam': '720p HD', 'Warranty': '1 Year Onsite', 'Price': 'â‚¹42,990' } },
+    'dell-inspiron-15-3520': { id: 'dell-inspiron-15-3520', name: 'Dell Inspiron 15 Intel i5-12th', brand: 'Dell', price: 56490, originalPrice: 70000, image: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=300&q=80', rating: 4.3, reviews: 95, specs: { 'Processor': 'Intel i5-1235U (12th Gen)', 'RAM': '16 GB DDR4', 'Storage': '512 GB SSD', 'Display': '15.6" FHD WVA', 'Graphics': 'Intel Iris Xe', 'Battery': '54 Wh', 'Weight': '1.71 kg', 'OS': 'Windows 11', 'Ports': 'USB-A x3, USB-C, HDMI', 'Wi-Fi': 'Wi-Fi 6', 'Bluetooth': '5.1', 'Webcam': '720p HD', 'Warranty': '1 Year ProSupport', 'Price': 'â‚¹56,490' } },
+    'lenovo-ideapad-slim5': { id: 'lenovo-ideapad-slim5', name: 'Lenovo IdeaPad Slim 5 Core Ultra 5', brand: 'Lenovo', price: 72990, originalPrice: 89000, image: 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=300&q=80', rating: 4.6, reviews: 214, specs: { 'Processor': 'Intel Core Ultra 5 125H', 'RAM': '16 GB LPDDR5X', 'Storage': '1 TB SSD', 'Display': '14" 2.8K OLED 90Hz', 'Graphics': 'Intel Arc Graphics', 'Battery': '70 Wh', 'Weight': '1.46 kg', 'OS': 'Windows 11', 'Ports': 'USB-A, USB-C x2, HDMI', 'Wi-Fi': 'Wi-Fi 6E', 'Bluetooth': '5.3', 'Webcam': '1080p FHD', 'Warranty': '1 Year Premium Care', 'Price': 'â‚¹72,990' } },
+    'apple-macbook-air-m3': { id: 'apple-macbook-air-m3', name: 'Apple MacBook Air M3 13"', brand: 'Apple', price: 114900, originalPrice: 120000, image: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=300&q=80', rating: 4.9, reviews: 408, specs: { 'Processor': 'Apple M3 (8-core CPU)', 'RAM': '8 GB Unified Memory', 'Storage': '256 GB SSD', 'Display': '13.6" Liquid Retina', 'Graphics': '10-core GPU', 'Battery': 'Up to 18 hrs', 'Weight': '1.24 kg', 'OS': 'macOS Sonoma', 'Ports': 'USB-C x2, MagSafe', 'Wi-Fi': 'Wi-Fi 6E', 'Bluetooth': '5.3', 'Webcam': '1080p FHD', 'Warranty': '1 Year AppleCare', 'Price': 'â‚¹1,14,900' } }
 };
 
 let compareIds = getCompareList().map(p => p.id);
@@ -90,7 +90,7 @@ function renderCompare() {
             <div style="text-align:center;">
                 <img class="compare-product-img" src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/120x120/f5f5f7/86868b?text=?'">
                 <div class="compare-product-name">${p.name}</div>
-                <div class="compare-price">₹${p.price.toLocaleString('en-IN')}</div>
+                <div class="compare-price">â‚¹${p.price.toLocaleString('en-IN')}</div>
                 <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;">
                     <button onclick="addCompareToCart('${p.id}')" style="padding:7px 14px;background:var(--accent);color:#fff;border:none;border-radius:980px;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:var(--font);">Add to Cart</button>
                     <a href="/store/product.html?id=${p.id}" style="padding:7px 14px;background:var(--off-white);color:var(--dark-gray);border:none;border-radius:980px;font-size:0.78rem;font-weight:700;cursor:pointer;text-decoration:none;">View</a>
@@ -109,26 +109,26 @@ function renderCompare() {
     let tbody = '';
     // Rating row
     tbody += '<tr><td>Rating</td>';
-    products.forEach(p => { tbody += `<td style="text-align:center;"><span style="color:var(--star-color);font-size:1rem;">${'★'.repeat(Math.floor(p.rating))}</span> ${p.rating} <span style="color:var(--mid-gray);font-size:0.78rem;">(${p.reviews})</span></td>`; });
-    for (let i = 0; i < emptySlots; i++) tbody += '<td>—</td>';
+    products.forEach(p => { tbody += `<td style="text-align:center;"><span style="color:var(--star-color);font-size:1rem;">${'â˜…'.repeat(Math.floor(p.rating))}</span> ${p.rating} <span style="color:var(--mid-gray);font-size:0.78rem;">(${p.reviews})</span></td>`; });
+    for (let i = 0; i < emptySlots; i++) tbody += '<td>â€”</td>';
     tbody += '</tr>';
     // Discount
     tbody += '<tr><td>Discount</td>';
     products.forEach(p => {
         const d = p.originalPrice > p.price ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
-        tbody += `<td style="text-align:center;">${d ? `<span style="color:var(--badge-sale);font-weight:700;">${d}% off</span>` : '—'}</td>`;
+        tbody += `<td style="text-align:center;">${d ? `<span style="color:var(--badge-sale);font-weight:700;">${d}% off</span>` : 'â€”'}</td>`;
     });
-    for (let i = 0; i < emptySlots; i++) tbody += '<td>—</td>';
+    for (let i = 0; i < emptySlots; i++) tbody += '<td>â€”</td>';
     tbody += '</tr>';
     // Spec rows
     allSpecs.forEach(spec => {
         if (spec === 'Price') return; // already shown
         tbody += `<tr><td>${spec}</td>`;
         products.forEach(p => {
-            const val = p.specs?.[spec] || '—';
+            const val = p.specs?.[spec] || 'â€”';
             tbody += `<td style="text-align:center;">${val}</td>`;
         });
-        for (let i = 0; i < emptySlots; i++) tbody += '<td>—</td>';
+        for (let i = 0; i < emptySlots; i++) tbody += '<td>â€”</td>';
         tbody += '</tr>';
     });
     // Add to Cart row
@@ -136,7 +136,7 @@ function renderCompare() {
     products.forEach(p => {
         tbody += `<td style="text-align:center;"><button onclick="addCompareToCart('${p.id}')" style="padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:980px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:var(--font);">Add to Cart</button></td>`;
     });
-    for (let i = 0; i < emptySlots; i++) tbody += '<td>—</td>';
+    for (let i = 0; i < emptySlots; i++) tbody += '<td>â€”</td>';
     tbody += '</tr>';
 
     document.getElementById('compareBody').innerHTML = tbody;

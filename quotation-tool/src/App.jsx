@@ -104,38 +104,43 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Mobile Header */}
-      <div className="lg:hidden flex items-center justify-between p-4 glass-card rounded-none border-t-0 border-l-0 border-r-0">
+      <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-surface-200">
         <div className="flex items-center gap-3">
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-primary-400 text-xl">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label={sidebarOpen ? 'Close navigation' : 'Open navigation'}
+            className="p-2 rounded-lg text-surface-700 hover:bg-surface-100 text-lg cursor-pointer"
+          >
             {sidebarOpen ? <FiX /> : <FiMenu />}
           </button>
-          <h1 className="text-lg font-bold text-primary-700">
+          <span className="text-base font-bold text-surface-900 tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
             Shreeji QuotePro
-          </h1>
+          </span>
         </div>
-        <button onClick={handleNew} className="btn-primary text-sm py-2 px-3">
-          <FiPlus /> New
+        <button type="button" onClick={handleNew} className="btn-primary text-xs py-2 px-3">
+          <FiPlus /> New Quote
         </button>
-      </div>
+      </header>
 
       {/* Sidebar */}
       <aside className={`
-        fixed lg:static inset-y-0 left-0 z-50 w-72 bg-white border-r border-surface-200
-        transform transition-transform duration-300 ease-in-out
+        fixed lg:static inset-y-0 left-0 z-50 w-68 bg-white border-r border-surface-200
+        transform transition-transform duration-200 ease-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
-        flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)]
+        flex flex-col
       `}>
         {/* Logo section */}
-        <div className="p-6 border-b border-surface-200">
+        <div className="px-5 py-5 border-b border-surface-200">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
-              S
+            <div className="w-9 h-9 rounded-lg bg-surface-900 flex items-center justify-center text-white font-bold text-sm" style={{ fontFamily: 'var(--font-display)' }}>
+              SI
             </div>
             <div>
-              <h1 className="text-lg font-bold text-surface-900">
+              <h1 className="text-[15px] font-bold text-surface-900 leading-tight">
                 Shreeji QuotePro
               </h1>
-              <p className="text-[10px] text-surface-500 tracking-wider uppercase font-medium">Quotation Generator</p>
+              <p className="text-[11px] text-surface-500 font-medium mt-0.5">B2B GST Workbench</p>
             </div>
           </div>
         </div>

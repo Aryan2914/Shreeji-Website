@@ -6,14 +6,14 @@
 /* ── Store-specific tokens ── */
 :root {
     --store-sidebar: 260px;
-    --badge-new: #34c759;
-    --badge-sale: #ff3b30;
-    --badge-hot: #ff9f0a;
-    --badge-featured: #0071e3;
-    --star-color: #ff9f0a;
-    --wishlist-active: #ff3b30;
-    --compare-bar: #1d1d1f;
-    --cart-accent: #34c759;
+    --badge-new: #0f766e;
+    --badge-sale: #b91c1c;
+    --badge-hot: #b45309;
+    --badge-featured: #1248a8;
+    --star-color: #b45309;
+    --wishlist-active: #b91c1c;
+    --compare-bar: #0e131f;
+    --cart-accent: #0f766e;
 }
 
 /* ============================================================
@@ -97,17 +97,14 @@
    CATEGORY HERO BANNER
    ============================================================ */
 .store-hero {
-    background: linear-gradient(135deg, #0a0a0a 0%, #1d1d1f 60%, #0d2b4d 100%);
-    padding: 60px 24px 56px;
-    text-align: center;
+    background: #0e131f;
+    padding: 56px 24px 48px;
+    text-align: left;
     position: relative;
-    overflow: hidden;
+    border-bottom: 1px solid #1e2636;
 }
 .store-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(0,113,227,0.35) 0%, transparent 70%);
+    display: none;
 }
 .store-hero-content { position: relative; z-index: 1; }
 .store-hero-eyebrow {

@@ -1,390 +1,522 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
     /* ══════════════════════════════════════════
-       1. Navbar scroll state
+       1. Navbar & Optical Scroll Progress Beam
        ══════════════════════════════════════════ */
     const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scrollProgress');
+
     const onScroll = () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
+        const y = window.scrollY;
+        navbar?.classList.toggle('scrolled', y > 36);
+        if (scrollProgress) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+            scrollProgress.style.transform = `scaleX(${ratio})`;
+        }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     /* ══════════════════════════════════════════
-       2. Mobile hamburger menu
+       2. Mobile Hamburger Drawer
        ══════════════════════════════════════════ */
-    const hamburger     = document.getElementById('hamburger');
-    const mobileDrawer  = document.getElementById('mobileDrawer');
+    const hamburger = document.getElementById('hamburger');
+    const mobileDrawer = document.getElementById('mobileDrawer');
     const drawerOverlay = document.getElementById('drawerOverlay');
 
     const openDrawer = () => {
-        hamburger.classList.add('open');
-        mobileDrawer.classList.add('open');
-        drawerOverlay.style.display = 'block';
+        hamburger?.classList.add('open');
+        hamburger?.setAttribute('aria-expanded', 'true');
+        mobileDrawer?.classList.add('open');
+        if (drawerOverlay) drawerOverlay.style.display = 'block';
         document.body.style.overflow = 'hidden';
     };
+
     const closeDrawer = () => {
-        hamburger.classList.remove('open');
-        mobileDrawer.classList.remove('open');
-        drawerOverlay.style.display = 'none';
+        hamburger?.classList.remove('open');
+        hamburger?.setAttribute('aria-expanded', 'false');
+        mobileDrawer?.classList.remove('open');
+        if (drawerOverlay) drawerOverlay.style.display = 'none';
         document.body.style.overflow = '';
     };
 
-    hamburger.addEventListener('click', () => {
-        mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    hamburger?.addEventListener('click', () => {
+        mobileDrawer?.classList.contains('open') ? closeDrawer() : openDrawer();
     });
-    drawerOverlay.addEventListener('click', closeDrawer);
-
-    document.querySelectorAll('.drawer-link').forEach(link => {
-        link.addEventListener('click', closeDrawer);
-    });
+    drawerOverlay?.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
 
     /* ══════════════════════════════════════════
-       3. Smooth anchor scrolling
+       3. Smooth Anchor & Clean-Path Navigation
        ══════════════════════════════════════════ */
-    // Map of clean URL paths to section IDs
     const pathToSection = {
         '/services': 'services',
         '/enterprise': 'enterprise',
         '/contact': 'contact',
-        '/enquiry': 'enquiry'
+        '/enquiry': 'enquiry',
     };
 
-    // Handle hash anchors (e.g. #products)
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', e => {
+    const scrollToTarget = (el) => {
+        const offset = (navbar?.offsetHeight || 76) + 12;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
             const id = anchor.getAttribute('href');
-            if (id === '#') return;
+            if (!id || id === '#') return;
             const target = document.querySelector(id);
             if (target) {
                 e.preventDefault();
                 closeDrawer();
-                const offset = navbar.offsetHeight + 8;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({ top, behavior: 'smooth' });
+                scrollToTarget(target);
             }
         });
     });
 
-    // Handle clean URL path links (e.g. /services, /enterprise)
     Object.entries(pathToSection).forEach(([path, sectionId]) => {
-        document.querySelectorAll(`a[href="${path}"]`).forEach(anchor => {
-            anchor.addEventListener('click', e => {
+        document.querySelectorAll(`a[href="${path}"]`).forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
                 const target = document.getElementById(sectionId);
                 if (target) {
                     e.preventDefault();
                     closeDrawer();
-                    const offset = navbar.offsetHeight + 8;
-                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
+                    scrollToTarget(target);
                     history.pushState(null, '', path);
                 }
             });
         });
     });
 
-    // Auto-scroll on page load if URL matches a section
     const currentPath = window.location.pathname;
     if (pathToSection[currentPath]) {
         const target = document.getElementById(pathToSection[currentPath]);
-        if (target) {
-            setTimeout(() => {
-                const offset = navbar.offsetHeight + 8;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({ top, behavior: 'smooth' });
-            }, 300);
-        }
+        if (target) setTimeout(() => scrollToTarget(target), 250);
     }
 
-    /* ══════════════════════════════════════════
-       4. Active nav link highlight
-       ══════════════════════════════════════════ */
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
-
-    // Reverse map: section ID → path
     const sectionToPath = {};
     Object.entries(pathToSection).forEach(([path, id]) => { sectionToPath[id] = path; });
 
-    const highlightNav = () => {
-        let current = '';
-        sections.forEach(sec => {
-            if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    window.addEventListener('scroll', () => {
+        let current = 'hero';
+        sections.forEach((sec) => {
+            if (window.scrollY >= sec.offsetTop - 160) current = sec.id;
         });
-        navLinks.forEach(link => {
+        navLinks.forEach((link) => {
             const href = link.getAttribute('href');
             const isActive = href === `#${current}` || href === sectionToPath[current];
             link.classList.toggle('active', isActive);
         });
-    };
-    window.addEventListener('scroll', highlightNav, { passive: true });
-
-    /* ══════════════════════════════════════════
-       5. Scroll Reveal (Intersection Observer)
-       ══════════════════════════════════════════ */
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    /* ══════════════════════════════════════════
-       6. Hero parallax
-       ══════════════════════════════════════════ */
-    const heroBg = document.querySelector('.hero-bg-img');
-    const heroSection = document.querySelector('.hero');
-
-    if (heroBg && heroSection) {
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            if (scrolled <= heroSection.offsetHeight) {
-                heroBg.style.transform = `scale(1.04) translateY(${scrolled * 0.18}px)`;
-            }
-        }, { passive: true });
-
-        setTimeout(() => {
-            heroBg.style.transform = 'scale(1) translateY(0)';
-        }, 100);
-    }
-
-    /* ══════════════════════════════════════════
-       6.5 Component Floating Parallax (clamped)
-       ══════════════════════════════════════════ */
-    const floatingIcons = document.querySelectorAll('.trust-icon, .product-icon, .cta-icon, .author-avatar');
-    const MAX_PARALLAX = 12; // max px offset — prevents icons escaping cards
-    window.addEventListener('scroll', () => {
-        floatingIcons.forEach((icon, index) => {
-            const rect = icon.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                const speed = 0.04 + (index % 3) * 0.02;
-                let offset = (window.innerHeight - rect.top) * speed * -1;
-                // Clamp to prevent overflow
-                offset = Math.max(-MAX_PARALLAX, Math.min(MAX_PARALLAX, offset));
-                icon.style.transform = `translate3d(0, ${offset}px, 0)`;
-            }
-        });
     }, { passive: true });
 
     /* ══════════════════════════════════════════
-       7. Animated number counters
+       4. Interactive Hero Fiber-Optic Signal Canvas (60fps, Pauses Off-Screen)
        ══════════════════════════════════════════ */
-    const counters = document.querySelectorAll('.stat-num[data-count]');
-    let countersAnimated = false;
+    const canvas = document.getElementById('heroSignalCanvas');
+    const heroEl = document.getElementById('hero');
+    if (canvas && heroEl && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let rafId = null;
+        let isVisible = true;
+        const mouse = { x: -999, y: -999 };
+        let nodes = [];
 
-    const animateCounters = () => {
-        if (countersAnimated) return;
-        countersAnimated = true;
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = heroEl.getBoundingClientRect();
+            canvas.width = Math.floor(rect.width * dpr);
+            canvas.height = Math.floor(rect.height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        counters.forEach(counter => {
-            const target = parseInt(counter.dataset.count, 10);
-            const duration = 2000;
-            const startTime = performance.now();
+            const count = rect.width < 768 ? 18 : 34;
+            nodes = Array.from({ length: count }, () => ({
+                x: Math.random() * rect.width * 0.62,
+                y: Math.random() * rect.height,
+                vx: (Math.random() - 0.5) * 0.28,
+                vy: (Math.random() - 0.5) * 0.28,
+                r: 1.3 + Math.random() * 1.4,
+            }));
+        };
 
-            const update = (now) => {
-                const elapsed = now - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                // Ease-out cubic
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = Math.round(eased * target);
-                counter.textContent = current.toLocaleString() + '+';
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
 
-                if (progress < 1) {
-                    requestAnimationFrame(update);
-                }
-            };
-            requestAnimationFrame(update);
+        heroEl.addEventListener('pointermove', (e) => {
+            const rect = heroEl.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        }, { passive: true });
+
+        heroEl.addEventListener('pointerleave', () => {
+            mouse.x = -999;
+            mouse.y = -999;
         });
-    };
 
-    if (counters.length > 0) {
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCounters();
-                    statsObserver.unobserve(entry.target);
+        const draw = () => {
+            if (!isVisible) return;
+            const w = heroEl.clientWidth;
+            const h = heroEl.clientHeight;
+            ctx.clearRect(0, 0, w, h);
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > w * 0.68) n.vx *= -1;
+                if (n.y < 0 || n.y > h) n.vy *= -1;
+
+                // Subtle connections between nearby nodes
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const m = nodes[j];
+                    const dist = Math.hypot(n.x - m.x, n.y - m.y);
+                    if (dist < 135) {
+                        const alpha = (1 - dist / 135) * 0.18;
+                        ctx.strokeStyle = `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.stroke();
+                    }
                 }
-            });
-        }, { threshold: 0.3 });
 
-        counters.forEach(c => statsObserver.observe(c));
+                // Cursor magnetic link
+                const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+                if (md < 180) {
+                    const alpha = (1 - md / 180) * 0.42;
+                    ctx.strokeStyle = `rgba(45, 212, 191, ${alpha.toFixed(3)})`;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(n.x, n.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = md < 180 ? 'rgba(45, 212, 191, 0.85)' : 'rgba(147, 197, 253, 0.45)';
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            rafId = requestAnimationFrame(draw);
+        };
+
+        const heroVisObserver = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible && !rafId) {
+                rafId = requestAnimationFrame(draw);
+            } else if (!isVisible && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }, { threshold: 0.05 });
+
+        heroVisObserver.observe(heroEl);
+        rafId = requestAnimationFrame(draw);
     }
 
     /* ══════════════════════════════════════════
-       8. Enquiry Form → WhatsApp
+       5. GSAP + ScrollTrigger Choreography
+       ══════════════════════════════════════════ */
+    if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        const mm = window.gsap.matchMedia();
+
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            // Kinetic hero masked split-line entrance
+            window.gsap.from('.hero-line-inner', {
+                yPercent: 110,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.1,
+                ease: 'power4.out',
+                clearProps: 'transform,opacity',
+            });
+
+            window.gsap.from('.hero-fade', {
+                y: 22,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.1,
+                delay: 0.28,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+            });
+
+            // Hero background scrubbed parallax
+            window.gsap.to('#heroBgImg', {
+                yPercent: 12,
+                scale: 1.1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.6,
+                },
+            });
+
+            // Enterprise rack banner parallax
+            window.gsap.to('.rack-parallax-img', {
+                yPercent: 10,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.rack-banner',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.7,
+                },
+            });
+
+            // Section headline reveals
+            window.gsap.utils.toArray('.gsap-reveal').forEach((el) => {
+                window.gsap.from(el, {
+                    y: 28,
+                    opacity: 0,
+                    duration: 0.75,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 84%',
+                        once: true,
+                    },
+                });
+            });
+
+            // Staggered bento & card reveals
+            window.gsap.utils.toArray('.bento-grid, .ent-pillars, .testimonials-grid').forEach((group) => {
+                const cards = group.querySelectorAll('.gsap-card');
+                if (!cards.length) return;
+                window.gsap.from(cards, {
+                    y: 32,
+                    opacity: 0,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: group,
+                        start: 'top 82%',
+                        once: true,
+                    },
+                });
+            });
+        });
+    }
+
+    /* ══════════════════════════════════════════
+       6. Cursor-Tracking Spotlight & Magnetic CTAs
+       ══════════════════════════════════════════ */
+    if (!prefersReducedMotion && isFinePointer) {
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        document.querySelectorAll('.magnetic').forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const dx = (e.clientX - rect.left - rect.width / 2) * 0.16;
+                const dy = (e.clientY - rect.top - rect.height / 2) * 0.16;
+                el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            });
+            el.addEventListener('pointerleave', () => {
+                el.style.transform = 'translate3d(0, 0, 0)';
+            });
+        });
+    }
+
+    /* ══════════════════════════════════════════
+       7. Animated Number Counters
+       ══════════════════════════════════════════ */
+    const counters = document.querySelectorAll('.stat-num[data-count]');
+    let countersRan = false;
+
+    const runCounters = () => {
+        if (countersRan) return;
+        countersRan = true;
+        counters.forEach((el) => {
+            const target = parseInt(el.dataset.count, 10);
+            if (prefersReducedMotion) {
+                el.textContent = `${target.toLocaleString('en-IN')}+`;
+                return;
+            }
+            const start = performance.now();
+            const dur = 1600;
+            const step = (now) => {
+                const p = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = `${Math.round(eased * target).toLocaleString('en-IN')}+`;
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    };
+
+    if (counters.length) {
+        const obs = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+                runCounters();
+                obs.disconnect();
+            }
+        }, { threshold: 0.25 });
+        counters.forEach((c) => obs.observe(c));
+    }
+
+    /* ══════════════════════════════════════════
+       8. Interactive Laptop Upgrade Configurator
+       ══════════════════════════════════════════ */
+    const ramGroup = document.getElementById('ramOptions');
+    const ssdGroup = document.getElementById('ssdOptions');
+    const cfgTotal = document.getElementById('cfgTotal');
+    const cfgBreakdown = document.getElementById('cfgBreakdown');
+    const cfgBootVal = document.getElementById('cfgBootVal');
+    const cfgBootBar = document.getElementById('cfgBootBar');
+    const cfgMultiVal = document.getElementById('cfgMultiVal');
+    const cfgMultiBar = document.getElementById('cfgMultiBar');
+    const cfgWhatsAppBtn = document.getElementById('cfgWhatsAppBtn');
+
+    if (ramGroup && ssdGroup && cfgTotal) {
+        let selectedRam = ramGroup.querySelector('.active');
+        let selectedSsd = ssdGroup.querySelector('.active');
+
+        const updateConfigurator = () => {
+            const ramPrice = parseInt(selectedRam?.dataset.price || '0', 10);
+            const ssdPrice = parseInt(selectedSsd?.dataset.price || '0', 10);
+            const total = ramPrice + ssdPrice;
+            const bootGain = parseInt(selectedSsd?.dataset.boot || '0', 10);
+            const multiGain = parseInt(selectedRam?.dataset.boost || '0', 10);
+
+            cfgTotal.textContent = total > 0 ? `₹${total.toLocaleString('en-IN')}` : '₹0';
+            const parts = [];
+            if (ramPrice > 0) parts.push(selectedRam.dataset.label);
+            if (ssdPrice > 0) parts.push(selectedSsd.dataset.label);
+            cfgBreakdown.textContent = parts.length
+                ? `${parts.join(' + ')} · Incl. 18% GST`
+                : 'Select at least one component to calculate upgrade pricing';
+
+            cfgBootVal.textContent = `+${bootGain}%`;
+            cfgBootBar.style.transform = `scaleX(${Math.max(0.06, bootGain / 100)})`;
+            cfgMultiVal.textContent = `+${multiGain}%`;
+            cfgMultiBar.style.transform = `scaleX(${Math.max(0.06, multiGain / 100)})`;
+
+            const summary = parts.length ? parts.join(' + ') : 'a laptop RAM/SSD upgrade';
+            const msg = `Hi Shreeji Infotech! I configured ${summary} (Est. ₹${total.toLocaleString('en-IN')} incl. GST) on your website and would like to book an upgrade.`;
+            if (cfgWhatsAppBtn) {
+                cfgWhatsAppBtn.href = `https://wa.me/919377704344?text=${encodeURIComponent(msg)}`;
+            }
+        };
+
+        ramGroup.querySelectorAll('.pill-opt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                ramGroup.querySelectorAll('.pill-opt').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedRam = btn;
+                updateConfigurator();
+            });
+        });
+
+        ssdGroup.querySelectorAll('.pill-opt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                ssdGroup.querySelectorAll('.pill-opt').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedSsd = btn;
+                updateConfigurator();
+            });
+        });
+
+        updateConfigurator();
+    }
+
+    /* ══════════════════════════════════════════
+       9. Enquiry & B2B Forms → WhatsApp
        ══════════════════════════════════════════ */
     const enquiryForm = document.getElementById('enquiryForm');
-
     if (enquiryForm) {
         enquiryForm.addEventListener('submit', (e) => {
             e.preventDefault();
-
-            const name    = document.getElementById('formName').value.trim();
-            const phone   = document.getElementById('formPhone').value.trim();
+            const name = document.getElementById('formName').value.trim();
+            const phone = document.getElementById('formPhone').value.trim();
             const product = document.getElementById('formProduct').value;
             const message = document.getElementById('formMessage').value.trim();
 
             if (!name || !phone || !product) {
-                showToast('Please fill in all required fields.', 'error');
+                showToast('Please complete all required fields.', 'error');
                 return;
             }
 
-            // Build WhatsApp message
-            let text = `Hi Shreeji Infotech! 👋\n\n`;
-            text += `*Name:* ${name}\n`;
-            text += `*Phone:* ${phone}\n`;
-            text += `*Product Interest:* ${product}\n`;
-            if (message) {
-                text += `*Message:* ${message}\n`;
-            }
-            text += `\nI'd love to get more details and pricing. Thank you!`;
+            let text = `Hi Shreeji Infotech!\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Interest:* ${product}\n`;
+            if (message) text += `*Details:* ${message}\n`;
+            text += `\nPlease share pricing and availability.`;
 
-            const encoded = encodeURIComponent(text);
-            const waURL = `https://wa.me/919377704344?text=${encoded}`;
-
-            // Track the event in GA4
             if (typeof gtag === 'function') {
-                gtag('event', 'enquiry_submit', {
-                    event_category: 'engagement',
-                    event_label: product,
-                    value: 1
-                });
+                gtag('event', 'enquiry_submit', { event_category: 'engagement', event_label: product, value: 1 });
             }
 
-            showToast('Opening WhatsApp...', 'success');
-
-            setTimeout(() => {
-                window.open(waURL, '_blank');
-            }, 600);
-
+            showToast('Opening WhatsApp desk…', 'success');
+            setTimeout(() => window.open(`https://wa.me/919377704344?text=${encodeURIComponent(text)}`, '_blank'), 450);
             enquiryForm.reset();
         });
     }
 
-    /* ══════════════════════════════════════════
-       8.5 B2B Enquiry Form → WhatsApp
-       ══════════════════════════════════════════ */
     const b2bForm = document.getElementById('b2bEnquiryForm');
-
     if (b2bForm) {
         b2bForm.addEventListener('submit', (e) => {
             e.preventDefault();
-
-            const name    = document.getElementById('b2bName').value.trim();
+            const name = document.getElementById('b2bName').value.trim();
             const company = document.getElementById('b2bCompany').value.trim();
-            const phone   = document.getElementById('b2bPhone').value.trim();
-            const email   = document.getElementById('b2bEmail').value.trim() || 'N/A';
-            const interest= document.getElementById('b2bInterest').value;
+            const phone = document.getElementById('b2bPhone').value.trim();
+            const email = document.getElementById('b2bEmail').value.trim() || 'N/A';
+            const interest = document.getElementById('b2bInterest').value;
             const message = document.getElementById('b2bMessage').value.trim();
 
             if (!name || !company || !phone || !interest || !message) {
-                showToast('Please fill in all required B2B fields.', 'error');
+                showToast('Please complete all required B2B fields.', 'error');
                 return;
             }
 
-            // Build B2B Corporate WhatsApp message
-            let text = `*🚨 [New Corporate Lead]*\n\n`;
-            text += `*Company:* ${company}\n`;
-            text += `*Contact Person:* ${name}\n`;
-            text += `*Phone:* ${phone}\n`;
-            if (email !== 'N/A') text += `*Email:* ${email}\n`;
-            text += `*Requirement:* ${interest}\n\n`;
-            text += `*Project Details:*\n${message}\n\n`;
-            text += `_Sent via B2B Inquiry Form_`;
-
-            const encoded = encodeURIComponent(text);
-            const waURL = `https://wa.me/919377704344?text=${encoded}`;
+            const text = `*[Corporate B2B RFQ]*\n\n*Company:* ${company}\n*Contact:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n*Requirement:* ${interest}\n\n*Scope:*\n${message}`;
 
             if (typeof gtag === 'function') {
-                gtag('event', 'b2b_lead_submit', {
-                    event_category: 'engagement',
-                    event_label: interest,
-                    value: 1
-                });
+                gtag('event', 'b2b_lead_submit', { event_category: 'engagement', event_label: interest, value: 1 });
             }
 
-            showToast('Opening B2B Channel...', 'success');
-
-            setTimeout(() => {
-                window.open(waURL, '_blank');
-            }, 600);
-
+            showToast('Opening B2B WhatsApp desk…', 'success');
+            setTimeout(() => window.open(`https://wa.me/919377704344?text=${encodeURIComponent(text)}`, '_blank'), 450);
             b2bForm.reset();
         });
     }
 
-    /* ══════════════════════════════════════════
-       9. Product card Enquire Now → Form Pre-fill & GA tracking
-       ══════════════════════════════════════════ */
-    document.querySelectorAll('.product-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-            if (e.target.closest('.product-link')) return; // Avoid double triggering
-            const link = card.querySelector('.product-link');
-            if (link) link.click();
-        });
-    });
-
-    document.querySelectorAll('.product-link[data-product]').forEach(link => {
+    document.querySelectorAll('.product-link[data-product]').forEach((link) => {
         link.addEventListener('click', () => {
-            const productName = link.dataset.product;
-            
-            // Pre-select the product in the enquiry form
-            const formProductSelect = document.getElementById('formProduct');
-            if (formProductSelect) {
-                formProductSelect.value = productName;
-            }
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'product_enquiry_click', {
-                    event_category: 'engagement',
-                    event_label: productName,
-                    value: 1
-                });
-            }
+            const select = document.getElementById('formProduct');
+            if (select) select.value = link.dataset.product;
         });
     });
 
     /* ══════════════════════════════════════════
-       10. Toast notification system
+       10. Toast Helper
        ══════════════════════════════════════════ */
     function showToast(message, type = 'info') {
-        // Remove existing toast
-        const existing = document.querySelector('.toast');
-        if (existing) existing.remove();
-
+        document.querySelector('.toast')?.remove();
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-        toast.innerHTML = `<i class="ph-fill ph-${type === 'success' ? 'check-circle' : type === 'error' ? 'warning-circle' : 'info'}"></i> ${message}`;
+        toast.innerHTML = `<i class="ph-fill ph-${type === 'success' ? 'check-circle' : 'warning-circle'}"></i><span>${message}</span>`;
         document.body.appendChild(toast);
-
-        // Trigger animation
-        requestAnimationFrame(() => {
-            toast.classList.add('show');
-        });
-
+        requestAnimationFrame(() => toast.classList.add('show'));
         setTimeout(() => {
             toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 400);
-        }, 3000);
+            setTimeout(() => toast.remove(), 350);
+        }, 2800);
     }
-
-    /* ══════════════════════════════════════════
-       11. Track outbound link clicks (GA4)
-       ══════════════════════════════════════════ */
-    document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]').forEach(link => {
-        link.addEventListener('click', () => {
-            if (typeof gtag === 'function') {
-                const isPhone = link.href.startsWith('tel:');
-                gtag('event', isPhone ? 'phone_call_click' : 'email_click', {
-                    event_category: 'contact',
-                    event_label: link.href,
-                    value: 1
-                });
-            }
-        });
-    });
-
 });

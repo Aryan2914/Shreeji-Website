@@ -3,1002 +3,865 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aryan Parikh | Business Development — Shreeji Infotech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Parikh — Business Development, Shreeji Infotech</title>
     <meta name="description"
-        content="Digital business card for Aryan Parikh, Business Development at Shreeji Infotech. IT infrastructure, networking, cloud solutions & technology consulting.">
+        content="Executive digital business card for Aryan Parikh, Business Development at Shreeji Infotech. IT infrastructure, networking, cloud solutions, and technology consulting in Ahmedabad.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#070a10">
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/favicon.png">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Aryan Parikh | Shreeji Infotech">
-    <meta property="og:description" content="Business Development — IT Solutions, Networking & Cloud Services">
+    <meta property="og:title" content="Aryan Parikh — Shreeji Infotech">
+    <meta property="og:description" content="Business Development — IT Infrastructure, Networking &amp; Cloud Services">
     <meta property="og:type" content="profile">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Phosphor Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <style>
-        /* ═══════════════════════════════════════════
-           RESET & BASE
-           ═══════════════════════════════════════════ */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-card: rgba(255, 255, 255, 0.04);
-            --bg-card-hover: rgba(255, 255, 255, 0.07);
-            --bg-glass: rgba(255, 255, 255, 0.06);
-            --bg-glass-strong: rgba(255, 255, 255, 0.10);
+            --bg-canvas: #06080d;
+            --bg-plate: #0e131d;
+            --bg-plate-elev: #131a27;
+            --bg-inset: #0a0e16;
             --border: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.15);
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.6);
-            --text-tertiary: rgba(255, 255, 255, 0.4);
-            --accent: #6c8cff;
-            --accent-glow: rgba(108, 140, 255, 0.15);
-            --accent-green: #34d399;
-            --accent-green-glow: rgba(52, 211, 153, 0.15);
-            --radius-sm: 12px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --radius-xl: 28px;
-            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
-            --shadow-elevated: 0 8px 40px rgba(0, 0, 0, 0.4);
+            --border-strong: rgba(201, 169, 110, 0.35);
+            --ink-primary: #f4f6fa;
+            --ink-secondary: #a2aec0;
+            --ink-muted: #76849b;
+            --gold: #d4b476;
+            --gold-bright: #e8cc93;
+            --gold-dim: rgba(212, 180, 118, 0.14);
+            --cobalt: #3b82f6;
+            --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         html {
             scroll-behavior: smooth;
+            color-scheme: dark;
             -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            font-family: var(--font-sans);
+            background: var(--bg-canvas);
+            color: var(--ink-primary);
             line-height: 1.6;
+            min-height: 100dvh;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            min-height: 100vh;
-            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            padding: 24px 16px 56px;
+            overflow-x: clip;
         }
 
-        /* ═══════════════════════════════════════════
-           BACKGROUND AMBIENT GLOW
-           ═══════════════════════════════════════════ */
-        .ambient-bg {
+        /* Subtle precision architectural dot matrix */
+        body::before {
+            content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
             pointer-events: none;
-            overflow: hidden;
+            background-image: radial-gradient(rgba(212, 180, 118, 0.11) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(ellipse 70% 55% at 50% 18%, black 15%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 18%, black 15%, transparent 80%);
         }
 
-        .ambient-bg::before {
-            content: '';
-            position: absolute;
-            top: -30%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(108, 140, 255, 0.08) 0%, transparent 70%);
-            border-radius: 50%;
-        }
+        ::selection { background: var(--gold); color: #06080d; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        a { color: inherit; text-decoration: none; }
 
-        .ambient-bg::after {
-            content: '';
-            position: absolute;
-            bottom: -20%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(52, 211, 153, 0.05) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-
-        /* ═══════════════════════════════════════════
-           MAIN CONTAINER
-           ═══════════════════════════════════════════ */
-        .card-container {
+        .card-shell {
             position: relative;
             z-index: 1;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 16px 16px 40px;
-        }
-
-        /* ═══════════════════════════════════════════
-           PROFILE HEADER
-           ═══════════════════════════════════════════ */
-        .profile-header {
-            text-align: center;
-            padding: 48px 24px 32px;
-        }
-
-        .profile-photo-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 24px;
-        }
-
-        .profile-photo {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #a78bfa);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 42px;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 1px;
-            box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.2), 0 8px 32px rgba(108, 140, 255, 0.15);
-            overflow: hidden;
-        }
-
-        .profile-photo img {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            max-width: 472px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            perspective: 1100px;
+        }
+
+        /* Staggered kinetic entrance */
+        .stagger {
+            opacity: 0;
+            transform: translateY(16px);
+            animation: kineticIn 0.6s var(--ease) forwards;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes kineticIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── 3D TITANIUM IDENTITY CARD ─── */
+        .identity-plate {
+            position: relative;
+            background: linear-gradient(155deg, #151c2a 0%, #0d121c 58%, #0a0e16 100%);
+            border: 1px solid rgba(212, 180, 118, 0.24);
+            border-radius: 20px;
+            padding: 26px 24px 24px;
+            transform-style: preserve-3d;
+            transition: transform 0.22s var(--ease), border-color 0.25s ease;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Pointer-tracked metallic titanium specular sheen */
+        .identity-plate::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(
+                360px circle at var(--mx, 75%) var(--my, 20%),
+                rgba(212, 180, 118, 0.16),
+                rgba(59, 130, 246, 0.06) 40%,
+                transparent 72%
+            );
+            opacity: var(--sheen, 0.7);
+            transition: opacity 0.3s ease;
+        }
+
+        .identity-plate > * {
+            position: relative;
             z-index: 2;
         }
 
-        .profile-photo span {
-            position: relative;
-            z-index: 1;
+        .identity-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .profile-status {
-            position: absolute;
-            bottom: 6px;
-            right: 6px;
-            width: 18px;
-            height: 18px;
-            background: var(--accent-green);
-            border-radius: 50%;
-            border: 3px solid var(--bg-primary);
-            z-index: 3;
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
         }
 
-        .profile-name {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 6px;
-            color: var(--text-primary);
+        .brand-pill img {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            object-fit: contain;
         }
 
-        .profile-title {
-            font-size: 15px;
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--ink-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.74rem;
             font-weight: 500;
-            color: var(--accent);
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .mini-btn:hover,
+        .mini-btn[aria-expanded="true"] {
+            border-color: var(--gold);
+            color: var(--ink-primary);
+            background: var(--gold-dim);
+        }
+
+        /* Collapsible QR Drawer inside card */
+        .qr-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s var(--ease), margin-bottom 0.35s var(--ease);
+            margin-bottom: 0;
+        }
+
+        .qr-drawer.open {
+            grid-template-rows: 1fr;
+            margin-bottom: 20px;
+        }
+
+        .qr-drawer-inner {
+            overflow: hidden;
+        }
+
+        .qr-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--bg-inset);
+            border: 1px solid rgba(212, 180, 118, 0.25);
+        }
+
+        .qr-frame {
+            width: 96px;
+            height: 96px;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .qr-frame img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .qr-copy strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            color: var(--ink-primary);
             margin-bottom: 4px;
         }
 
-        .profile-company {
-            font-size: 14px;
-            color: var(--text-secondary);
-            font-weight: 400;
+        .qr-copy p {
+            font-size: 0.76rem;
+            color: var(--ink-secondary);
+            line-height: 1.5;
+        }
+
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 86px;
+            height: 86px;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(145deg, var(--gold), rgba(212, 180, 118, 0.15));
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .profile-photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            background: var(--bg-inset);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-photo-inner span {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .profile-name {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--ink-primary);
+        }
+
+        .profile-role {
+            font-size: 0.92rem;
+            color: var(--gold);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .profile-location {
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--ink-muted);
+            margin-top: 4px;
         }
 
         .profile-intro {
-            font-size: 13px;
-            color: var(--text-tertiary);
-            line-height: 1.7;
-            margin-top: 16px;
-            padding: 0 8px;
-            max-width: 380px;
-            margin-left: auto;
-            margin-right: auto;
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            line-height: 1.62;
+            margin-bottom: 22px;
         }
 
-        /* ═══════════════════════════════════════════
-           ACTION BUTTONS
-           ═══════════════════════════════════════════ */
-        .action-buttons {
+        /* ─── ACTION DOCK ─── */
+        .action-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            padding: 0 8px;
-            margin-bottom: 24px;
+            gap: 8px;
         }
 
         .action-btn {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            padding: 18px 8px;
-            background: var(--bg-glass);
+            justify-content: center;
+            gap: 6px;
+            padding: 13px 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: all 0.25s ease;
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 500;
             cursor: pointer;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .action-btn:hover {
-            background: var(--bg-glass-strong);
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
         }
 
         .action-btn i {
-            font-size: 24px;
+            font-size: 1.2rem;
+            color: var(--gold);
+            transition: transform 0.2s var(--ease);
         }
 
-        .action-btn span {
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            letter-spacing: 0.3px;
-        }
-
-        .action-btn.call-btn i {
-            color: var(--accent-green);
-        }
-
-        .action-btn.wa-btn i {
-            color: #25D366;
-        }
-
-        .action-btn.email-btn i {
-            color: var(--accent);
-        }
-
-        .action-btn.save-btn i {
-            color: #f59e0b;
-        }
-
-        /* ═══════════════════════════════════════════
-           GLASS CARD
-           ═══════════════════════════════════════════ */
-        .glass-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            margin-bottom: 16px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        .card-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 20px;
-        }
-
-        .card-label i {
-            font-size: 14px;
-            color: var(--accent);
-        }
-
-        /* ═══════════════════════════════════════════
-           CONTACT INFO
-           ═══════════════════════════════════════════ */
-        .contact-list {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 14px 16px;
-            border-radius: var(--radius-sm);
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: background 0.2s ease;
-        }
-
-        .contact-item:hover {
-            background: var(--bg-glass);
-        }
-
-        .contact-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .contact-icon.phone {
-            background: var(--accent-green-glow);
-            color: var(--accent-green);
-        }
-
-        .contact-icon.office {
-            background: rgba(168, 85, 247, 0.12);
-            color: #a855f7;
-        }
-
-        .contact-icon.email {
-            background: var(--accent-glow);
-            color: var(--accent);
-        }
-
-        .contact-icon.web {
-            background: rgba(251, 146, 60, 0.12);
-            color: #fb923c;
-        }
-
-        .contact-info-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .contact-info-label {
-            font-size: 11px;
-            color: var(--text-tertiary);
-            font-weight: 500;
-            letter-spacing: 0.3px;
-        }
-
-        .contact-info-value {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-primary);
-            margin-top: 2px;
-        }
-
-        /* ═══════════════════════════════════════════
-           ABOUT SECTION
-           ═══════════════════════════════════════════ */
-        .about-text {
-            font-size: 14px;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .about-company {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-        }
-
-        .about-company h3 {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-
-        /* ═══════════════════════════════════════════
-           SERVICES
-           ═══════════════════════════════════════════ */
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .service-chip {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 16px;
-            background: var(--bg-glass);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-size: 12.5px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-        }
-
-        .service-chip:hover {
-            background: var(--bg-glass-strong);
-            border-color: var(--border-hover);
-            color: var(--text-primary);
-        }
-
-        .service-chip i {
-            font-size: 18px;
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-
-        .service-chip.full-width {
-            grid-column: 1 / -1;
-        }
-
-        /* ═══════════════════════════════════════════
-           ADDRESS
-           ═══════════════════════════════════════════ */
-        .address-content {
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-        }
-
-        .address-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: rgba(239, 68, 68, 0.12);
-            color: #ef4444;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-
-        .address-text {
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-
-        .address-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 12px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--accent);
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-
-        .address-link:hover {
-            opacity: 0.8;
-        }
-
-        /* ═══════════════════════════════════════════
-           SOCIAL ICONS
-           ═══════════════════════════════════════════ */
-        .social-grid {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            padding: 8px 0;
-        }
-
-        .social-link {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            color: var(--text-secondary);
-            background: var(--bg-glass);
-            border: 1px solid var(--border);
-            text-decoration: none;
-            transition: all 0.25s ease;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .social-link:hover {
-            background: var(--bg-glass-strong);
-            border-color: var(--border-hover);
-            color: var(--text-primary);
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(212, 180, 118, 0.45);
             transform: translateY(-2px);
         }
 
-        .social-link.linkedin:hover {
-            color: #0A66C2;
-        }
+        .action-btn:hover i { transform: scale(1.1); }
+        .action-btn:active { transform: scale(0.97); }
 
-        .social-link.instagram:hover {
-            color: #E4405F;
-        }
-
-        .social-link.website:hover {
-            color: var(--accent);
-        }
-
-        .social-link.google:hover {
-            color: #FBBC04;
-        }
-
-        /* ═══════════════════════════════════════════
-           FOOTER
-           ═══════════════════════════════════════════ */
-        .card-footer {
-            text-align: center;
-            padding: 32px 24px 16px;
-        }
-
-        .footer-logo-text {
-            font-size: 16px;
+        .action-btn-primary {
+            background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+            border-color: var(--gold);
+            color: #06080d;
             font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.3px;
         }
 
-        .footer-tagline {
-            font-size: 12px;
-            color: var(--text-tertiary);
-            margin-top: 4px;
-            font-weight: 400;
+        .action-btn-primary i { color: #06080d; }
+        .action-btn-primary:hover {
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
         }
 
-        .footer-divider {
-            width: 40px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            margin: 16px auto;
-            border-radius: 2px;
+        /* ─── SPOTLIGHT INTERACTIVE PLATES ─── */
+        .plate {
+            position: relative;
+            background: var(--bg-plate);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 22px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
         }
 
-        .footer-powered {
-            font-size: 11px;
-            color: var(--text-tertiary);
-            opacity: 0.5;
+        .plate::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(280px circle at var(--px, 50%) var(--py, 0%), rgba(212, 180, 118, 0.09), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
         }
 
-        /* ═══════════════════════════════════════════
-           SHARE / NFC INDICATOR
-           ═══════════════════════════════════════════ */
-        .nfc-indicator {
+        .plate:hover { border-color: rgba(212, 180, 118, 0.28); }
+        .plate:hover::before { opacity: 1; }
+        .plate > * { position: relative; z-index: 1; }
+
+        .plate-title {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        /* Contact Directory */
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-row:first-child { border-top: none; padding-top: 0; }
+        .contact-row:last-child { padding-bottom: 0; }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            color: var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 20px 0 8px;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        .nfc-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-            opacity: 0.4;
+        .contact-link:hover .contact-icon {
+            border-color: var(--gold);
+            background: var(--gold-dim);
         }
 
-        .nfc-text {
-            font-size: 10px;
+        .contact-meta { min-width: 0; }
+        .contact-label { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+        .contact-value {
+            display: block;
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.84rem;
+            color: var(--ink-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .contact-link:hover .contact-value { color: var(--gold-bright); }
+
+        .copy-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--ink-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            color: var(--gold-bright);
+            border-color: rgba(212, 180, 118, 0.35);
+            background: var(--gold-dim);
+        }
+
+        .about-text { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65; }
+        .about-subblock { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .about-subblock h3 { font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .service-chip {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--ink-primary);
+            font-weight: 500;
+            transition: border-color 0.2s ease, transform 0.2s var(--ease);
+        }
+
+        .service-chip:hover {
+            border-color: rgba(212, 180, 118, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .service-chip i { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+        .service-chip.full-width { grid-column: 1 / -1; }
+
+        .address-text { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 14px; }
+        .address-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: 9px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 180, 118, 0.35);
+            color: var(--gold-bright);
+            font-size: 0.82rem;
             font-weight: 600;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
+        .address-link:hover { background: rgba(212, 180, 118, 0.22); transform: translateY(-1px); }
 
-        /* ═══════════════════════════════════════════
-           ENTRY ANIMATION (subtle)
-           ═══════════════════════════════════════════ */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(12px);
-            animation: fadeInUp 0.5s ease forwards;
+        .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 13px 6px;
+            border-radius: 10px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            color: var(--ink-secondary);
+            font-size: 0.72rem;
+            font-weight: 500;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
         }
+        .social-link i { font-size: 1.25rem; color: var(--ink-primary); transition: color 0.2s ease; }
+        .social-link:hover { border-color: var(--gold); color: var(--ink-primary); transform: translateY(-2px); }
+        .social-link:hover i { color: var(--gold-bright); }
 
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .card-footer {
+            text-align: center;
+            padding: 12px 8px 4px;
+            font-size: 0.76rem;
+            color: var(--ink-muted);
         }
+        .card-footer strong { color: var(--ink-secondary); font-family: var(--font-display); }
 
-        .fade-in:nth-child(1) {
-            animation-delay: 0s;
-        }
-
-        .fade-in:nth-child(2) {
-            animation-delay: 0.05s;
-        }
-
-        .fade-in:nth-child(3) {
-            animation-delay: 0.1s;
-        }
-
-        .fade-in:nth-child(4) {
-            animation-delay: 0.15s;
-        }
-
-        .fade-in:nth-child(5) {
-            animation-delay: 0.2s;
-        }
-
-        .fade-in:nth-child(6) {
-            animation-delay: 0.25s;
-        }
-
-        .fade-in:nth-child(7) {
-            animation-delay: 0.3s;
-        }
-
-        .fade-in:nth-child(8) {
-            animation-delay: 0.35s;
-        }
-
-        .fade-in:nth-child(9) {
-            animation-delay: 0.4s;
-        }
-
-        /* ═══════════════════════════════════════════
-           RESPONSIVE
-           ═══════════════════════════════════════════ */
-        @media (min-width: 520px) {
-            .card-container {
-                padding: 32px 24px 48px;
-            }
-
-            body {
-                display: flex;
-                align-items: flex-start;
-                justify-content: center;
-                padding-top: 24px;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .profile-name {
-                font-size: 24px;
-            }
-
-            .action-buttons {
-                gap: 8px;
-            }
-
-            .action-btn {
-                padding: 14px 6px;
-            }
-
-            .action-btn i {
-                font-size: 20px;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* ═══════════════════════════════════════════
-           SAVE CONTACT TOAST
-           ═══════════════════════════════════════════ */
         .toast {
             position: fixed;
             bottom: 24px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--bg-glass-strong);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 14px 24px;
-            border-radius: var(--radius-md);
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-primary);
+            transform: translateX(-50%) translateY(96px);
+            background: var(--gold-bright);
+            color: #06080d;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
             z-index: 1000;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            white-space: nowrap;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            transition: transform 0.28s var(--ease);
+            white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 390px) {
+            .profile-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .qr-box { flex-direction: column; text-align: center; }
         }
 
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .toast i {
-            color: var(--accent-green);
-            font-size: 18px;
-        }
-
-        /* Share button in top right */
-        .share-btn {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            z-index: 100;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--bg-glass);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-secondary);
-            font-size: 18px;
-            transition: all 0.25s ease;
-        }
-
-        .share-btn:hover {
-            background: var(--bg-glass-strong);
-            color: var(--text-primary);
-        }
-
-        @media (min-width: 520px) {
-            .share-btn {
-                position: absolute;
-                top: 40px;
-                right: 8px;
-            }
-
-            .card-container {
-                position: relative;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .stagger { opacity: 1; transform: none; animation: none; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
 
 <body>
-    <!-- Ambient background glow -->
-    <div class="ambient-bg"></div>
-
-    <!-- Share button -->
-    <button class="share-btn" id="shareBtn" aria-label="Share this card" title="Share">
-        <i class="ph ph-share-network"></i>
-    </button>
-
-    <div class="card-container">
-
-        <!-- ─── PROFILE HEADER ─── -->
-        <div class="profile-header fade-in">
-            <div class="profile-photo-wrapper">
-                <div class="profile-photo" id="profilePhoto">
-                    <img src="profile.jpeg" alt="Aryan Parikh" onerror="this.style.display='none';">
-                    <span>AP</span>
-                </div>
-                <div class="profile-status" title="Available"></div>
-            </div>
-            <h1 class="profile-name">Aryan Parikh</h1>
-            <p class="profile-title">Business Development</p>
-            <p class="profile-company">Shreeji Infotech</p>
-            <p class="profile-intro">
-                Helping businesses with IT infrastructure, computers, networking, cloud solutions, security systems, and
-                technology consulting.
-            </p>
-        </div>
-
-        <!-- ─── ACTION BUTTONS ─── -->
-        <div class="action-buttons fade-in">
-            <a href="tel:+918866359141" class="action-btn call-btn" id="callBtn">
-                <i class="ph-fill ph-phone"></i>
-                <span>Call</span>
-            </a>
-            <a href="https://wa.me/918866359141?text=Hi%20Aryan!%20I%20got%20your%20contact%20from%20your%20digital%20card.%20I%27d%20like%20to%20connect."
-                target="_blank" rel="noopener" class="action-btn wa-btn" id="waBtn">
-                <i class="ph-fill ph-whatsapp-logo"></i>
-                <span>WhatsApp</span>
-            </a>
-            <a href="mailto:aryanparikh2904@gmail.com" class="action-btn email-btn" id="emailBtn">
-                <i class="ph-fill ph-envelope"></i>
-                <span>Email</span>
-            </a>
-            <button class="action-btn save-btn" id="saveContactBtn">
-                <i class="ph-fill ph-user-plus"></i>
-                <span>Save</span>
-            </button>
-        </div>
-
-        <!-- ─── CONTACT INFO ─── -->
-        <div class="glass-card fade-in">
-            <div class="card-label">
-                <i class="ph-fill ph-address-book"></i>
-                Contact Information
-            </div>
-            <div class="contact-list">
-                <a href="tel:+918866359141" class="contact-item">
-                    <div class="contact-icon phone">
-                        <i class="ph-fill ph-phone"></i>
-                    </div>
-                    <div class="contact-info-text">
-                        <span class="contact-info-label">Mobile</span>
-                        <span class="contact-info-value">+91 88663 59141</span>
-                    </div>
-                </a>
-                <a href="tel:+919377704344" class="contact-item">
-                    <div class="contact-icon office">
-                        <i class="ph-fill ph-buildings"></i>
-                    </div>
-                    <div class="contact-info-text">
-                        <span class="contact-info-label">Office</span>
-                        <span class="contact-info-value">+91 93777 04344</span>
-                    </div>
-                </a>
-                <a href="mailto:aryanparikh2904@gmail.com" class="contact-item">
-                    <div class="contact-icon email">
-                        <i class="ph-fill ph-envelope"></i>
-                    </div>
-                    <div class="contact-info-text">
-                        <span class="contact-info-label">Personal Email</span>
-                        <span class="contact-info-value">aryanparikh2904@gmail.com</span>
-                    </div>
-                </a>
-                <a href="mailto:sales@shreejiinfo.in" class="contact-item">
-                    <div class="contact-icon email">
-                        <i class="ph-fill ph-envelope"></i>
-                    </div>
-                    <div class="contact-info-text">
-                        <span class="contact-info-label">Work Email</span>
-                        <span class="contact-info-value">sales@shreejiinfo.in</span>
-                    </div>
-                </a>
-                <a href="https://shreejiinfo.in" target="_blank" rel="noopener" class="contact-item">
-                    <div class="contact-icon web">
-                        <i class="ph-fill ph-globe"></i>
-                    </div>
-                    <div class="contact-info-text">
-                        <span class="contact-info-label">Website</span>
-                        <span class="contact-info-value">shreejiinfo.in</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- ─── ABOUT ─── -->
-        <div class="glass-card fade-in">
-            <div class="card-label">
-                <i class="ph-fill ph-user-circle"></i>
-                About
-            </div>
-            <p class="about-text">
-                I work with businesses, professionals, educational institutions, and organizations to help them choose,
-                implement, and maintain the right technology solutions. From hardware procurement and networking to
-                cloud services and IT support, my focus is on delivering practical and reliable solutions that help
-                businesses operate efficiently.
-            </p>
-            <div class="about-company">
-                <h3>About Shreeji Infotech</h3>
-                <p class="about-text">
-                    Shreeji Infotech is a trusted IT solutions provider based in Ahmedabad, helping customers with
-                    computers, laptops, printers, networking, CCTV, cloud services, AMC support, and business technology
-                    solutions.
-                </p>
-            </div>
-        </div>
-
-        <!-- ─── SERVICES ─── -->
-        <div class="glass-card fade-in">
-            <div class="card-label">
-                <i class="ph-fill ph-briefcase"></i>
-                Services
-            </div>
-            <div class="services-grid">
-                <div class="service-chip">
-                    <i class="ph-duotone ph-hard-drives"></i>
-                    IT Infrastructure
-                </div>
-                <div class="service-chip">
-                    <i class="ph-duotone ph-laptop"></i>
-                    Computers & Laptops
-                </div>
-                <div class="service-chip">
-                    <i class="ph-duotone ph-wifi-high"></i>
-                    Networking & Wi-Fi
-                </div>
-                <div class="service-chip">
-                    <i class="ph-duotone ph-video-camera"></i>
-                    CCTV & Security
-                </div>
-                <div class="service-chip">
-                    <i class="ph-duotone ph-cloud"></i>
-                    Cloud & Email
-                </div>
-                <div class="service-chip">
-                    <i class="ph-duotone ph-wrench"></i>
-                    AMC Support
-                </div>
-                <div class="service-chip full-width">
-                    <i class="ph-duotone ph-lightbulb"></i>
-                    Business Technology Consulting
+    <main class="card-shell">
+        <section class="identity-plate stagger" id="tiltCard" style="--d: 0.02s" aria-label="Profile">
+            <div class="identity-topbar">
+                <span class="brand-pill">
+                    <img src="../assets/images/favicon.png" alt="" width="20" height="20">
+                    Shreeji Infotech
+                </span>
+                <div class="topbar-actions">
+                    <button type="button" class="mini-btn" id="qrToggleBtn" aria-expanded="false" aria-controls="qrDrawer">
+                        <i class="ph ph-qr-code" aria-hidden="true"></i>
+                        <span>QR</span>
+                    </button>
+                    <button type="button" class="mini-btn" id="shareBtn" aria-label="Share digital card">
+                        <i class="ph ph-share-network" aria-hidden="true"></i>
+                        <span>Share</span>
+                    </button>
                 </div>
             </div>
-        </div>
 
-        <!-- ─── ADDRESS ─── -->
-        <div class="glass-card fade-in">
-            <div class="card-label">
-                <i class="ph-fill ph-map-pin"></i>
-                Business Address
+            <div class="qr-drawer" id="qrDrawer">
+                <div class="qr-drawer-inner">
+                    <div class="qr-box">
+                        <div class="qr-frame">
+                            <img id="qrImage" src="" alt="Scannable QR code for Aryan Parikh digital business card" width="84" height="84">
+                        </div>
+                        <div class="qr-copy">
+                            <strong>Scan to save instantly</strong>
+                            <p>Point any smartphone camera here to open this digital card and download Aryan’s vCard.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="address-content">
-                <div class="address-icon">
-                    <i class="ph-fill ph-map-trifold"></i>
+
+            <div class="profile-row">
+                <div class="profile-photo">
+                    <div class="profile-photo-inner" id="profilePhoto">
+                        <img src="profile.jpeg" alt="Aryan Parikh" width="82" height="82" onerror="this.style.display='none';">
+                        <span aria-hidden="true">AP</span>
+                    </div>
                 </div>
                 <div>
-                    <p class="address-text">
-                        Sakar Complex, 5, Jawahar Chowk,<br>
-                        Opp. La Quench Cafe,<br>
-                        Maninagar,<br>
-                        Ahmedabad — 380008
-                    </p>
-                    <a href="https://maps.app.goo.gl/G1LPUQzEkrxnqCUZ6" target="_blank" rel="noopener"
-                        class="address-link">
-                        <i class="ph-fill ph-navigation-arrow"></i>
-                        Get Directions
-                    </a>
+                    <h1 class="profile-name">Aryan Parikh</h1>
+                    <p class="profile-role">Business Development</p>
+                    <p class="profile-location">Ahmedabad · Gujarat, India</p>
                 </div>
             </div>
-        </div>
 
-        <!-- ─── SOCIAL LINKS ─── -->
-        <div class="glass-card fade-in" style="padding: 20px;">
+            <p class="profile-intro">
+                Helping businesses procure and deploy IT infrastructure, enterprise workstations, structured networking, CCTV security, and cloud systems.
+            </p>
+
+            <div class="action-grid">
+                <a href="tel:+918866359141" class="action-btn" id="callBtn">
+                    <i class="ph ph-phone" aria-hidden="true"></i>
+                    <span>Call</span>
+                </a>
+                <a href="https://wa.me/918866359141?text=Hi%20Aryan!%20I%20got%20your%20contact%20from%20your%20digital%20card.%20I%27d%20like%20to%20connect."
+                    target="_blank" rel="noopener" class="action-btn" id="waBtn">
+                    <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="mailto:aryanparikh2904@gmail.com" class="action-btn" id="emailBtn">
+                    <i class="ph ph-envelope" aria-hidden="true"></i>
+                    <span>Email</span>
+                </a>
+                <button type="button" class="action-btn action-btn-primary" id="saveContactBtn">
+                    <i class="ph ph-user-plus" aria-hidden="true"></i>
+                    <span>Save Card</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="plate stagger" style="--d: 0.08s" aria-label="Contact information">
+            <h2 class="plate-title">Direct contact</h2>
+            <div class="contact-list">
+                <div class="contact-row">
+                    <a href="tel:+918866359141" class="contact-link">
+                        <span class="contact-icon"><i class="ph ph-phone" aria-hidden="true"></i></span>
+                        <span class="contact-meta">
+                            <span class="contact-label">Mobile</span>
+                            <span class="contact-value">+91 88663 59141</span>
+                        </span>
+                    </a>
+                    <button type="button" class="copy-btn" data-copy="+918866359141" aria-label="Copy mobile number">
+                        <i class="ph ph-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="contact-row">
+                    <a href="tel:+919377704344" class="contact-link">
+                        <span class="contact-icon"><i class="ph ph-buildings" aria-hidden="true"></i></span>
+                        <span class="contact-meta">
+                            <span class="contact-label">Showroom Office</span>
+                            <span class="contact-value">+91 93777 04344</span>
+                        </span>
+                    </a>
+                    <button type="button" class="copy-btn" data-copy="+919377704344" aria-label="Copy office number">
+                        <i class="ph ph-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="contact-row">
+                    <a href="mailto:aryanparikh2904@gmail.com" class="contact-link">
+                        <span class="contact-icon"><i class="ph ph-envelope" aria-hidden="true"></i></span>
+                        <span class="contact-meta">
+                            <span class="contact-label">Direct Email</span>
+                            <span class="contact-value">aryanparikh2904@gmail.com</span>
+                        </span>
+                    </a>
+                    <button type="button" class="copy-btn" data-copy="aryanparikh2904@gmail.com" aria-label="Copy direct email">
+                        <i class="ph ph-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="contact-row">
+                    <a href="mailto:sales@shreejiinfo.in" class="contact-link">
+                        <span class="contact-icon"><i class="ph ph-briefcase" aria-hidden="true"></i></span>
+                        <span class="contact-meta">
+                            <span class="contact-label">Sales Desk</span>
+                            <span class="contact-value">sales@shreejiinfo.in</span>
+                        </span>
+                    </a>
+                    <button type="button" class="copy-btn" data-copy="sales@shreejiinfo.in" aria-label="Copy sales email">
+                        <i class="ph ph-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="contact-row">
+                    <a href="https://shreejiinfo.in" target="_blank" rel="noopener" class="contact-link">
+                        <span class="contact-icon"><i class="ph ph-globe" aria-hidden="true"></i></span>
+                        <span class="contact-meta">
+                            <span class="contact-label">Website</span>
+                            <span class="contact-value">shreejiinfo.in</span>
+                        </span>
+                    </a>
+                    <button type="button" class="copy-btn" data-copy="https://shreejiinfo.in" aria-label="Copy website link">
+                        <i class="ph ph-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="plate stagger" style="--d: 0.14s" aria-label="Services">
+            <h2 class="plate-title">Core capabilities</h2>
+            <div class="services-grid">
+                <div class="service-chip"><i class="ph ph-hard-drives" aria-hidden="true"></i> IT Infrastructure</div>
+                <div class="service-chip"><i class="ph ph-laptop" aria-hidden="true"></i> Laptops &amp; Desktops</div>
+                <div class="service-chip"><i class="ph ph-wifi-high" aria-hidden="true"></i> Networking &amp; Wi-Fi</div>
+                <div class="service-chip"><i class="ph ph-video-camera" aria-hidden="true"></i> CCTV &amp; Security</div>
+                <div class="service-chip"><i class="ph ph-cloud" aria-hidden="true"></i> Cloud &amp; Email</div>
+                <div class="service-chip"><i class="ph ph-wrench" aria-hidden="true"></i> AMC Support</div>
+                <div class="service-chip full-width"><i class="ph ph-compass" aria-hidden="true"></i> Business Technology Consulting</div>
+            </div>
+        </section>
+
+        <section class="plate stagger" style="--d: 0.2s" aria-label="About">
+            <h2 class="plate-title">Focus</h2>
+            <p class="about-text">
+                I work with companies, schools, and growing teams to evaluate, supply, and maintain practical technology infrastructure — spanning workstations, structured networking, cloud email, and ongoing AMC support.
+            </p>
+            <div class="about-subblock">
+                <h3>Shreeji Infotech</h3>
+                <p class="about-text">
+                    Operating in Ahmedabad for 15+ years as a full-service IT showroom and enterprise supplier for laptops, desktops, printers, networking gear, CCTV surveillance, and hardware servicing.
+                </p>
+            </div>
+        </section>
+
+        <section class="plate stagger" style="--d: 0.26s" aria-label="Office address">
+            <h2 class="plate-title">Showroom office</h2>
+            <p class="address-text">
+                Sakar Complex, 5, Jawahar Chowk,<br>
+                Opp. La Quench Cafe, Maninagar,<br>
+                Ahmedabad, Gujarat — 380008
+            </p>
+            <a href="https://maps.app.goo.gl/G1LPUQzEkrxnqCUZ6" target="_blank" rel="noopener" class="address-link">
+                <i class="ph ph-navigation-arrow" aria-hidden="true"></i>
+                <span>Open in Google Maps</span>
+            </a>
+        </section>
+
+        <section class="plate stagger" style="--d: 0.32s" aria-label="Links">
             <div class="social-grid">
-                <a href="https://www.linkedin.com/in/aryanparikh2914" target="_blank" rel="noopener"
-                    class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn">
-                    <i class="ph-fill ph-linkedin-logo"></i>
+                <a href="https://www.linkedin.com/in/aryanparikh2914" target="_blank" rel="noopener" class="social-link">
+                    <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+                    <span>LinkedIn</span>
                 </a>
-                <a href="https://www.instagram.com/shreeji_info" target="_blank" rel="noopener"
-                    class="social-link instagram" aria-label="Instagram" title="Instagram">
-                    <i class="ph-fill ph-instagram-logo"></i>
+                <a href="https://www.instagram.com/shreeji_info" target="_blank" rel="noopener" class="social-link">
+                    <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+                    <span>Instagram</span>
                 </a>
-                <a href="https://shreejiinfo.in" target="_blank" rel="noopener" class="social-link website"
-                    aria-label="Website" title="Website">
-                    <i class="ph-fill ph-globe"></i>
+                <a href="https://shreejiinfo.in" target="_blank" rel="noopener" class="social-link">
+                    <i class="ph ph-globe" aria-hidden="true"></i>
+                    <span>Website</span>
                 </a>
-                <a href="https://share.google/o3jxoQkaLkC7Bod4b" target="_blank" rel="noopener"
-                    class="social-link google" aria-label="Google Reviews" title="Google Reviews">
-                    <i class="ph-fill ph-google-logo"></i>
+                <a href="https://share.google/o3jxoQkaLkC7Bod4b" target="_blank" rel="noopener" class="social-link">
+                    <i class="ph ph-google-logo" aria-hidden="true"></i>
+                    <span>Reviews</span>
                 </a>
             </div>
-        </div>
+        </section>
 
-        <!-- ─── FOOTER ─── -->
-        <div class="card-footer fade-in">
-            <div class="footer-divider"></div>
-            <p class="footer-logo-text">Shreeji Infotech</p>
-            <p class="footer-tagline">Your Trusted Technology Partner</p>
-            <div class="nfc-indicator">
-                <div class="nfc-dot"></div>
-                <span class="nfc-text">Digital Business Card</span>
-                <div class="nfc-dot"></div>
-            </div>
-        </div>
+        <footer class="card-footer stagger" style="--d: 0.36s">
+            <strong>Shreeji Infotech</strong> · Digital Business Card · Ahmedabad
+        </footer>
+    </main>
 
-    </div>
-
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <i class="ph-fill ph-check-circle"></i>
-        <span id="toastMessage">Contact saved!</span>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="ph-fill ph-check-circle" aria-hidden="true"></i>
+        <span id="toastMessage">Saved</span>
     </div>
 
     <script>
-        // ═══════════════════════════════════════════
-        // SAVE CONTACT (vCard download)
-        // ═══════════════════════════════════════════
-        document.getElementById('saveContactBtn').addEventListener('click', function () {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 3D Titanium Tilt & Dynamic Specular Sheen
+        const tiltCard = document.getElementById('tiltCard');
+        if (tiltCard && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+            tiltCard.addEventListener('pointermove', (e) => {
+                const rect = tiltCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const px = (x / rect.width) * 100;
+                const py = (y / rect.height) * 100;
+                const rx = ((y / rect.height) - 0.5) * -7;
+                const ry = ((x / rect.width) - 0.5) * 7;
+                tiltCard.style.setProperty('--mx', `${px}%`);
+                tiltCard.style.setProperty('--my', `${py}%`);
+                tiltCard.style.setProperty('--sheen', '1');
+                tiltCard.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            });
+            tiltCard.addEventListener('pointerleave', () => {
+                tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                tiltCard.style.setProperty('--sheen', '0.6');
+            });
+        }
+
+        // Cursor spotlight across secondary plates
+        if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+            document.querySelectorAll('.plate').forEach((plate) => {
+                plate.addEventListener('pointermove', (e) => {
+                    const rect = plate.getBoundingClientRect();
+                    plate.style.setProperty('--px', `${e.clientX - rect.left}px`);
+                    plate.style.setProperty('--py', `${e.clientY - rect.top}px`);
+                });
+            });
+        }
+
+        // Instant QR drawer
+        const qrToggleBtn = document.getElementById('qrToggleBtn');
+        const qrDrawer = document.getElementById('qrDrawer');
+        const qrImage = document.getElementById('qrImage');
+        const cardUrl = window.location.href.startsWith('http') ? window.location.href : 'https://shreejiinfo.in/aryan/';
+        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(cardUrl)}`;
+
+        qrToggleBtn.addEventListener('click', () => {
+            const isOpen = qrDrawer.classList.toggle('open');
+            qrToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        // Save vCard
+        document.getElementById('saveContactBtn').addEventListener('click', () => {
             const vCardData = [
                 'BEGIN:VCARD',
                 'VERSION:3.0',
@@ -1025,47 +888,52 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-
-            showToast('Contact saved to your phone!');
+            showToast('Contact card downloaded');
         });
 
-        // ═══════════════════════════════════════════
-        // SHARE BUTTON
-        // ═══════════════════════════════════════════
-        document.getElementById('shareBtn').addEventListener('click', async function () {
+        // Share
+        document.getElementById('shareBtn').addEventListener('click', async () => {
             const shareData = {
                 title: 'Aryan Parikh — Shreeji Infotech',
                 text: 'Connect with Aryan Parikh, Business Development at Shreeji Infotech.',
                 url: window.location.href
             };
-
             try {
                 if (navigator.share) {
                     await navigator.share(shareData);
                 } else {
                     await navigator.clipboard.writeText(window.location.href);
-                    showToast('Link copied to clipboard!');
+                    showToast('Card link copied');
                 }
             } catch (err) {
-                // User cancelled share dialog
                 if (err.name !== 'AbortError') {
                     await navigator.clipboard.writeText(window.location.href);
-                    showToast('Link copied to clipboard!');
+                    showToast('Card link copied');
                 }
             }
         });
 
-        // ═══════════════════════════════════════════
-        // TOAST NOTIFICATION
-        // ═══════════════════════════════════════════
+        // Copy buttons
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const value = btn.getAttribute('data-copy');
+                if (!value) return;
+                try {
+                    await navigator.clipboard.writeText(value);
+                    showToast('Copied to clipboard');
+                } catch (_) {
+                    showToast('Copy failed');
+                }
+            });
+        });
+
+        let toastTimer;
         function showToast(message) {
             const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            toastMessage.textContent = message;
+            document.getElementById('toastMessage').textContent = message;
             toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2800);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
         }
     </script>
 </body>

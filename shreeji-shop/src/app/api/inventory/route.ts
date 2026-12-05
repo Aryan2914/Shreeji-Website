@@ -1,39 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getTallySnapshot } from '@/lib/tally-inventory';
 
-const ALLOWED_ORIGINS = new Set([
-  'https://shreejiinfo.in',
-  'https://www.shreejiinfo.in',
-  'https://shop.shreejiinfo.in',
-  'https://shreeji-shop-mu.vercel.app',
-  'https://si-web-c452c.web.app',
-  'http://localhost:3000',
-  'http://127.0.0.1:5500',
-]);
-
-function corsHeaders(origin: string | null): Record<string, string> {
-  const headers: Record<string, string> = {
+function corsHeaders(): Record<string, string> {
+  return {
+    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
-    Vary: 'Origin',
   };
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
-    headers['Access-Control-Allow-Origin'] = origin;
-  }
-  return headers;
 }
 
-export async function OPTIONS(request: NextRequest) {
+export async function OPTIONS() {
   return new NextResponse(null, {
     status: 204,
-    headers: corsHeaders(request.headers.get('origin')),
+    headers: corsHeaders(),
   });
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const snapshot = await getTallySnapshot();
-  const headers = corsHeaders(request.headers.get('origin'));
+  const headers = corsHeaders();
 
   if (!snapshot) {
     return NextResponse.json(

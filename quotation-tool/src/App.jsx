@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import { FiPlus, FiFileText, FiSettings, FiMenu, FiX, FiDownload, FiUpload } from 'react-icons/fi';
+import { FiPlus, FiFileText, FiSettings, FiMenu, FiX, FiDownload, FiUpload, FiPackage, FiRefreshCw } from 'react-icons/fi';
 import QuotationForm from './components/QuotationForm';
 import Dashboard from './components/Dashboard';
 import Settings from './components/Settings';
 import { loadQuotations, saveQuotation, deleteQuotation, loadSettings, exportQuotations, importQuotations } from './storage';
 import { createEmptyQuotation } from './data';
+import { fetchLiveTallyInventory } from './tallyInventory';
 import toast from 'react-hot-toast';
 
 function App() {
@@ -13,6 +14,23 @@ function App() {
   const [currentQuotation, setCurrentQuotation] = useState(null);
   const [settings, setSettings] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [tallyData, setTallyData] = useState({ synced: false, synced_at: null, items: [] });
+  const [tallyLoading, setTallyLoading] = useState(false);
+
+  const loadTallyStock = useCallback(async (force = false) => {
+    setTallyLoading(true);
+    try {
+      const data = await fetchLiveTallyInventory(force);
+      if (data && Array.isArray(data.items)) {
+        setTallyData(data);
+        if (force) toast.success(`Synced ${data.items.length} live Tally items`);
+      }
+    } catch {
+      if (force) toast.error('Could not reach live Tally inventory API');
+    } finally {
+      setTallyLoading(false);
+    }
+  }, []);
 
   // Load data on mount
   useEffect(() => {
@@ -24,7 +42,8 @@ function App() {
       // First launch — prompt to fill company details
       setView('settings');
     }
-  }, []);
+    loadTallyStock(false);
+  }, [loadTallyStock]);
 
   // Create new quotation
   const handleNew = useCallback(() => {
@@ -188,7 +207,33 @@ function App() {
         </nav>
 
         {/* Data management & Footer */}
-        <div className="p-4 border-t border-surface-200 space-y-1 text-xs">
+        <div className="p-4 border-t border-surface-200 space-y-2 text-xs">
+          <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 font-semibold text-emerald-800">
+                <FiPackage className="shrink-0" />
+                <span className="truncate">
+                  {tallyData.items.length > 0
+                    ? `Tally Live · ${tallyData.items.length}`
+                    : 'Tally Stock'}
+                </span>
+              </div>
+              <p className="text-[10px] text-emerald-700/80 mt-0.5 truncate">
+                {tallyData.synced ? 'Read-only auto-sync' : 'Connecting…'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => loadTallyStock(true)}
+              disabled={tallyLoading}
+              aria-label="Refresh Tally stock"
+              title="Refresh live Tally stock"
+              className="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
+            >
+              <FiRefreshCw className={tallyLoading ? 'animate-spin' : ''} />
+            </button>
+          </div>
+
           <button onClick={handleExport} className="w-full flex items-center gap-2 px-3 py-2 text-surface-500 hover:text-surface-800 hover:bg-surface-50 rounded-lg transition-all">
             <FiDownload className="text-sm" /> Export Data
           </button>
@@ -234,6 +279,10 @@ function App() {
             onSave={handleSave}
             onBack={() => setView('dashboard')}
             settings={settings}
+            tallyItems={tallyData.items}
+            tallySyncedAt={tallyData.synced_at}
+            tallyLoading={tallyLoading}
+            onRefreshTally={() => loadTallyStock(true)}
           />
         )}
         {view === 'settings' && (

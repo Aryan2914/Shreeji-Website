@@ -1,21 +1,33 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   FiArrowLeft, FiSave, FiDownload, FiPlus, FiTrash2,
-  FiMove, FiCheck
+  FiMove, FiPackage, FiAlertTriangle
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import {
   CATEGORIES, VALIDITY_OPTIONS, UNITS, GST_TYPES, TERMS_TEMPLATES,
   createEmptyItem, formatCurrency, formatDate, getItemSuggestions
 } from '../data';
+import { mapTallyItemToQuoteLine } from '../tallyInventory';
 import TemplatePicker from './TemplatePicker';
+import TallyStockPicker from './TallyStockPicker';
 import { downloadPDF, shareViaWhatsApp } from '../pdfGenerator';
 import { loadSettings } from '../storage';
 import toast from 'react-hot-toast';
 
-function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }) {
+function QuotationForm({
+  quotation: initialQuotation,
+  onSave,
+  onBack,
+  settings,
+  tallyItems = [],
+  tallySyncedAt = null,
+  tallyLoading = false,
+  onRefreshTally,
+}) {
   const [quotation, setQuotation] = useState(initialQuotation);
   const [showTemplates, setShowTemplates] = useState(false);
+  const [showTallyPicker, setShowTallyPicker] = useState(false);
   const [autoSaved, setAutoSaved] = useState(false);
   const [dragIndex, setDragIndex] = useState(null);
   const [activeSuggestion, setActiveSuggestion] = useState(null);
@@ -102,7 +114,7 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
   };
   const handleDragEnd = () => setDragIndex(null);
 
-  // Apply suggestion from history
+  // Apply suggestion from history or live TallyPrime stock
   const applySuggestion = (index, suggestion) => {
     setQuotation(prev => {
       const items = [...prev.items];
@@ -114,10 +126,34 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
         price: suggestion.price,
         unit: suggestion.unit || 'nos',
         hsnCode: suggestion.hsnCode || '',
+        tallySku: suggestion.tallySku || items[index].tallySku || '',
+        tallyStockQty: typeof suggestion.tallyStockQty === 'number' ? suggestion.tallyStockQty : items[index].tallyStockQty,
+        tallyUnit: suggestion.tallyUnit || items[index].tallyUnit || '',
       };
       return { ...prev, items };
     });
     setActiveSuggestion(null);
+  };
+
+  const addFromTallyPicker = (tallyItem) => {
+    const mapped = mapTallyItemToQuoteLine(tallyItem);
+    const newRow = {
+      ...createEmptyItem(),
+      ...mapped,
+    };
+    setQuotation(prev => {
+      const existingNonEmpty = prev.items.filter(i => i.name && i.name.trim() !== '');
+      const nextGstRate =
+        tallyItem.gst_rate && [5, 12, 18, 28].includes(Number(tallyItem.gst_rate))
+          ? Number(tallyItem.gst_rate)
+          : prev.gstRate;
+      return {
+        ...prev,
+        gstRate: existingNonEmpty.length === 0 ? nextGstRate : prev.gstRate,
+        items: [...existingNonEmpty, newRow],
+      };
+    });
+    toast.success(`Added ${tallyItem.tally_name} (${tallyItem.stock_qty} in stock)`);
   };
 
   const applyTemplate = (template) => {
@@ -186,7 +222,15 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
 
   if (!quotation) return null;
 
-  const suggestions = getItemSuggestions();
+  const historySuggestions = getItemSuggestions();
+  const combinedSuggestions = useMemo(() => {
+    const tallyMapped = tallyItems.map((t) => ({
+      ...mapTallyItemToQuoteLine(t),
+      isTally: true,
+      tallyGroup: t.group,
+    }));
+    return [...tallyMapped, ...historySuggestions.map((h) => ({ ...h, isTally: false }))];
+  }, [tallyItems, historySuggestions]);
 
   return (
     <div className="p-4 lg:p-8 max-w-7xl mx-auto animate-in text-surface-800">
@@ -279,9 +323,19 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
 
           {/* Line Items */}
           <div className="bg-white rounded-xl shadow-sm border border-surface-200 overflow-hidden">
-            <div className="bg-surface-50 px-6 py-4 border-b border-surface-200 flex items-center justify-between">
+            <div className="bg-surface-50 px-6 py-4 border-b border-surface-200 flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-semibold text-surface-800">Line Items</h3>
-              <button onClick={() => setShowTemplates(true)} className="btn-secondary text-xs py-1.5 px-3">Use Template</button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowTallyPicker(true)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer shadow-xs"
+                >
+                  <FiPackage />
+                  <span>Pick from Tally Stock{tallyItems.length > 0 ? ` (${tallyItems.length})` : ''}</span>
+                </button>
+                <button type="button" onClick={() => setShowTemplates(true)} className="btn-secondary text-xs py-1.5 px-3">Use Template</button>
+              </div>
             </div>
             <div className="p-6">
               <div className="space-y-4">
@@ -313,16 +367,37 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
                             onBlur={() => setTimeout(() => setActiveSuggestion(null), 200)}
                             placeholder="e.g. CCTV Camera" className="input-field"
                           />
-                          {activeSuggestion === index && suggestions.length > 0 && (
-                            <div className="absolute z-20 top-full left-0 right-0 mt-1 bg-white border border-surface-200 rounded-lg shadow-lg max-h-40 overflow-y-auto">
-                              {suggestions.filter(s => s.name.toLowerCase().includes((item.name || '').toLowerCase())).slice(0, 5).map((s, si) => (
-                                <button key={si} onMouseDown={() => applySuggestion(index, s)} className="w-full text-left px-3 py-2 text-sm hover:bg-primary-50 border-b border-surface-100 last:border-0">
-                                  <span className="font-medium text-surface-800">{s.name}</span>
-                                  <span className="text-surface-400 ml-2 text-xs">{formatCurrency(s.price)}</span>
-                                </button>
-                              ))}
-                            </div>
-                          )}
+                          {activeSuggestion === index && combinedSuggestions.length > 0 && (() => {
+                            const q = (item.name || '').toLowerCase();
+                            const matches = combinedSuggestions
+                              .filter(s => s.name.toLowerCase().includes(q) || (s.tallySku && s.tallySku.toLowerCase().includes(q)) || (s.tallyGroup && s.tallyGroup.toLowerCase().includes(q)))
+                              .slice(0, 7);
+                            if (matches.length === 0) return null;
+                            return (
+                              <div className="absolute z-20 top-full left-0 right-0 mt-1 bg-white border border-surface-200 rounded-xl shadow-xl max-h-56 overflow-y-auto divide-y divide-surface-100">
+                                {matches.map((s, si) => (
+                                  <button
+                                    key={si}
+                                    type="button"
+                                    onMouseDown={() => applySuggestion(index, s)}
+                                    className="w-full text-left px-3 py-2 text-sm hover:bg-primary-50 flex items-center justify-between gap-2 cursor-pointer"
+                                  >
+                                    <div className="min-w-0">
+                                      <span className="font-medium text-surface-900 block truncate">{s.name}</span>
+                                      {s.isTally && (
+                                        <span className="text-[10px] font-mono text-emerald-700">
+                                          TALLY · {s.tallyGroup} · {s.tallyStockQty} {s.tallyUnit} in stock
+                                        </span>
+                                      )}
+                                    </div>
+                                    <span className="text-surface-500 text-xs font-mono shrink-0">
+                                      {s.price > 0 ? formatCurrency(s.price) : (s.isTally ? 'Set Rate' : '')}
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
+                            );
+                          })()}
                         </div>
                         <div>
                           <label className="form-label text-surface-400">Description (Optional)</label>
@@ -357,9 +432,24 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
                             <input type="number" min="0" value={item.price} onChange={(e) => updateItem(index, 'price', parseFloat(e.target.value) || 0)} className="input-field" />
                           </div>
                         </div>
-                        <div className="mt-3 pt-3 border-t border-surface-200 text-right">
-                          <span className="text-surface-500 text-sm mr-2">Line Total:</span>
-                          <span className="font-semibold text-surface-800 text-lg">{formatCurrency((item.quantity || 0) * (item.price || 0))}</span>
+                        <div className="mt-3 pt-3 border-t border-surface-200 flex items-center justify-between gap-2">
+                          <div>
+                            {typeof item.tallyStockQty === 'number' && (
+                              item.quantity > item.tallyStockQty ? (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                                  <FiAlertTriangle /> Only {item.tallyStockQty} {item.tallyUnit || 'NOS'} in showroom stock
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                                  Showroom stock: {item.tallyStockQty} {item.tallyUnit || 'NOS'}
+                                </span>
+                              )
+                            )}
+                          </div>
+                          <div>
+                            <span className="text-surface-500 text-sm mr-2">Line Total:</span>
+                            <span className="font-semibold text-surface-800 text-lg">{formatCurrency((item.quantity || 0) * (item.price || 0))}</span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -501,6 +591,17 @@ function QuotationForm({ quotation: initialQuotation, onSave, onBack, settings }
 
       {showTemplates && (
         <TemplatePicker onSelect={applyTemplate} onClose={() => setShowTemplates(false)} />
+      )}
+
+      {showTallyPicker && (
+        <TallyStockPicker
+          items={tallyItems}
+          syncedAt={tallySyncedAt}
+          loading={tallyLoading}
+          onRefresh={onRefreshTally}
+          onAddItem={addFromTallyPicker}
+          onClose={() => setShowTallyPicker(false)}
+        />
       )}
     </div>
   );

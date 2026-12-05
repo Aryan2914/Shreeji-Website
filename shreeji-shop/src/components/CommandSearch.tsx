@@ -3,14 +3,25 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { Search, ArrowRight, X, FileSpreadsheet, Layers } from 'lucide-react';
+import { Search, ArrowRight, X, FileSpreadsheet, Layers, PackageCheck } from 'lucide-react';
 import { PRODUCTS, CATEGORIES } from '@/lib/catalog';
+import type { TallyInventoryItem } from '@/lib/tally-inventory';
+
+type SearchResult = {
+  type: 'product' | 'category' | 'tally';
+  title: string;
+  subtitle: string;
+  badge?: string;
+  href: string;
+};
 
 export function CommandSearch() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [tallyItems, setTallyItems] = useState<TallyInventoryItem[]>([]);
+  const tallyLoadedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -30,13 +41,27 @@ export function CommandSearch() {
     if (open) {
       setSelectedIdx(0);
       setTimeout(() => inputRef.current?.focus(), 40);
+      if (!tallyLoadedRef.current) {
+        tallyLoadedRef.current = true;
+        fetch('/api/inventory')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data?.synced && Array.isArray(data.items)) {
+              setTallyItems(data.items);
+            }
+          })
+          .catch(() => {
+            tallyLoadedRef.current = false;
+          });
+      }
     } else {
       setQuery('');
     }
   }, [open]);
 
-  const results = useMemo(() => {
+  const results = useMemo<SearchResult[]>(() => {
     const q = query.trim().toLowerCase();
+
     const matchedProducts = PRODUCTS.filter((p) => {
       if (!q) return true;
       return (
@@ -45,7 +70,18 @@ export function CommandSearch() {
         p.category_name.toLowerCase().includes(q) ||
         p.skus.some((s) => s.sku.toLowerCase().includes(q))
       );
-    }).slice(0, 6);
+    }).slice(0, q ? 4 : 5);
+
+    const matchedTally = q
+      ? tallyItems
+          .filter(
+            (item) =>
+              item.tally_name.toLowerCase().includes(q) ||
+              item.sku.toLowerCase().includes(q) ||
+              item.group.toLowerCase().includes(q)
+          )
+          .slice(0, 8)
+      : [];
 
     const matchedCategories = CATEGORIES.filter((c) => {
       if (!q) return false;
@@ -59,6 +95,15 @@ export function CommandSearch() {
         subtitle: `${p.brand} · ₹${p.skus[0].selling_price.toLocaleString('en-IN')} · ${p.skus[0].sku}`,
         href: `/product/${p.slug}`,
       })),
+      ...matchedTally.map((item) => ({
+        type: 'tally' as const,
+        title: item.tally_name,
+        subtitle: `${item.group} · ${item.stock_qty} ${item.unit} in stock${
+          item.selling_price ? ` · ₹${item.selling_price.toLocaleString('en-IN')}` : ' · Instant GST Quote'
+        }`,
+        badge: 'LIVE STOCK',
+        href: `/request-quote?product=${encodeURIComponent(item.tally_name)}&sku=${encodeURIComponent(item.sku)}&qty=1`,
+      })),
       ...matchedCategories.map((c) => ({
         type: 'category' as const,
         title: c.name,
@@ -66,7 +111,7 @@ export function CommandSearch() {
         href: `/category/${c.slug}`,
       })),
     ];
-  }, [query]);
+  }, [query, tallyItems]);
 
   const navigate = (href: string) => {
     setOpen(false);
@@ -96,7 +141,7 @@ export function CommandSearch() {
       >
         <span className="inline-flex items-center gap-2 truncate">
           <Search className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" aria-hidden="true" />
-          <span className="truncate">Quick search SKUs, Cat6, RAM, NVMe, M12…</span>
+          <span className="truncate">Search live warehouse stock, RAM, SSD, Cat6, LED…</span>
         </span>
         <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/8 text-[#cbd5e1] border border-white/10 shrink-0">
           Ctrl K
@@ -134,7 +179,7 @@ export function CommandSearch() {
                     setSelectedIdx(0);
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder="Type product name, brand, or SKU…"
+                  placeholder={`Search catalog${tallyItems.length > 0 ? ` + ${tallyItems.length} live Tally items` : ''} (e.g. DDR5, Acer, 512 GB SSD)…`}
                   className="flex-1 bg-transparent text-sm text-white placeholder-[#6c7a93] focus:outline-none"
                 />
                 <button
@@ -150,12 +195,12 @@ export function CommandSearch() {
               <div className="max-h-80 overflow-y-auto p-2">
                 {results.length === 0 ? (
                   <div className="py-10 text-center text-xs text-[#9aa7bd]">
-                    No hardware matched “{query}”. Try searching for Cat6, Crucial, Samsung, or M12.
+                    No hardware matched “{query}”. Try searching for DDR5, Acer, Cat6, SSD, or Router.
                   </div>
                 ) : (
                   <ul className="space-y-1">
                     {results.map((item, idx) => (
-                      <li key={`${item.type}-${item.href}`}>
+                      <li key={`${item.type}-${item.title}-${idx}`}>
                         <button
                           type="button"
                           onMouseEnter={() => setSelectedIdx(idx)}
@@ -165,13 +210,22 @@ export function CommandSearch() {
                           }`}
                         >
                           <div className="min-w-0">
-                            <span className="block text-sm font-medium truncate">{item.title}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="block text-sm font-medium truncate">{item.title}</span>
+                              {item.badge && (
+                                <span className="shrink-0 font-mono text-[9px] font-semibold px-1.5 py-0.5 rounded bg-[#2dd4bf]/15 text-[#2dd4bf] border border-[#2dd4bf]/30">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </div>
                             <span className="block font-mono text-[11px] text-[#9aa7bd] truncate mt-0.5">
                               {item.subtitle}
                             </span>
                           </div>
                           {item.type === 'category' ? (
                             <Layers className="w-4 h-4 text-[#60a5fa] shrink-0" aria-hidden="true" />
+                          ) : item.type === 'tally' ? (
+                            <PackageCheck className="w-4 h-4 text-[#2dd4bf] shrink-0" aria-hidden="true" />
                           ) : (
                             <ArrowRight className="w-4 h-4 text-[#60a5fa] shrink-0" aria-hidden="true" />
                           )}
@@ -182,8 +236,15 @@ export function CommandSearch() {
                 )}
               </div>
 
-              <div className="px-4 py-2.5 border-t border-white/10 bg-[#080c15] flex items-center justify-between text-[11px] text-[#6c7a93]">
-                <span>↑↓ Navigate · ↵ Open · Esc Close</span>
+              <div className="px-4 py-2.5 border-t border-white/10 bg-[#080c15] flex items-center justify-between gap-3 text-[11px] text-[#6c7a93]">
+                <button
+                  type="button"
+                  onClick={() => navigate('/live-stock')}
+                  className="inline-flex items-center gap-1.5 text-[#2dd4bf] hover:text-white font-medium cursor-pointer"
+                >
+                  <PackageCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Browse all {tallyItems.length > 0 ? tallyItems.length : ''} live stock</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => navigate('/request-quote')}

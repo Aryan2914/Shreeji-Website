@@ -197,11 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const lines = matches.map(m => {
                     const pricePart = m.selling_price ? ` — ₹${Number(m.selling_price).toLocaleString('en-IN')}` : '';
                     const gstPart = m.gst_rate ? ` (${m.gst_rate}% GST)` : '';
-                    return `• ${m.tally_name} — ${m.stock_qty} ${m.unit || 'NOS'} ready${pricePart}${gstPart}`;
+                    return `• ${m.tally_name} — In stock${pricePart}${gstPart}`;
                 });
                 botText =
-                    `Yes — live from our Ahmedabad warehouse right now:\n${lines.join('\n')}\n\n` +
-                    `Call/WhatsApp +91 93777 04344 for instant GST pricing & 2-hour Ahmedabad dispatch, or browse all live stock in our Hardware Store.`;
+                    `Yes — available right now at our Ahmedabad showroom:\n${lines.join('\n')}\n\n` +
+                    `Call/WhatsApp +91 93777 04344 for instant GST pricing & 2-hour Ahmedabad dispatch, or browse our Hardware Store.`;
             }
         }
 

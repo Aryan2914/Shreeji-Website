@@ -774,16 +774,16 @@
 
         <div class="store-grid-modern" id="productsGrid"></div>
 
-        <section id="liveTallySection" style="display:none;margin-top:64px;" aria-label="Live showroom stock from TallyPrime">
+        <section id="liveTallySection" style="display:none;margin-top:64px;" aria-label="Ready-to-ship hardware catalog">
             <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;">
                 <div>
-                    <span class="mono-chip chip-ok" id="liveTallyBadge">LIVE WAREHOUSE STOCK</span>
-                    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-0.03em;margin-top:10px;color:#fff;">Live Showroom Inventory</h2>
-                    <p id="liveTallyMeta" style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">Real-time stock from our Ahmedabad warehouse.</p>
+                    <span class="mono-chip chip-ok" id="liveTallyBadge">READY FOR SAME-DAY DISPATCH</span>
+                    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-0.03em;margin-top:10px;color:#fff;">Ready-to-Ship Hardware Catalog</h2>
+                    <p id="liveTallyMeta" style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">Genuine sealed-box IT hardware stocked at our Ahmedabad showroom with GST billing.</p>
                 </div>
                 <div class="store-search-box" style="max-width:280px;">
                     <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-                    <input type="search" id="tallySearchInput" placeholder="Search live showroom items…" aria-label="Search live showroom stock">
+                    <input type="search" id="tallySearchInput" placeholder="Search monitors, RAM, SSDs, routers…" aria-label="Search hardware catalog">
                 </div>
             </div>
             <div class="filter-pills" id="tallyGroupPills" style="margin-bottom:20px;"></div>
@@ -878,6 +878,35 @@
             return '../assets/images/hardware-macro.jpg';
         }
 
+        const GROUP_LABELS = {
+            'LED/LCD': 'Monitors & Displays',
+            'CONNECTORS': 'Connectors',
+            'HARD DISK': 'SSDs & Hard Drives',
+            'CABELS': 'Cables',
+            'PRINTER': 'Printers',
+            'RAM': 'Memory (RAM)',
+            'ROUTER': 'Routers',
+            'LAPTOP': 'Laptops',
+            'SWITCHES': 'Network Switches',
+            'PEN DRIVE': 'Pen Drives',
+            'PROCESSOR': 'Processors',
+            'MOTHER BOARD': 'Motherboards',
+            'UPS': 'UPS & Power',
+            'AIO': 'All-in-One PCs',
+            'DESKTOP': 'Desktops',
+            'SERVER': 'Servers',
+            'BATTREY': 'Batteries',
+            'TV TUNNER': 'TV Tuners',
+            '(KEYBOARD + MOUSE )': 'Keyboard & Mouse',
+        };
+
+        function formatGroupLabel(group) {
+            if (GROUP_LABELS[group]) return GROUP_LABELS[group];
+            return String(group || '')
+                .toLowerCase()
+                .replace(/\b\w/g, c => c.toUpperCase());
+        }
+
         function escHtml(str) {
             return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         }
@@ -896,8 +925,8 @@
             const sortedGroups = Array.from(groupCounts.entries()).sort((a, b) => b[1] - a[1]);
 
             pillsEl.innerHTML = [
-                `<button type="button" class="filter-pill ${tallyActiveGroup === 'ALL' ? 'active' : ''}" data-tgrp="ALL">All (${tallyAllItems.length})</button>`,
-                ...sortedGroups.map(([g, c]) => `<button type="button" class="filter-pill ${tallyActiveGroup === g ? 'active' : ''}" data-tgrp="${escHtml(g)}">${escHtml(g)} (${c})</button>`)
+                `<button type="button" class="filter-pill ${tallyActiveGroup === 'ALL' ? 'active' : ''}" data-tgrp="ALL">All Products</button>`,
+                ...sortedGroups.map(([g]) => `<button type="button" class="filter-pill ${tallyActiveGroup === g ? 'active' : ''}" data-tgrp="${escHtml(g)}">${escHtml(formatGroupLabel(g))}</button>`)
             ].join('');
 
             pillsEl.querySelectorAll('[data-tgrp]').forEach(btn => {
@@ -912,13 +941,19 @@
             const matched = tallyAllItems.filter(i => {
                 if (tallyActiveGroup !== 'ALL' && i.group !== tallyActiveGroup) return false;
                 if (!q) return true;
-                return i.tally_name.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q) || i.group.toLowerCase().includes(q);
+                return (
+                    i.tally_name.toLowerCase().includes(q) ||
+                    i.sku.toLowerCase().includes(q) ||
+                    i.group.toLowerCase().includes(q) ||
+                    formatGroupLabel(i.group).toLowerCase().includes(q)
+                );
             });
 
             const slice = matched.slice(0, tallyLimit);
             gridEl.innerHTML = slice.map(item => {
                 const img = getTallyVisual(item.group, item.tally_name);
-                const waText = encodeURIComponent(`Hi Shreeji Infotech, please share best GST rate for ${item.tally_name} (${item.group}).`);
+                const groupLabel = formatGroupLabel(item.group);
+                const waText = encodeURIComponent(`Hi Shreeji Infotech, please share best GST rate for ${item.tally_name} (${groupLabel}).`);
                 const priceRow = item.selling_price
                     ? `<span class="sku-price">₹${Number(item.selling_price).toLocaleString('en-IN')}</span>${item.mrp && item.mrp > item.selling_price ? `<span class="sku-mrp">₹${Number(item.mrp).toLocaleString('en-IN')}</span>` : ''}<span class="sku-gst">${item.gst_rate ? `${Number(item.gst_rate)}% GST` : 'GST Bill'}</span>`
                     : `<span style="font-size:0.9rem;font-weight:700;color:var(--accent-bright);">Ask Best Price</span><span class="sku-gst">${item.gst_rate ? `${Number(item.gst_rate)}% GST` : 'GST Bill'}</span>`;
@@ -928,14 +963,14 @@
                     <div class="sku-media">
                         <img src="${img}" alt="${escHtml(item.tally_name)}" loading="lazy">
                         <div class="sku-media-badges">
-                            <span class="sku-discount">${escHtml(item.group)}</span>
-                            <span class="sku-stock-pill">${Number(item.stock_qty)} ${escHtml(item.unit || 'Nos')}</span>
+                            <span class="sku-discount">${escHtml(groupLabel)}</span>
+                            <span class="sku-stock-pill">IN STOCK</span>
                         </div>
                         <span class="sku-sku-tag">${escHtml(item.sku)}</span>
                     </div>
                     <div class="sku-body">
                         <div class="sku-brand-row">
-                            <span class="sku-brand">${escHtml(item.group)}</span>
+                            <span class="sku-brand">${escHtml(groupLabel)}</span>
                             <span class="sku-warranty">${item.hsn_code && /^\d{4,8}$/.test(item.hsn_code) ? `HSN ${escHtml(item.hsn_code)}` : 'GST Ready'}</span>
                         </div>
                         <div class="sku-title" style="margin-bottom:14px;">${escHtml(item.tally_name)}</div>
@@ -979,13 +1014,6 @@
                 if (!data?.synced || !Array.isArray(data.items) || data.items.length === 0) return;
 
                 tallyAllItems = data.items;
-                const badgeEl = document.getElementById('liveTallyBadge');
-                const metaEl = document.getElementById('liveTallyMeta');
-                if (badgeEl) badgeEl.textContent = `LIVE WAREHOUSE STOCK · ${data.items.length} ITEMS`;
-                if (metaEl && data.synced_at) {
-                    const dt = new Date(data.synced_at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-                    metaEl.textContent = `Synced live from our Ahmedabad showroom · Updated ${dt}`;
-                }
                 renderTallyCatalog();
 
                 const bySku = new Map(data.items.map(i => [String(i.sku || '').toLowerCase(), i]));
@@ -1059,7 +1087,7 @@
                         <img src="${p.image}" alt="${p.name}" loading="lazy">
                         <div class="sku-media-badges">
                             ${discount ? `<span class="sku-discount">-${discount}% OFF</span>` : '<span></span>'}
-                            <span class="sku-stock-pill" ${p.inStock === false ? 'style="color:#f87171;border-color:rgba(248,113,113,0.35);"' : ''}>${p.inStock === false ? 'OUT OF STOCK' : (typeof p.liveQty === 'number' ? `IN STOCK · ${p.liveQty}` : 'IN STOCK')}</span>
+                            <span class="sku-stock-pill" ${p.inStock === false ? 'style="color:#f87171;border-color:rgba(248,113,113,0.35);"' : ''}>${p.inStock === false ? 'OUT OF STOCK' : 'IN STOCK'}</span>
                         </div>
                         <span class="sku-sku-tag">${p.sku}</span>
                     </a>

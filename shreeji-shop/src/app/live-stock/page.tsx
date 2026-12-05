@@ -7,9 +7,9 @@ import { LiveTallyCatalog } from '@/components/LiveTallyCatalog';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Live Showroom Stock — Shreeji Infotech Ahmedabad',
+  title: 'Ready-to-Ship Hardware Catalog — Shreeji Infotech Ahmedabad',
   description:
-    'Browse real-time in-stock hardware synced directly from Shreeji Infotech’s Ahmedabad warehouse with GST invoicing.',
+    'Browse genuine sealed-box IT hardware available at Shreeji Infotech’s Ahmedabad showroom with same-day dispatch and 18% GST invoicing.',
 };
 
 export default async function LiveStockPage() {

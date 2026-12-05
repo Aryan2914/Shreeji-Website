@@ -98,10 +98,10 @@ export function CommandSearch() {
       ...matchedTally.map((item) => ({
         type: 'tally' as const,
         title: item.tally_name,
-        subtitle: `${item.group} · ${item.stock_qty} ${item.unit} in stock${
+        subtitle: `${item.group} · Ready to ship${
           item.selling_price ? ` · ₹${item.selling_price.toLocaleString('en-IN')}` : ' · Instant GST Quote'
         }`,
-        badge: 'LIVE STOCK',
+        badge: 'IN STOCK',
         href: `/request-quote?product=${encodeURIComponent(item.tally_name)}&sku=${encodeURIComponent(item.sku)}&qty=1`,
       })),
       ...matchedCategories.map((c) => ({
@@ -141,7 +141,7 @@ export function CommandSearch() {
       >
         <span className="inline-flex items-center gap-2 truncate">
           <Search className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" aria-hidden="true" />
-          <span className="truncate">Search live warehouse stock, RAM, SSD, Cat6, LED…</span>
+          <span className="truncate">Search hardware, RAM, SSD, monitors, Cat6…</span>
         </span>
         <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/8 text-[#cbd5e1] border border-white/10 shrink-0">
           Ctrl K
@@ -179,7 +179,7 @@ export function CommandSearch() {
                     setSelectedIdx(0);
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder={`Search catalog${tallyItems.length > 0 ? ` + ${tallyItems.length} live Tally items` : ''} (e.g. DDR5, Acer, 512 GB SSD)…`}
+                  placeholder="Search monitors, DDR5 RAM, NVMe SSD, routers, Cat6…"
                   className="flex-1 bg-transparent text-sm text-white placeholder-[#6c7a93] focus:outline-none"
                 />
                 <button
@@ -243,7 +243,7 @@ export function CommandSearch() {
                   className="inline-flex items-center gap-1.5 text-[#2dd4bf] hover:text-white font-medium cursor-pointer"
                 >
                   <PackageCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Browse all {tallyItems.length > 0 ? tallyItems.length : ''} live stock</span>
+                  <span>Browse full ready-to-ship catalog</span>
                 </button>
                 <button
                   type="button"

@@ -191,7 +191,7 @@ export function Header() {
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#2dd4bf]" aria-hidden="true" />
-            Live Stock
+            Full Catalog
           </Link>
           <Link
             href="/track/SI-240901-0001"

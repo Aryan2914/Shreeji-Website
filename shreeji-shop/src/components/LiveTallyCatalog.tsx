@@ -8,8 +8,37 @@ import { Search, MessageCircle, FileSpreadsheet, PackageCheck } from 'lucide-rea
 
 interface LiveTallyCatalogProps {
   items: TallyInventoryItem[];
-  syncedAt: string | null;
+  syncedAt?: string | null;
   compact?: boolean;
+}
+
+const GROUP_LABELS: Record<string, string> = {
+  'LED/LCD': 'Monitors & Displays',
+  CONNECTORS: 'Connectors',
+  'HARD DISK': 'SSDs & Hard Drives',
+  CABELS: 'Cables',
+  PRINTER: 'Printers',
+  RAM: 'Memory (RAM)',
+  ROUTER: 'Routers',
+  LAPTOP: 'Laptops',
+  SWITCHES: 'Network Switches',
+  'PEN DRIVE': 'Pen Drives',
+  PROCESSOR: 'Processors',
+  'MOTHER BOARD': 'Motherboards',
+  UPS: 'UPS & Power',
+  AIO: 'All-in-One PCs',
+  DESKTOP: 'Desktops',
+  SERVER: 'Servers',
+  BATTREY: 'Batteries',
+  'TV TUNNER': 'TV Tuners',
+  '(KEYBOARD + MOUSE )': 'Keyboard & Mouse',
+};
+
+function formatGroupLabel(group: string): string {
+  if (GROUP_LABELS[group]) return GROUP_LABELS[group];
+  return group
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 function getGroupStudioImage(group: string, name: string): string {
@@ -33,7 +62,7 @@ function getGroupStudioImage(group: string, name: string): string {
   return '/images/hardware-macro.jpg';
 }
 
-export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTallyCatalogProps) {
+export function LiveTallyCatalog({ items, compact = false }: LiveTallyCatalogProps) {
   const [selectedGroup, setSelectedGroup] = useState<string>('ALL');
   const [query, setQuery] = useState<string>('');
   const [visibleCount, setVisibleCount] = useState<number>(compact ? 12 : 24);
@@ -45,7 +74,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
     }
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1])
-      .map(([name, count]) => ({ name, count }));
+      .map(([name]) => ({ name, label: formatGroupLabel(name) }));
   }, [items]);
 
   const filtered = useMemo(() => {
@@ -57,6 +86,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
         item.tally_name.toLowerCase().includes(q) ||
         item.sku.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q) ||
+        formatGroupLabel(item.group).toLowerCase().includes(q) ||
         (item.hsn_code && item.hsn_code.toLowerCase().includes(q))
       );
     });
@@ -67,15 +97,6 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
   }
 
   const shown = filtered.slice(0, visibleCount);
-  const formattedSyncTime = syncedAt
-    ? new Date(syncedAt).toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        day: '2-digit',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-      })
-    : null;
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8">
@@ -83,14 +104,13 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
         <div>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#2dd4bf] bg-[#2dd4bf]/10 border border-[#2dd4bf]/25 px-2.5 py-1 rounded-md mb-3">
             <PackageCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>LIVE SHOWROOM STOCK · {items.length} ITEMS SYNCED</span>
+            <span>READY FOR SAME-DAY DISPATCH</span>
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.025em]">
-            Live Ahmedabad Warehouse Inventory
+            Ready-to-Ship Hardware Catalog
           </h2>
           <p className="text-xs text-[#9aa7bd] mt-1">
-            Real-time stock availability synced directly from our showroom inventory
-            {formattedSyncTime ? ` · Updated ${formattedSyncTime}` : ''}
+            Genuine sealed-box IT hardware available at our Ahmedabad showroom with 18% GST invoicing.
           </p>
         </div>
 
@@ -103,14 +123,14 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
               setQuery(e.target.value);
               setVisibleCount(compact ? 12 : 24);
             }}
-            placeholder="Filter live stock by item, SKU, group…"
-            aria-label="Filter live warehouse stock"
+            placeholder="Search monitors, RAM, SSDs, routers…"
+            aria-label="Search hardware catalog"
             className="w-full bg-[#0c111d] border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-[#6c7a93] focus:outline-none focus:border-[#60a5fa]"
           />
         </div>
       </div>
 
-      {/* Dynamic Tally Stock Group Pills */}
+      {/* Category Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
         <button
           type="button"
@@ -124,7 +144,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
               : 'bg-[#0c111d] border-white/10 text-[#9aa7bd] hover:text-white'
           }`}
         >
-          All ({items.length})
+          All Products
         </button>
         {groups.map((grp) => (
           <button
@@ -140,7 +160,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
                 : 'bg-[#0c111d] border-white/10 text-[#9aa7bd] hover:text-white'
             }`}
           >
-            {grp.name} <span className="font-mono text-[10px] opacity-75">({grp.count})</span>
+            {grp.label}
           </button>
         ))}
       </div>
@@ -148,14 +168,15 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
       {/* Product Grid */}
       {shown.length === 0 ? (
         <div className="p-10 text-center rounded-2xl bg-[#0c111d] border border-white/10 text-xs text-[#9aa7bd]">
-          No live stock items match &ldquo;{query}&rdquo;.
+          No products matched &ldquo;{query}&rdquo;.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {shown.map((item) => {
             const imgSrc = getGroupStudioImage(item.group, item.tally_name);
+            const groupLabel = formatGroupLabel(item.group);
             const waText = encodeURIComponent(
-              `Hi Shreeji Infotech, please share best GST quote for: ${item.tally_name} (SKU: ${item.sku}, Group: ${item.group})`
+              `Hi Shreeji Infotech, please share best GST quote for: ${item.tally_name} (${groupLabel})`
             );
             return (
               <article
@@ -172,16 +193,16 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090d17]/85 via-transparent to-[#060911]/25 pointer-events-none" />
                   <span className="absolute top-3 left-3 bg-[#060911]/85 text-[#60a5fa] border border-[#60a5fa]/30 backdrop-blur-md text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md">
-                    {item.group}
+                    {groupLabel}
                   </span>
                   <span
-                    className={`absolute bottom-3 right-3 bg-[#060911]/85 border backdrop-blur-md font-mono text-[10px] px-2 py-0.5 rounded-md tabular-nums ${
+                    className={`absolute bottom-3 right-3 bg-[#060911]/85 border backdrop-blur-md font-mono text-[10px] px-2 py-0.5 rounded-md ${
                       item.stock_qty > 0
                         ? 'text-[#2dd4bf] border-[#2dd4bf]/30'
                         : 'text-red-400 border-red-400/30'
                     }`}
                   >
-                    {item.stock_qty > 0 ? `${item.stock_qty} ${item.unit}` : 'Out of stock'}
+                    {item.stock_qty > 0 ? 'In Stock' : 'On Order'}
                   </span>
                 </div>
 
@@ -208,7 +229,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
                           </span>
                         )}
                         <span className="text-[10px] font-medium text-[#2dd4bf] ml-auto">
-                          {item.gst_rate ? `+/${item.gst_rate}% GST` : 'GST Bill'}
+                          {item.gst_rate ? `${item.gst_rate}% GST` : 'GST Bill'}
                         </span>
                       </div>
                     ) : (
@@ -253,7 +274,7 @@ export function LiveTallyCatalog({ items, syncedAt, compact = false }: LiveTally
             onClick={() => setVisibleCount((c) => c + 24)}
             className="px-6 py-2.5 rounded-xl bg-white/6 hover:bg-white/12 border border-white/15 text-xs font-semibold text-white transition-colors cursor-pointer"
           >
-            Load more ({filtered.length - visibleCount} remaining)
+            Load more products ({filtered.length - visibleCount} more)
           </button>
         </div>
       )}

@@ -1,0 +1,16 @@
+{
+  "name": "shreeji-tally-readonly-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Strict read-only, outbound-only TallyPrime inventory sync bridge for Shreeji Infotech (zero Tally writes, zero cost-price export).",
+  "scripts": {
+    "list-groups": "node sync.mjs --list-groups",
+    "dry-run": "node sync.mjs --dry-run",
+    "sync": "node sync.mjs",
+    "self-test": "node sync.mjs --mock-dry-run"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -838,7 +838,42 @@
         let activeCategory = 'all';
         let searchQuery = '';
         let sortOrder = 'featured';
+        let liveProducts = STORE_PRODUCTS.map(p => ({ ...p }));
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        async function hydrateLiveTallyInventory() {
+            try {
+                const res = await fetch('https://shreeji-shop-mu.vercel.app/api/inventory', {
+                    headers: { Accept: 'application/json' },
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data?.synced || !Array.isArray(data.items) || data.items.length === 0) return;
+
+                const bySku = new Map(data.items.map(i => [String(i.sku || '').toLowerCase(), i]));
+                const byName = new Map(data.items.map(i => [String(i.tally_name || '').toLowerCase(), i]));
+                let updated = false;
+
+                liveProducts = STORE_PRODUCTS.map(p => {
+                    const tally = bySku.get(String(p.sku || '').toLowerCase()) || byName.get(String(p.name || '').toLowerCase());
+                    if (!tally) return { ...p };
+                    updated = true;
+                    const nextPrice = tally.selling_price > 0 ? tally.selling_price : p.price;
+                    const nextMrp = tally.mrp && tally.mrp >= nextPrice ? tally.mrp : Math.max(p.originalPrice, nextPrice);
+                    return {
+                        ...p,
+                        price: nextPrice,
+                        originalPrice: nextMrp,
+                        inStock: tally.stock_qty > 0,
+                        liveQty: tally.stock_qty,
+                    };
+                });
+
+                if (updated) renderProducts(false);
+            } catch {
+                // Silent fallback to built-in showroom catalog
+            }
+        }
 
         function renderProducts(animate = true) {
             const grid = document.getElementById('productsGrid');
@@ -846,8 +881,8 @@
             if (!grid) return;
 
             let filtered = activeCategory === 'all'
-                ? [...STORE_PRODUCTS]
-                : STORE_PRODUCTS.filter(p => p.category === activeCategory);
+                ? [...liveProducts]
+                : liveProducts.filter(p => p.category === activeCategory);
 
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase();
@@ -886,7 +921,7 @@
                         <img src="${p.image}" alt="${p.name}" loading="lazy">
                         <div class="sku-media-badges">
                             ${discount ? `<span class="sku-discount">-${discount}% OFF</span>` : '<span></span>'}
-                            <span class="sku-stock-pill">IN STOCK</span>
+                            <span class="sku-stock-pill" ${p.inStock === false ? 'style="color:#f87171;border-color:rgba(248,113,113,0.35);"' : ''}>${p.inStock === false ? 'OUT OF STOCK' : (typeof p.liveQty === 'number' ? `IN STOCK · ${p.liveQty}` : 'IN STOCK')}</span>
                         </div>
                         <span class="sku-sku-tag">${p.sku}</span>
                     </a>
@@ -942,7 +977,7 @@
 
             grid.querySelectorAll('[data-add]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const p = STORE_PRODUCTS.find(x => x.id === btn.dataset.add);
+                    const p = liveProducts.find(x => x.id === btn.dataset.add);
                     if (!p) return;
                     addToCart(p, 1);
                     const orig = btn.innerHTML;
@@ -953,7 +988,7 @@
 
             grid.querySelectorAll('[data-buy]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const p = STORE_PRODUCTS.find(x => x.id === btn.dataset.buy);
+                    const p = liveProducts.find(x => x.id === btn.dataset.buy);
                     if (!p) return;
                     addToCart(p, 1);
                     window.location.href = 'checkout.html';
@@ -1015,9 +1050,11 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderProducts(true);
+            hydrateLiveTallyInventory();
         });
         if (document.readyState !== 'loading') {
             renderProducts(true);
+            hydrateLiveTallyInventory();
         }
     </script>
 </body>

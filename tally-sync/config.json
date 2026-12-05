@@ -1,0 +1,20 @@
+{
+  "tallyUrl": "http://127.0.0.1:9000",
+  "companyName": "",
+  "allowedGroups": [],
+  "includeSubGroups": true,
+  "syncSellingPrice": true,
+  "includeOutOfStock": true,
+  "targetEndpoint": "https://shreeji-shop-mu.vercel.app/api/tally-sync",
+  "skuMapping": {
+    "8GB RAM DDR4": "RAM-8GB-DDR4",
+    "16GB RAM DDR4": "RAM-16GB-DDR4",
+    "128GB SSD SATA": "SSD-128GB-SATA",
+    "256GB SSD SATA": "SSD-256GB-SATA",
+    "512GB SSD SATA": "SSD-512GB-SATA",
+    "128GB SSD NVME": "SSD-128GB-NVME",
+    "256GB SSD NVME": "SSD-256GB-NVME",
+    "512GB SSD NVME": "SSD-512GB-NVME",
+    "D-Link Cat6 UTP 305m Blue": "NCB-C6UBLUR-305"
+  }
+}

@@ -2,7 +2,10 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, getProductsByCategory } from '@/lib/catalog';
+import { getTallySnapshot, mergeProductsWithTally } from '@/lib/tally-inventory';
 import { CategoryClientView } from './CategoryClientView';
+
+export const revalidate = 60;
 
 interface CategoryPageProps {
   params: Promise<{
@@ -38,7 +41,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const products = getProductsByCategory(slug);
+  const snapshot = await getTallySnapshot();
+  const products = mergeProductsWithTally(getProductsByCategory(slug), snapshot);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">

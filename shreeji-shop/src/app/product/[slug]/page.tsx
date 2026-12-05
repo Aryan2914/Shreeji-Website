@@ -1,7 +1,10 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProductBySlug, PRODUCTS } from '@/lib/catalog';
+import { getTallySnapshot, mergeProductsWithTally } from '@/lib/tally-inventory';
 import { ProductDetailClient } from './ProductDetailClient';
+
+export const revalidate = 60;
 
 interface ProductPageProps {
   params: Promise<{
@@ -48,14 +51,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const snapshot = await getTallySnapshot();
+  const [liveProduct] = mergeProductsWithTally([product], snapshot);
+
   // Related products from same category
-  const relatedProducts = PRODUCTS.filter(
-    (p) => p.category_id === product.category_id && p.id !== product.id
-  ).slice(0, 4);
+  const relatedProducts = mergeProductsWithTally(
+    PRODUCTS.filter(
+      (p) => p.category_id === product.category_id && p.id !== product.id
+    ).slice(0, 4),
+    snapshot
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <ProductDetailClient product={product} relatedProducts={relatedProducts} />
+      <ProductDetailClient product={liveProduct} relatedProducts={relatedProducts} />
     </div>
   );
 }

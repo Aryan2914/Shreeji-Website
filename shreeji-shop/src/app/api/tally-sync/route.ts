@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { saveTallySnapshot, TallySyncPayloadSchema } from '@/lib/tally-inventory';
 
-const MAX_BODY_BYTES = 2 * 1024 * 1024; // 2 MB cap
+const MAX_BODY_BYTES = 8 * 1024 * 1024; // 8 MB cap for large multi-group catalogs
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000; // 5-minute replay protection window
 
 function timingSafeEquals(a: string, b: string): boolean {
@@ -75,6 +75,7 @@ export async function POST(request: NextRequest) {
   await saveTallySnapshot(validation.data);
 
   revalidatePath('/');
+  revalidatePath('/live-stock');
   revalidatePath('/category/[slug]', 'page');
   revalidatePath('/product/[slug]', 'page');
 

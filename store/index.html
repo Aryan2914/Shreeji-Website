@@ -774,6 +774,25 @@
 
         <div class="store-grid-modern" id="productsGrid"></div>
 
+        <section id="liveTallySection" style="display:none;margin-top:64px;" aria-label="Live showroom stock from TallyPrime">
+            <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;">
+                <div>
+                    <span class="mono-chip chip-ok" id="liveTallyBadge">LIVE WAREHOUSE STOCK</span>
+                    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-0.03em;margin-top:10px;color:#fff;">Live Showroom Inventory</h2>
+                    <p id="liveTallyMeta" style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">Real-time stock from our Ahmedabad warehouse.</p>
+                </div>
+                <div class="store-search-box" style="max-width:280px;">
+                    <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" id="tallySearchInput" placeholder="Search live showroom items…" aria-label="Search live showroom stock">
+                </div>
+            </div>
+            <div class="filter-pills" id="tallyGroupPills" style="margin-bottom:20px;"></div>
+            <div class="store-grid-modern" id="liveTallyGrid"></div>
+            <div id="tallyLoadMoreWrap" style="display:none;text-align:center;margin-top:24px;">
+                <button type="button" id="tallyLoadMoreBtn" class="btn btn-glass">Load More Items</button>
+            </div>
+        </section>
+
         <section class="store-b2b-strip" aria-label="Enterprise B2B hardware supply">
             <div>
                 <span class="mono-chip">B2B Bulk &amp; Industrial Catalog</span>
@@ -841,6 +860,115 @@
         let liveProducts = STORE_PRODUCTS.map(p => ({ ...p }));
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        let tallyAllItems = [];
+        let tallyActiveGroup = 'ALL';
+        let tallyQuery = '';
+        let tallyLimit = 12;
+
+        function getTallyVisual(group, name) {
+            const g = `${group} ${name}`.toLowerCase();
+            if (g.includes('ram') || g.includes('ddr')) return '../assets/images/products/ram-ddr4-dark.jpg';
+            if (g.includes('nvme') || g.includes('m.2')) return '../assets/images/products/ssd-nvme-dark.jpg';
+            if (g.includes('ssd') || g.includes('hard disk') || g.includes('hdd') || g.includes('pen drive')) return '../assets/images/products/ssd-sata-dark.jpg';
+            if (g.includes('m12')) return '../assets/images/products/m12-cable-dark.jpg';
+            if (g.includes('cabel') || g.includes('cable') || g.includes('connector')) return '../assets/images/products/cat6-roll-dark.jpg';
+            if (g.includes('switch') || g.includes('router')) return '../assets/images/products/poe-switch-dark.jpg';
+            if (g.includes('server') || g.includes('ups') || g.includes('camera') || g.includes('dvr')) return '../assets/images/enterprise-rack.jpg';
+            if (g.includes('laptop') || g.includes('desktop') || g.includes('aio') || g.includes('led') || g.includes('lcd')) return '../assets/images/hero-studio.jpg';
+            return '../assets/images/hardware-macro.jpg';
+        }
+
+        function escHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function renderTallyCatalog() {
+            const section = document.getElementById('liveTallySection');
+            const pillsEl = document.getElementById('tallyGroupPills');
+            const gridEl = document.getElementById('liveTallyGrid');
+            const moreWrap = document.getElementById('tallyLoadMoreWrap');
+            const moreBtn = document.getElementById('tallyLoadMoreBtn');
+            if (!section || !pillsEl || !gridEl || tallyAllItems.length === 0) return;
+
+            section.style.display = 'block';
+            const groupCounts = new Map();
+            tallyAllItems.forEach(i => groupCounts.set(i.group, (groupCounts.get(i.group) || 0) + 1));
+            const sortedGroups = Array.from(groupCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+            pillsEl.innerHTML = [
+                `<button type="button" class="filter-pill ${tallyActiveGroup === 'ALL' ? 'active' : ''}" data-tgrp="ALL">All (${tallyAllItems.length})</button>`,
+                ...sortedGroups.map(([g, c]) => `<button type="button" class="filter-pill ${tallyActiveGroup === g ? 'active' : ''}" data-tgrp="${escHtml(g)}">${escHtml(g)} (${c})</button>`)
+            ].join('');
+
+            pillsEl.querySelectorAll('[data-tgrp]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tallyActiveGroup = btn.dataset.tgrp;
+                    tallyLimit = 12;
+                    renderTallyCatalog();
+                });
+            });
+
+            const q = tallyQuery.trim().toLowerCase();
+            const matched = tallyAllItems.filter(i => {
+                if (tallyActiveGroup !== 'ALL' && i.group !== tallyActiveGroup) return false;
+                if (!q) return true;
+                return i.tally_name.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q) || i.group.toLowerCase().includes(q);
+            });
+
+            const slice = matched.slice(0, tallyLimit);
+            gridEl.innerHTML = slice.map(item => {
+                const img = getTallyVisual(item.group, item.tally_name);
+                const waText = encodeURIComponent(`Hi Shreeji Infotech, please share best GST rate for ${item.tally_name} (${item.group}).`);
+                const priceRow = item.selling_price
+                    ? `<span class="sku-price">₹${Number(item.selling_price).toLocaleString('en-IN')}</span>${item.mrp && item.mrp > item.selling_price ? `<span class="sku-mrp">₹${Number(item.mrp).toLocaleString('en-IN')}</span>` : ''}<span class="sku-gst">${item.gst_rate ? `${Number(item.gst_rate)}% GST` : 'GST Bill'}</span>`
+                    : `<span style="font-size:0.9rem;font-weight:700;color:var(--accent-bright);">Ask Best Price</span><span class="sku-gst">${item.gst_rate ? `${Number(item.gst_rate)}% GST` : 'GST Bill'}</span>`;
+
+                return `
+                <article class="sku-card">
+                    <div class="sku-media">
+                        <img src="${img}" alt="${escHtml(item.tally_name)}" loading="lazy">
+                        <div class="sku-media-badges">
+                            <span class="sku-discount">${escHtml(item.group)}</span>
+                            <span class="sku-stock-pill">${Number(item.stock_qty)} ${escHtml(item.unit || 'Nos')}</span>
+                        </div>
+                        <span class="sku-sku-tag">${escHtml(item.sku)}</span>
+                    </div>
+                    <div class="sku-body">
+                        <div class="sku-brand-row">
+                            <span class="sku-brand">${escHtml(item.group)}</span>
+                            <span class="sku-warranty">${item.hsn_code ? `HSN ${escHtml(item.hsn_code)}` : 'GST Ready'}</span>
+                        </div>
+                        <div class="sku-title" style="margin-bottom:14px;">${escHtml(item.tally_name)}</div>
+                        <div class="sku-foot">
+                            <div class="sku-price-row">${priceRow}</div>
+                            <a href="https://wa.me/919377704344?text=${waText}" target="_blank" rel="noopener" class="sku-btn sku-btn-cart" style="text-decoration:none;">
+                                <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Get Instant Price / Order
+                            </a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            if (moreWrap && moreBtn) {
+                if (matched.length > tallyLimit) {
+                    moreWrap.style.display = 'block';
+                    moreBtn.textContent = `Load More (${matched.length - tallyLimit} remaining)`;
+                } else {
+                    moreWrap.style.display = 'none';
+                }
+            }
+        }
+
+        document.getElementById('tallySearchInput')?.addEventListener('input', e => {
+            tallyQuery = e.target.value;
+            tallyLimit = 12;
+            renderTallyCatalog();
+        });
+        document.getElementById('tallyLoadMoreBtn')?.addEventListener('click', () => {
+            tallyLimit += 24;
+            renderTallyCatalog();
+        });
+
         async function hydrateLiveTallyInventory() {
             try {
                 const res = await fetch('https://shreeji-shop-mu.vercel.app/api/inventory', {
@@ -849,6 +977,16 @@
                 if (!res.ok) return;
                 const data = await res.json();
                 if (!data?.synced || !Array.isArray(data.items) || data.items.length === 0) return;
+
+                tallyAllItems = data.items;
+                const badgeEl = document.getElementById('liveTallyBadge');
+                const metaEl = document.getElementById('liveTallyMeta');
+                if (badgeEl) badgeEl.textContent = `LIVE WAREHOUSE STOCK · ${data.items.length} ITEMS`;
+                if (metaEl && data.synced_at) {
+                    const dt = new Date(data.synced_at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                    metaEl.textContent = `Synced live from our Ahmedabad showroom · Updated ${dt}`;
+                }
+                renderTallyCatalog();
 
                 const bySku = new Map(data.items.map(i => [String(i.sku || '').toLowerCase(), i]));
                 const byName = new Map(data.items.map(i => [String(i.tally_name || '').toLowerCase(), i]));

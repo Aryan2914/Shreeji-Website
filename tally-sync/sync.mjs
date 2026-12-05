@@ -51,13 +51,24 @@ function loadConfig() {
   return JSON.parse(raw);
 }
 
-// Enforce localhost-only Tally URL to prevent accidental SSRF/external Tally exposure
+// Enforce localhost or private office LAN Tally URL (blocks public internet hosts for safety)
+function isPrivateLanHost(host) {
+  if (host === '127.0.0.1' || host === 'localhost' || host === '::1') return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+  const m172 = host.match(/^172\.(\d{1,2})\.\d{1,3}\.\d{1,3}$/);
+  if (m172 && Number(m172[1]) >= 16 && Number(m172[1]) <= 31) return true;
+  return false;
+}
+
 function assertLocalTallyUrl(urlStr) {
   const parsed = new URL(urlStr);
-  const allowedHosts = new Set(['127.0.0.1', 'localhost', '::1']);
-  if (!allowedHosts.has(parsed.hostname)) {
+  if (parsed.protocol !== 'http:') {
+    throw new Error(`TallyPrime XML server uses local http:// (got ${parsed.protocol}).`);
+  }
+  if (!isPrivateLanHost(parsed.hostname)) {
     throw new Error(
-      `Refusing non-local Tally URL (${parsed.hostname}). Keep TallyPrime bound to localhost/127.0.0.1 for safety.`
+      `Refusing public/non-LAN Tally URL (${parsed.hostname}). Use 127.0.0.1 on the Tally PC or a private office LAN IP (e.g. 192.168.x.x).`
     );
   }
 }

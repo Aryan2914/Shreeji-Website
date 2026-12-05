@@ -1,4 +1,4 @@
-﻿# Shreeji Infotech — Windows Task Scheduler Installer for Read-Only TallyPrime Sync
+# Shreeji Infotech — Windows Task Scheduler Installer for Read-Only TallyPrime Sync
 # Runs `node sync.mjs` silently every 10 minutes (outbound-only, zero Tally writes).
 
 $ErrorActionPreference = "Stop"

@@ -9,7 +9,7 @@
  *    $LastPurchaseRate, or $ClosingValue. Only reads Standard SELLING Price & MRP.
  * 3. NICHE GROUP ALLOW-LIST (FAIL-CLOSED): Refuses to sync unless allowedGroups
  *    is explicitly configured in config.json.
- * 4. OUTBOUND-ONLY: Runs locally on the Tally PC; zero inbound ports required.
+ * 4. OUTBOUND-ONLY: Runs locally on the Tally PC (or private office LAN); zero inbound ports.
  * 5. HMAC-SHA256 SIGNED: Authenticates outbound pushes with secret + timestamp.
  */
 
@@ -23,6 +23,7 @@ const args = new Set(process.argv.slice(2));
 const isListGroups = args.has('--list-groups');
 const isDryRun = args.has('--dry-run');
 const isMockTest = args.has('--mock-dry-run');
+const isDebug = args.has('--debug');
 
 // Load .env if present (no external deps needed)
 function loadEnv(envPath) {
@@ -73,7 +74,6 @@ function assertLocalTallyUrl(urlStr) {
   }
 }
 
-// Escape XML characters safely for companyName
 function escapeXml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -83,7 +83,24 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+// Decode TallyPrime response safely (supports UTF-16LE with/without BOM AND UTF-8)
+function decodeTallyBuffer(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+    return new TextDecoder('utf-16le').decode(bytes.subarray(2));
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+  }
+  // Heuristic: TallyPrime on Windows often sends UTF-16LE without BOM (every 2nd byte is 0x00 for ASCII XML)
+  if (bytes.length >= 4 && bytes[0] === 0x3c && bytes[1] === 0x00) {
+    return new TextDecoder('utf-16le').decode(bytes);
+  }
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
 // READ-ONLY TDL XML #1: List Stock Groups (Names + Parents ONLY)
+// NOTE: TallyPrime TDL requires a space in "Stock Group"
 function buildReadOnlyGroupsXml(companyName) {
   const companyTag = companyName
     ? `<SVCURRENTCOMPANY>${escapeXml(companyName)}</SVCURRENTCOMPANY>`
@@ -104,8 +121,8 @@ function buildReadOnlyGroupsXml(companyName) {
       <TDL>
         <TDLMESSAGE>
           <COLLECTION NAME="ShreejiReadOnlyStockGroups" ISMODIFY="No">
-            <TYPE>StockGroup</TYPE>
-            <FETCH>NAME, PARENT</FETCH>
+            <TYPE>Stock Group</TYPE>
+            <FETCH>Name, Parent</FETCH>
           </COLLECTION>
         </TDLMESSAGE>
       </TDL>
@@ -115,8 +132,9 @@ function buildReadOnlyGroupsXml(companyName) {
 }
 
 // READ-ONLY TDL XML #2: Stock Items — STRICTLY NO COST/PURCHASE RATE FIELDS
-// Fetches ONLY: Name, PartNo, Parent (Group), ClosingBalance (Qty), BaseUnits,
-// StandardPrice (Selling Price ONLY), MRPRate, HSNCode, GSTRate.
+// NOTE: TallyPrime TDL requires a space in "Stock Item"
+// Fetches ONLY: Name, PartNo, MailingName, Parent (Group), ClosingBalance (Qty),
+// BaseUnits, StandardPrice (Selling Price ONLY), MRPRate, HSNCode, GSTRate.
 function buildReadOnlyStockItemsXml(companyName) {
   const companyTag = companyName
     ? `<SVCURRENTCOMPANY>${escapeXml(companyName)}</SVCURRENTCOMPANY>`
@@ -137,16 +155,8 @@ function buildReadOnlyStockItemsXml(companyName) {
       <TDL>
         <TDLMESSAGE>
           <COLLECTION NAME="ShreejiReadOnlyStockItems" ISMODIFY="No">
-            <TYPE>StockItem</TYPE>
-            <NATIVEMETHOD>Name</NATIVEMETHOD>
-            <NATIVEMETHOD>PartNo</NATIVEMETHOD>
-            <NATIVEMETHOD>Parent</NATIVEMETHOD>
-            <NATIVEMETHOD>ClosingBalance</NATIVEMETHOD>
-            <NATIVEMETHOD>BaseUnits</NATIVEMETHOD>
-            <NATIVEMETHOD>StandardPriceList</NATIVEMETHOD>
-            <NATIVEMETHOD>MRPDetails</NATIVEMETHOD>
-            <NATIVEMETHOD>GSTDetails</NATIVEMETHOD>
-            <NATIVEMETHOD>HSNDetails</NATIVEMETHOD>
+            <TYPE>Stock Item</TYPE>
+            <FETCH>Name, PartNo, MailingName, Parent, ClosingBalance, BaseUnits, StandardPriceList.*, MRPDetails.*, GSTDetails.*, HSNDetails.*</FETCH>
             <COMPUTE>WebSellingPrice : $$StdPrice:$Name</COMPUTE>
             <COMPUTE>WebMrpRate : $$MRPRate:$Name</COMPUTE>
             <COMPUTE>WebHsnCode : $$GetItemHSNCode:$Name</COMPUTE>
@@ -181,13 +191,18 @@ async function queryTallyReadOnly(tallyUrl, xml) {
     method: 'POST',
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
     body: xml,
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(20000),
   });
 
   if (!res.ok) {
     throw new Error(`TallyPrime HTTP error ${res.status}: ${res.statusText}`);
   }
-  return await res.text();
+  const text = decodeTallyBuffer(await res.arrayBuffer());
+  const lineError = extractTag(text, 'LINEERROR');
+  if (lineError) {
+    throw new Error(`TallyPrime returned error: ${lineError}`);
+  }
+  return text;
 }
 
 function decodeXmlEntities(str) {
@@ -199,17 +214,19 @@ function decodeXmlEntities(str) {
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
     .trim();
 }
 
 function extractTag(block, tagName) {
-  const re = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'i');
+  const re = new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'i');
   const m = block.match(re);
   return m ? decodeXmlEntities(m[1]) : '';
 }
 
 function extractAllTags(block, tagName) {
-  const re = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'gi');
+  const re = new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'gi');
   const results = [];
   let m;
   while ((m = re.exec(block)) !== null) {
@@ -220,7 +237,6 @@ function extractAllTags(block, tagName) {
 
 function parseLeadingNumber(val) {
   if (!val) return 0;
-  // Tally quantities look like "42 Nos" or "-3 Box" or "5,450.00/Nos"
   const cleaned = String(val).replace(/,/g, '').trim();
   const match = cleaned.match(/-?\d+(?:\.\d+)?/);
   if (!match) return 0;
@@ -230,13 +246,19 @@ function parseLeadingNumber(val) {
 
 function parseStockGroupsXml(xml) {
   const groups = [];
-  const re = /<STOCKGROUP\b[^>]*NAME="([^"]*)"[^>]*>([\s\S]*?)<\/STOCKGROUP>/gi;
+  const seen = new Set();
+  const re = /<STOCKGROUP\b([^>]*)>([\s\S]*?)<\/STOCKGROUP>/gi;
   let m;
   while ((m = re.exec(xml)) !== null) {
-    const name = decodeXmlEntities(m[1]);
-    const body = m[2];
+    const attrs = m[1] || '';
+    const body = m[2] || '';
+    const nameAttr = attrs.match(/\bNAME="([^"]*)"/i);
+    const name = decodeXmlEntities(nameAttr ? nameAttr[1] : '') || extractTag(body, 'NAME');
     const parent = extractTag(body, 'PARENT');
-    if (name) groups.push({ name, parent });
+    if (name && !seen.has(name.toLowerCase())) {
+      seen.add(name.toLowerCase());
+      groups.push({ name, parent });
+    }
   }
   return groups;
 }
@@ -262,11 +284,9 @@ function resolveAllowedGroupSet(allowedGroups, allGroups, includeSubGroups) {
 }
 
 function parseLatestStandardSellingPrice(itemBody) {
-  // Prefer computed $$StdPrice first
   const computed = parseLeadingNumber(extractTag(itemBody, 'WEBSELLINGPRICE'));
   if (computed > 0) return computed;
 
-  // Fallback: latest entry in STANDARDPRICELIST (strictly SELLING price list, never STANDARDCOSTLIST)
   const listRe = /<STANDARDPRICELIST\.LIST>([\s\S]*?)<\/STANDARDPRICELIST\.LIST>/gi;
   let latestPrice = 0;
   let m;
@@ -293,7 +313,6 @@ function parseHsnAndGst(itemBody) {
   if (gst <= 0) {
     const gstRates = extractAllTags(itemBody, 'GSTRATE').map(parseLeadingNumber).filter((n) => n > 0 && n <= 28);
     if (gstRates.length > 0) {
-      // Tally may store CGST (9) + SGST (9) or IGST (18); pick the highest valid slab <= 28
       gst = Math.max(...gstRates);
     }
   }
@@ -316,12 +335,16 @@ function normalizeSku(name, partNo, skuMapping) {
 // Parse TallyPrime StockItem XML into STRICTLY sanitized public-safe objects (ZERO cost price!)
 function parseAndSanitizeItems(xml, allowedGroupSet, config) {
   const items = [];
-  const re = /<STOCKITEM\b[^>]*NAME="([^"]*)"[^>]*>([\s\S]*?)<\/STOCKITEM>/gi;
+  const re = /<STOCKITEM\b([^>]*)>([\s\S]*?)<\/STOCKITEM>/gi;
   let m;
 
   while ((m = re.exec(xml)) !== null) {
-    const name = decodeXmlEntities(m[1]);
-    const body = m[2];
+    const attrs = m[1] || '';
+    const body = m[2] || '';
+    const nameAttr = attrs.match(/\bNAME="([^"]*)"/i);
+    const name = decodeXmlEntities(nameAttr ? nameAttr[1] : '') || extractTag(body, 'NAME');
+    if (!name) continue;
+
     const group = extractTag(body, 'PARENT') || 'Primary';
 
     // Strict niche-group allow-list check
@@ -343,7 +366,6 @@ function parseAndSanitizeItems(xml, allowedGroupSet, config) {
     const { hsn, gst } = parseHsnAndGst(body);
     const sku = normalizeSku(name, partNo, config.skuMapping);
 
-    // Explicitly construct ONLY safe public fields — purchase/cost fields cannot exist here
     const safeItem = {
       sku,
       tally_name: name,
@@ -356,7 +378,6 @@ function parseAndSanitizeItems(xml, allowedGroupSet, config) {
       gst_rate: gst,
     };
 
-    // Paranoid final key audit before emitting
     for (const key of Object.keys(safeItem)) {
       if (/cost|purchase|closing_rate|opening_rate/i.test(key)) {
         throw new Error(`SAFETY ABORT: Forbidden key "${key}" detected in sanitized item.`);
@@ -369,7 +390,6 @@ function parseAndSanitizeItems(xml, allowedGroupSet, config) {
   return items;
 }
 
-// Synthetic TallyPrime XML for --mock-dry-run verification (includes a trap cost field + private group)
 function getMockXml() {
   const groupsXml = `<ENVELOPE><BODY><DATA><COLLECTION>
     <STOCKGROUP NAME="Online Hardware"><PARENT></PARENT></STOCKGROUP>
@@ -450,12 +470,15 @@ async function main() {
 
   if (isMockTest) {
     console.log('Running offline self-test (--mock-dry-run)...');
-    // Verify our TDL XML builders pass strict read-only & zero-cost assertions
     assertReadOnlyXml(buildReadOnlyGroupsXml(config.companyName));
     assertReadOnlyXml(buildReadOnlyStockItemsXml(config.companyName));
 
+    // Also test UTF-16LE decoding (common on TallyPrime Windows)
     const { groupsXml, itemsXml } = getMockXml();
-    const groups = parseStockGroupsXml(groupsXml);
+    const utf16Buf = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(groupsXml, 'utf16le')]);
+    const decodedGroupsXml = decodeTallyBuffer(utf16Buf);
+
+    const groups = parseStockGroupsXml(decodedGroupsXml);
     const allowedSet = resolveAllowedGroupSet(['Online Hardware'], groups, true);
     const items = parseAndSanitizeItems(itemsXml, allowedSet, {
       ...config,
@@ -469,7 +492,7 @@ async function main() {
     if (items.length !== 2) {
       throw new Error(`SELF-TEST FAILED: Expected 2 items from allowed niche sub-groups, got ${items.length}`);
     }
-    console.log('SELF-TEST PASSED: Zero Tally writes, zero cost-price leakage, private groups excluded.');
+    console.log('SELF-TEST PASSED: UTF-16LE decode OK, zero Tally writes, zero cost-price leakage, private groups excluded.');
     console.table(items);
     return;
   }
@@ -478,18 +501,32 @@ async function main() {
   const groupsXml = await queryTallyReadOnly(config.tallyUrl, buildReadOnlyGroupsXml(config.companyName));
   const allGroups = parseStockGroupsXml(groupsXml);
 
+  if (isDebug) {
+    console.log('\n--- RAW TALLY GROUPS XML (first 800 chars) ---');
+    console.log(groupsXml.slice(0, 800));
+  }
+
   if (isListGroups) {
     console.log(`\nFound ${allGroups.length} Stock Groups in TallyPrime (read-only):`);
-    console.table(allGroups);
-    console.log('\nCopy the exact niche group names you want online into tally-sync/config.json -> "allowedGroups".');
+    if (allGroups.length > 0) {
+      console.table(allGroups);
+      console.log('\nCopy the exact niche group names you want online into tally-sync/config.json -> "allowedGroups".');
+    } else {
+      console.log('\nNo Stock Groups were returned. Quick checks:');
+      console.log('1. Make sure your Company is OPEN (selected) inside TallyPrime.');
+      console.log('2. If your items sit directly under "Primary" (no custom Stock Groups), put ["Primary"] in allowedGroups.');
+      console.log('3. Run `node sync.mjs --list-groups --debug` to inspect TallyPrime raw XML response.');
+      console.log('\nTallyPrime raw XML snippet:');
+      console.log(groupsXml.slice(0, 400));
+    }
     return;
   }
 
   if (!Array.isArray(config.allowedGroups) || config.allowedGroups.length === 0) {
     console.error('\nSYNC PAUSED (FAIL-CLOSED): "allowedGroups" in tally-sync/config.json is empty.');
-    console.error('1. Run `npm run list-groups` to view your exact TallyPrime Stock Group names.');
+    console.error('1. Double-click 1-list-groups.bat to view your exact TallyPrime Stock Group names.');
     console.error('2. Add ONLY the niche groups you want online into tally-sync/config.json -> "allowedGroups".');
-    console.error('3. Run `npm run dry-run` to preview the exact sanitized payload before uploading.');
+    console.error('3. Double-click 2-dry-run.bat to preview the exact sanitized payload before uploading.');
     process.exit(1);
   }
 

@@ -2,5 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /aryan/
+Disallow: /store/cart.html
+Disallow: /store/checkout.html
+Disallow: /store/order-success.html
+Disallow: /store/wishlist.html
+Disallow: /store/compare.html
 
 Sitemap: https://shreejiinfo.in/sitemap.xml

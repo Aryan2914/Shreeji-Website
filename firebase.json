@@ -13,7 +13,6 @@
       "mysql8_data/**",
       "shreeji-api/**",
       "shreeji-shop/**",
-      "quotation-tool/**",
       "tally-sync/**",
       "functions/**",
       "Quation/**",

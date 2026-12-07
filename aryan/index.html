@@ -12,9 +12,13 @@
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="apple-touch-icon" href="../assets/images/favicon.png">
 
-    <meta property="og:title" content="Aryan Parikh — Shreeji Infotech">
-    <meta property="og:description" content="Business Development — IT Infrastructure, Networking &amp; Cloud Services">
+    <meta property="og:title" content="Aryan Parikh — Business Development, Shreeji Infotech">
+    <meta property="og:description" content="Enterprise IT Infrastructure, Workstations, Structured Networking, CCTV & AMC Support — Maninagar, Ahmedabad.">
     <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://shreejiinfo.in/aryan/">
+    <meta property="og:image" content="https://shreejiinfo.in/aryan/profile.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shreejiinfo.in/aryan/profile.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -525,6 +529,38 @@
         .service-chip i { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
         .service-chip.full-width { grid-column: 1 / -1; }
 
+        .quick-cta-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .quick-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: transform 0.2s var(--ease), border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .quick-cta-gold {
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 180, 118, 0.38);
+            color: var(--gold-bright);
+        }
+        .quick-cta-gold:hover { background: rgba(212, 180, 118, 0.22); transform: translateY(-1px); }
+        .quick-cta-dark {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            color: var(--ink-primary);
+        }
+        .quick-cta-dark:hover { border-color: rgba(212, 180, 118, 0.4); transform: translateY(-1px); }
+
         .address-text { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 14px; }
         .address-link {
             display: inline-flex;
@@ -592,7 +628,7 @@
 
         @media (max-width: 390px) {
             .profile-row { flex-direction: column; align-items: flex-start; gap: 14px; }
-            .services-grid { grid-template-columns: 1fr; }
+            .services-grid, .quick-cta-row { grid-template-columns: 1fr; }
             .qr-box { flex-direction: column; text-align: center; }
         }
 
@@ -752,6 +788,16 @@
                 <div class="service-chip"><i class="ph ph-cloud" aria-hidden="true"></i> Cloud &amp; Email</div>
                 <div class="service-chip"><i class="ph ph-wrench" aria-hidden="true"></i> AMC Support</div>
                 <div class="service-chip full-width"><i class="ph ph-compass" aria-hidden="true"></i> Business Technology Consulting</div>
+            </div>
+            <div class="quick-cta-row">
+                <a href="https://shreejiinfo.in/store/#liveTallySection" class="quick-cta quick-cta-gold">
+                    <i class="ph ph-package" aria-hidden="true"></i>
+                    <span>Live Hardware Stock</span>
+                </a>
+                <a href="https://wa.me/918866359141?text=Hi%20Aryan!%20I%27d%20like%20a%20corporate%20IT%20%2F%20AMC%20quotation%20from%20Shreeji%20Infotech." target="_blank" rel="noopener" class="quick-cta quick-cta-dark">
+                    <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+                    <span>Request B2B Quote</span>
+                </a>
             </div>
         </section>
 

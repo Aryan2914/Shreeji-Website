@@ -222,6 +222,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ══════════════════════════════════════════
+       4b. Hero 3D Tilt Showcase & Live Stock Eyebrow Hydration
+       ══════════════════════════════════════════ */
+    const heroShowcase = document.getElementById('heroShowcase');
+    if (heroShowcase && !prefersReducedMotion && isFinePointer) {
+        heroShowcase.addEventListener('pointermove', (e) => {
+            const r = heroShowcase.getBoundingClientRect();
+            const px = ((e.clientX - r.left) / r.width) * 100;
+            const py = ((e.clientY - r.top) / r.height) * 100;
+            const rx = ((py / 100) - 0.5) * -7;
+            const ry = ((px / 100) - 0.5) * 7;
+            heroShowcase.style.setProperty('--hx', `${px.toFixed(1)}%`);
+            heroShowcase.style.setProperty('--hy', `${py.toFixed(1)}%`);
+            heroShowcase.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        heroShowcase.addEventListener('pointerleave', () => {
+            heroShowcase.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+    }
+
+    const heroLiveCount = document.getElementById('heroLiveCount');
+    if (heroLiveCount) {
+        fetch('https://shreeji-shop-mu.vercel.app/api/inventory', { headers: { Accept: 'application/json' } })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (data?.synced && Array.isArray(data.items) && data.items.length > 0) {
+                    heroLiveCount.textContent = `${data.items.length} Hardware SKUs Ready in Ahmedabad`;
+                }
+            })
+            .catch(() => {});
+    }
+
+    /* ══════════════════════════════════════════
        5. GSAP + ScrollTrigger Choreography
        ══════════════════════════════════════════ */
     if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
@@ -249,10 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearProps: 'transform,opacity',
             });
 
-            // Hero background scrubbed parallax
+            // Hero showcase subtle scrubbed parallax
             window.gsap.to('#heroBgImg', {
-                yPercent: 12,
-                scale: 1.1,
+                yPercent: 6,
+                scale: 1.07,
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '#hero',

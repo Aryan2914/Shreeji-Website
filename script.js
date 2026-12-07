@@ -222,22 +222,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ══════════════════════════════════════════
-       4b. Hero 3D Tilt Showcase & Live Stock Eyebrow Hydration
+       4b. Multi-Layer 3D Depth Parallax & Live Stock Eyebrow Hydration
        ══════════════════════════════════════════ */
-    const heroShowcase = document.getElementById('heroShowcase');
-    if (heroShowcase && !prefersReducedMotion && isFinePointer) {
-        heroShowcase.addEventListener('pointermove', (e) => {
-            const r = heroShowcase.getBoundingClientRect();
-            const px = ((e.clientX - r.left) / r.width) * 100;
-            const py = ((e.clientY - r.top) / r.height) * 100;
-            const rx = ((py / 100) - 0.5) * -7;
-            const ry = ((px / 100) - 0.5) * 7;
-            heroShowcase.style.setProperty('--hx', `${px.toFixed(1)}%`);
-            heroShowcase.style.setProperty('--hy', `${py.toFixed(1)}%`);
-            heroShowcase.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        });
-        heroShowcase.addEventListener('pointerleave', () => {
-            heroShowcase.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    const heroDepthBack = document.getElementById('heroDepthBack');
+    const heroDepthMid = document.getElementById('heroDepthMid');
+    if (heroEl && heroDepthBack && heroDepthMid && !prefersReducedMotion && isFinePointer) {
+        heroEl.addEventListener('pointermove', (e) => {
+            const r = heroEl.getBoundingClientRect();
+            const nx = ((e.clientX - r.left) / r.width) - 0.5;   // -0.5 .. +0.5
+            const ny = ((e.clientY - r.top) / r.height) - 0.5;
+
+            // Back plane shifts gently opposite cursor (deep Z)
+            heroDepthBack.style.transform = `translate3d(${(-nx * 24).toFixed(1)}px, ${(-ny * 16).toFixed(1)}px, 0)`;
+
+            // Mid hardware plane tilts + glides forward in 3D space
+            heroDepthMid.style.transform = `translate3d(${(nx * 28).toFixed(1)}px, ${(ny * 18).toFixed(1)}px, 0) rotateY(${(nx * 9).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
+        }, { passive: true });
+
+        heroEl.addEventListener('pointerleave', () => {
+            heroDepthBack.style.transform = 'translate3d(0, 0, 0)';
+            heroDepthMid.style.transform = 'translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
         });
     }
 
@@ -281,16 +285,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearProps: 'transform,opacity',
             });
 
-            // Hero showcase subtle scrubbed parallax
-            window.gsap.to('#heroBgImg', {
-                yPercent: 6,
-                scale: 1.07,
+            // Multi-plane scroll-scrubbed 3D depth parallax
+            window.gsap.to('#heroDepthBack', {
+                yPercent: 18,
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '#hero',
                     start: 'top top',
                     end: 'bottom top',
                     scrub: 0.6,
+                },
+            });
+
+            window.gsap.to('#heroBgImg', {
+                yPercent: 8,
+                scale: 1.14,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.5,
                 },
             });
 
